@@ -20,6 +20,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.mnemo.data.io.AutoBackup
 import app.mnemo.data.seed.AiDeck
+import app.mnemo.data.seed.AiEngineeringBook
 import app.mnemo.data.seed.EnglishB2Deck
 import app.mnemo.data.seed.EnglishDeck
 import app.mnemo.data.seed.GermanA0Deck
@@ -86,6 +87,7 @@ fun App(
                     runCatching { GermanA0Deck.installOnce(graph) }
                     runCatching { GermanA1Deck.installOnce(graph) }
                     runCatching { AiDeck.installOnce(graph) }
+                    runCatching { AiEngineeringBook.installOnce(graph) }
                     // Every deck on the knowledge graph, plus the English grammar topics.
                     runCatching { DeckGraph.sync(graph) }
                     runCatching { EnglishDeck.syncGraph(graph) }

@@ -63,6 +63,7 @@ object Prefs {
     const val GERMAN_A0_DECK = "seed.german.a0"
     const val GERMAN_A1_DECK = "seed.german.a1"
     const val AI_DECK = "seed.ai"
+    const val AI_ENGINEERING_DECK = "seed.ai.engineering"
     const val DECKS_EXPANDED = "decks.expanded"
     const val DECKS_SORT = "decks.sort"
     const val GRAPH_HIDDEN = "graph.hidden"
