@@ -83,6 +83,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
@@ -91,6 +92,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mnemo.LocalAppGraph
+import app.mnemo.domain.cards.RenderedCard
+import app.mnemo.domain.language.ArabicGloss
 import app.mnemo.domain.model.CardState
 import app.mnemo.domain.model.NoteKind
 import app.mnemo.domain.model.Rating
@@ -148,7 +151,7 @@ fun ReviewScreen(
         state.rendered?.listen?.let { if (Speech.available) Speech.speak(it, state.language) }
         // Speak mode is a mock interview: the question is asked out loud.
         if (state.mode == ReviewMode.Speak && state.rendered?.listen == null && Speech.available) {
-            state.rendered?.question?.let { Speech.speak(plainCardText(it), state.language) }
+            state.rendered?.question?.let { Speech.speak(spokenText(it), state.language) }
         }
     }
     LaunchedEffect(state.toast) {
@@ -166,7 +169,24 @@ fun ReviewScreen(
             .focusable()
             .onPreviewKeyEvent { e ->
                 if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                // Choice cards: 1–4 pick a choice before the answer shows.
+                val choices = state.rendered?.choices.orEmpty()
+                if (!state.revealed && choices.isNotEmpty() && !e.isCtrlPressed && !e.isMetaPressed) {
+                    val i =
+                        when (e.key) {
+                            Key.One -> 0
+                            Key.Two -> 1
+                            Key.Three -> 2
+                            Key.Four -> 3
+                            else -> -1
+                        }
+                    if (i in choices.indices) {
+                        vm.pick(choices[i])
+                        return@onPreviewKeyEvent true
+                    }
+                }
                 if (state.typing &&
+                    choices.isEmpty() &&
                     !state.revealed &&
                     e.key != Key.Enter &&
                     e.key != Key.Escape
@@ -273,12 +293,13 @@ fun ReviewScreen(
                                     onTyped = vm::setTyped,
                                     onSpoken = vm::setSpoken,
                                     onSpokenMore = vm::addSpoken,
+                                    onPick = vm::pick,
                                     modifier = Modifier.weight(1f),
                                 )
                                 // Type mode keeps a Check button (the card itself holds the text field);
                                 // everywhere else a tap on the card shows the answer.
                                 AnimatedVisibility(
-                                    visible = !state.revealed && state.typing,
+                                    visible = !state.revealed && state.typing && state.rendered?.choices.isNullOrEmpty(),
                                     enter = fadeIn(tween(150)) + expandVertically(tween(190)),
                                     exit = fadeOut(tween(90)) + shrinkVertically(tween(150)),
                                 ) {
@@ -544,6 +565,7 @@ private fun FocusCard(
     onTyped: (String) -> Unit,
     onSpoken: (String) -> Unit,
     onSpokenMore: (String) -> Unit,
+    onPick: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
@@ -606,7 +628,7 @@ private fun FocusCard(
                 },
                 label = "card face",
             ) { s ->
-                CardFace(s, compact, viewport, onReveal, onTyped, onSpoken, onSpokenMore)
+                CardFace(s, compact, viewport, onReveal, onTyped, onSpoken, onSpokenMore, onPick)
             }
         }
     }
@@ -622,6 +644,7 @@ private fun CardFace(
     onTyped: (String) -> Unit,
     onSpoken: (String) -> Unit,
     onSpokenMore: (String) -> Unit,
+    onPick: (String) -> Unit,
 ) {
     val view = state.view ?: return
     val rendered = state.rendered
@@ -668,8 +691,12 @@ private fun CardFace(
                     short -> CardText(question, style = big)
                     else -> CardText(question, style = MaterialTheme.typography.bodyLarge.copy(fontSize = 19.sp, lineHeight = 28.sp))
                 }
-                ListenButton(state, rendered?.listen)
-                if (state.typing) {
+                if (rendered?.listen != null) ListenButton(state, rendered.listen)
+                val choices = rendered?.choices.orEmpty()
+                if (choices.isNotEmpty()) {
+                    Spacer(Modifier.height(24.dp))
+                    ChoiceButtons(choices, picked = null, right = null, onPick = onPick)
+                } else if (state.typing) {
                     Spacer(Modifier.height(22.dp))
                     MnemoTextField(
                         value = state.typed,
@@ -736,8 +763,16 @@ private fun CardFace(
                 SpokenAnswer(state, onSpoken, onSpokenMore, onReveal)
                 if (state.spoken.isNotBlank()) Spacer(Modifier.height(16.dp))
             }
-            AnswerText(rendered?.answer.orEmpty(), compact)
-            Column(rise(3)) { ListenButton(state, rendered?.listen) }
+            if (state.picked != null && rendered != null && rendered.choices.isNotEmpty() && !state.typing) {
+                Box(rise(1)) { ChoiceButtons(rendered.choices, picked = state.picked, right = rendered.rightChoice, onPick = {}) }
+                Spacer(Modifier.height(16.dp))
+            }
+            val arabic =
+                remember(view.card.id, state.language) {
+                    if (state.language == null || state.language.startsWith("en")) ArabicGloss.find(glossTerms(rendered)) else emptyList()
+                }
+            AnswerText(rendered?.answer.orEmpty(), compact, state.language, arabic)
+            if (rendered?.listen != null) Column(rise(3)) { ListenButton(state, rendered.listen) }
             if (view.tags.isNotEmpty()) {
                 Spacer(Modifier.height(18.dp))
                 Text(
@@ -813,6 +848,8 @@ private fun CardMeta(state: ReviewUiState) {
 private fun AnswerText(
     answer: String,
     compact: Boolean,
+    language: String?,
+    arabic: List<Pair<String, String>>,
 ) {
     val trimmed = answer.trim()
     val firstLine = trimmed.substringBefore('\n').trim()
@@ -838,13 +875,143 @@ private fun AnswerText(
                 ),
             color = if (MnemoColors.isDark) MnemoColors.lime else MnemoColors.text,
         )
+        // Listen reads only this big (green) line, and Arabic explains the card's hard word.
+        AnswerTools(spokenText(firstLine).takeIf { Speech.available && it.isNotBlank() }, language, arabic, Modifier.then(rise(1)))
         if (rest.isNotEmpty()) {
             Spacer(Modifier.height(12.dp))
             CardText(rest, style = body, modifier = rise(2))
         }
     } else {
+        if (arabic.isNotEmpty()) {
+            AnswerTools(null, language, arabic, Modifier.then(rise(1)))
+            Spacer(Modifier.height(10.dp))
+        }
         CardText(trimmed, style = body, modifier = rise(1))
     }
+}
+
+/**
+ * Small buttons under the answer's big line: Listen (that line only, in the deck's voice) and
+ * Arabic, which opens the Arabic for the card's hard English words.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun AnswerTools(
+    listen: String?,
+    language: String?,
+    arabic: List<Pair<String, String>>,
+    modifier: Modifier = Modifier,
+) {
+    if (listen == null && arabic.isEmpty()) return
+    var showArabic by remember(arabic) { mutableStateOf(false) }
+    Column(modifier.fillMaxWidth()) {
+        Spacer(Modifier.height(10.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (listen != null) {
+                MnemoButton("Listen", icon = MnemoIcons.Speaker, height = 36.dp, onClick = { Speech.speak(listen, language) })
+            }
+            if (arabic.isNotEmpty()) {
+                MnemoButton(
+                    if (showArabic) "Hide Arabic" else "عربي",
+                    height = 36.dp,
+                    primary = showArabic,
+                    onClick = { showArabic = !showArabic },
+                )
+            }
+        }
+        AnimatedVisibility(
+            visible = showArabic,
+            enter = fadeIn(tween(150)) + expandVertically(tween(180)),
+            exit =
+                fadeOut(tween(90)) + shrinkVertically(tween(140)),
+        ) {
+            Column(
+                Modifier
+                    .padding(top = 10.dp)
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(MnemoColors.surface2)
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                arabic.forEach { (en, ar) ->
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(en, style = MaterialTheme.typography.labelLarge, color = MnemoColors.text2, modifier = Modifier.weight(1f))
+                        Spacer(Modifier.width(12.dp))
+                        Text(
+                            ar,
+                            style = MaterialTheme.typography.bodyLarge.copy(textDirection = TextDirection.Rtl),
+                            color = MnemoColors.text,
+                            textAlign = TextAlign.End,
+                            modifier = Modifier.weight(1.4f),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * The choices taken out of the question, as buttons. Once one is picked they show the result:
+ * the right one green, a wrong pick red.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ChoiceButtons(
+    choices: List<String>,
+    picked: String?,
+    right: String?,
+    onPick: (String) -> Unit,
+) {
+    FlowRow(
+        Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        choices.forEach { c ->
+            val isRight = right != null && c.equals(right, ignoreCase = true)
+            val isPicked = picked != null && c.equals(picked, ignoreCase = true)
+            val (bg, fg, edge) =
+                when {
+                    picked == null -> Triple(MnemoColors.surface2, MnemoColors.text, MnemoColors.outline)
+                    isRight -> Triple(MnemoColors.success.copy(alpha = 0.18f), MnemoColors.success, MnemoColors.success)
+                    isPicked && right != null -> Triple(MnemoColors.danger.copy(alpha = 0.16f), MnemoColors.danger, MnemoColors.danger)
+                    isPicked -> Triple(MnemoColors.surface2, MnemoColors.text, MnemoColors.text2)
+                    else -> Triple(MnemoColors.surface2, MnemoColors.text3, MnemoColors.outline)
+                }
+            Box(
+                Modifier
+                    .heightIn(min = 52.dp)
+                    .widthIn(min = 92.dp)
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(bg)
+                    .border(if (picked != null && (isRight || isPicked)) 2.dp else 1.dp, edge, RoundedCornerShape(16.dp))
+                    .clickable(enabled = picked == null, role = Role.Button) { onPick(c) }
+                    .padding(horizontal = 20.dp, vertical = 12.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(c, style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold), color = fg)
+            }
+        }
+    }
+}
+
+/**
+ * What to look up in the Arabic list: the bold word the question asks about, the choices and the
+ * bold answer of a choice card, and a cloze's hidden word. Picture cards ("**watch**" on the
+ * back) are left out on purpose: their bold word is a thing, not a hard word.
+ */
+private fun glossTerms(rendered: RenderedCard?): List<String> {
+    if (rendered == null) return emptyList()
+    val bold = Regex("""\*\*(.+?)\*\*""")
+    val terms = mutableListOf<String>()
+    // A choice card's own words first ("say", "tell"), then what the question and answer stress.
+    terms += rendered.choices
+    terms += bold.findAll(rendered.question).map { it.groupValues[1] }
+    if (rendered.choices.isNotEmpty()) terms += bold.findAll(rendered.answer).map { it.groupValues[1] }
+    if (rendered.expected != null && rendered.listen == null) terms += rendered.expected
+    return terms
 }
 
 /**
@@ -881,7 +1048,7 @@ private fun ListenButton(
             height = 40.dp,
             onClick = {
                 Speech.speak(
-                    listen ?: if (state.revealed) plainCardText(rendered?.answer) else plainCardText(rendered?.question),
+                    listen ?: spokenText(if (state.revealed) rendered?.answer else rendered?.question),
                     state.language,
                 )
             },
@@ -1231,4 +1398,17 @@ private fun plainCardText(text: String?): String =
         .replace(Regex("""!\[[^\]]*\]\([^)]+\)"""), "")
         .replace(Regex("""\[sound:[^\]]+\]"""), "")
         .replace(Regex("""<[^>]+>"""), "")
+        .trim()
+
+/**
+ * Card text as it should be read aloud: no Markdown marks, pictures, emoji or quotes, which some
+ * voices read out ("Stern", "Raute" in German).
+ */
+internal fun spokenText(text: String?): String =
+    plainCardText(text)
+        .replace(Regex("""\[([^\]]*)]\([^)]*\)"""), "$1")
+        .replace(Regex("""[*_`#>|~]"""), "")
+        .replace(Regex("""[\x{1F000}-\x{1FAFF}\x{2600}-\x{27BF}\x{FE0F}\x{200D}]"""), "")
+        .replace("……", " ")
+        .replace(Regex("""\s+"""), " ")
         .trim()

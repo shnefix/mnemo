@@ -149,3 +149,31 @@ class DecksViewModel(
         private const val DEBOUNCE_MS = 150L
     }
 }
+
+/**
+ * Decks whose path holds every word of [query], in any order and ignoring case and
+ * punctuation ("german a0 things" finds "German (A0) › 1. Name it › Things first"). Decks whose
+ * own name matches come first, then shallower ones.
+ */
+fun searchDecks(
+    rows: List<DeckRow>,
+    query: String,
+): List<DeckRow> {
+    val words = searchWords(query)
+    if (words.isEmpty()) return emptyList()
+    return rows
+        .filter { row ->
+            val path = searchWords(row.deck.path).joinToString(" ")
+            words.all { it in path }
+        }.sortedWith(
+            compareByDescending<DeckRow> { row -> searchWords(row.deck.name).joinToString(" ").let { n -> words.all { it in n } } }
+                .thenBy { it.depth }
+                .thenBy { it.deck.path.lowercase() },
+        )
+}
+
+private fun searchWords(s: String): List<String> =
+    s
+        .lowercase()
+        .split(Regex("""[^\p{L}\p{N}]+"""))
+        .filter { it.isNotEmpty() }

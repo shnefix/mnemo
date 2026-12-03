@@ -86,24 +86,20 @@ fun TodayScreen(
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = pad, vertical = 28.dp)) {
         Column(Modifier.widthIn(max = 1120.dp).fillMaxWidth()) {
-            Row(verticalAlignment = Alignment.Bottom) {
-                Column(Modifier.weight(1f)) {
-                    if (!compact) {
+            // On the phone the page starts straight with Due now; no greeting above it.
+            if (!compact) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Column(Modifier.weight(1f)) {
                         Text(state.today?.let(::prettyDate) ?: "", style = MaterialTheme.typography.labelLarge, color = MnemoColors.text2)
                         Spacer(Modifier.height(2.dp))
+                        Text("Today", style = MaterialTheme.typography.displayMedium, color = MnemoColors.text)
                     }
-                    Text(
-                        if (compact) "Ready for today?" else "Today",
-                        style = if (compact) MaterialTheme.typography.displaySmall else MaterialTheme.typography.displayMedium,
-                        color = MnemoColors.text,
-                    )
-                }
-                if (!compact) {
                     MnemoButton("Add card", onClick = onAddCards, icon = MnemoIcons.Plus, kbd = "A")
                 }
+                Spacer(Modifier.height(20.dp))
             }
-            Spacer(Modifier.height(20.dp))
-            QuizBanner(onQuiz)
+            // The AI quiz is switched off for now (DailyQuiz.ENABLED).
+            if (app.mnemo.domain.quiz.DailyQuiz.ENABLED) QuizBanner(onQuiz)
 
             // Hero: due now, with one tab per layer (review / learning / new) stacked above it.
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {

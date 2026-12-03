@@ -19,6 +19,10 @@ data class RenderedCard(
     val occlusion: OcclusionView? = null,
     /** The back already repeats the front (`{{FrontSide}}`), so Review needn't show it again. */
     val answerHasQuestion: Boolean = false,
+    /** Choices written into the question ("der, die or das?"), shown as buttons instead. */
+    val choices: List<String> = emptyList(),
+    /** Which of [choices] is right, when the answer tells (null: just reveal the answer). */
+    val rightChoice: String? = null,
 )
 
 /**
@@ -49,7 +53,7 @@ object CardGenerator {
         fields: Map<String, String>,
         templateIndex: Int,
     ): RenderedCard {
-        val card = renderRaw(noteType, fields, templateIndex)
+        val card = withChoices(renderRaw(noteType, fields, templateIndex))
         val m = listenMarker.find(card.question) ?: return card
         return card.copy(
             question =
@@ -58,6 +62,16 @@ object CardGenerator {
                     .trim()
                     .ifEmpty { "Listen and type what you hear." },
             listen = m.groupValues[1].trim(),
+        )
+    }
+
+    private fun withChoices(card: RenderedCard): RenderedCard {
+        if (card.occlusion != null) return card
+        val found = Choices.extract(card.question) ?: return card
+        return card.copy(
+            question = found.question,
+            choices = found.options,
+            rightChoice = Choices.correct(found.options, card.answer, card.expected),
         )
     }
 

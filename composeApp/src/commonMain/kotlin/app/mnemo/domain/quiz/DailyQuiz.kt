@@ -14,6 +14,9 @@ import kotlinx.serialization.json.Json
  * and the next day reads `users/{uid}/answers/{date}` to give feedback on written answers.
  */
 object DailyQuiz {
+    /** Switched off for now: Today shows no quiz banner. Set to true to bring the quiz back. */
+    const val ENABLED = false
+
     @Serializable
     data class Quiz(
         val date: String,

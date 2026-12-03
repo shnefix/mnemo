@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
@@ -94,9 +95,11 @@ fun MnemoTextField(
     minLines: Int = 1,
     onSubmit: (() -> Unit)? = null,
 ) {
-    var tfv by remember(value) { mutableStateOf(TextFieldValue(value)) }
+    // Not keyed on value: re-creating it on every keystroke put the cursor back at the start,
+    // so typing "eng" gave "gne". Text set from outside keeps the cursor at its end.
+    var tfv by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
     MnemoTextField(
-        value = if (tfv.text == value) tfv else TextFieldValue(value),
+        value = if (tfv.text == value) tfv else TextFieldValue(value, TextRange(value.length)),
         onValueChange = {
             tfv = it
             onValueChange(it.text)

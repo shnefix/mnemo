@@ -1,5 +1,26 @@
 # Progress
 
+## Done — Review fixes and Arabic help (3 Dec 2026)
+
+- **Today** (phone): no "Ready for today?" heading; the page starts with Due now.
+- **Deck search**: typing no longer jumps the cursor to the start (`MnemoTextField(String)` re-created
+  its state on every key, so "eng" became "gne"); matches every word in any order, ignoring
+  punctuation (`searchDecks`), own-name matches first.
+- **Listen** reads only the big green answer line (button under it), not the whole card; dictation
+  cards keep "Listen again". Text is cleaned for the voice (`spokenText`: no `**`, `#`, emoji).
+- **German audio**: a deck without a language takes its parent's, else a guess from the top deck's
+  name; Android picks de-DE and the best installed offline voice; a card with no language goes
+  back to English instead of keeping the last card's voice.
+- **AI quiz off**: `DailyQuiz.ENABLED = false` hides the Today banner; the "Mnemo daily quiz"
+  scheduled task is paused. Turn both back on to bring it back.
+- **Choices** (`domain/cards/Choices.kt`): "*say / tell?*", "der, die or das?" and
+  "(with der / die / das)" leave the question and become buttons (keys 1–4); the right one turns
+  green, a wrong pick red, and the grade is suggested. Typed-answer cards check the pick as typed.
+- **Arabic** (`domain/language/ArabicGloss.kt`): an عربي button under the answer of English cards
+  whose word is one of ~480 listed hard words (vocabulary, idioms, phrasal verbs, linking words,
+  confusing pairs, key grammar); easy and picture cards get no button.
+- Tests: `ChoicesTest`; screenshots `review-choice-*`.
+
 ## Done — AI & ML deck and English photos (24 Nov 2026)
 
 - **AI & ML deck** (`data/seed/AiDeck.kt`, `AiDeckContent.kt`): 11 sections, about 370 cards —

@@ -143,10 +143,7 @@ fun DeckListScreen(
             }
         }
     val matches =
-        remember(state.rows, query) {
-            val q = query.trim()
-            if (q.isEmpty()) emptyList() else state.rows.filter { it.deck.path.contains(q, ignoreCase = true) }
-        }
+        remember(state.rows, query) { searchDecks(state.rows, query) }
 
     val deleted by vm.deleted.collectAsState()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {

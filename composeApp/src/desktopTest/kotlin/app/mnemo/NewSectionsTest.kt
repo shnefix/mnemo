@@ -87,7 +87,10 @@ class NewSectionsTest {
             g.seed()
             val basic = g.notes.noteTypeOf(NoteKind.Basic)
             val pair = CardGenerator.render(basic, EnglishDeck.pairCards().first().fields, 0)
-            assertTrue("……" in pair.question && "say / tell" in pair.question, pair.question)
+            // "say / tell?" comes out of the question as two choice buttons; "told" means "tell".
+            assertTrue("……" in pair.question && "say / tell" !in pair.question, pair.question)
+            assertEquals(listOf("say", "tell"), pair.choices)
+            assertEquals("tell", pair.rightChoice)
             assertTrue("**told**" in pair.answer && ">" in pair.answer, pair.answer)
             val type = g.notes.noteTypeOf(NoteKind.TypeAnswer)
             val line = CardGenerator.render(type, EnglishB2Deck.dialogueCards().first().fields, 0)

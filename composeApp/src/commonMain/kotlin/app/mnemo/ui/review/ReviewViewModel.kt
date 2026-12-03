@@ -35,6 +35,8 @@ data class ReviewUiState(
     val finished: Boolean = false,
     val mode: ReviewMode = ReviewMode.Classic,
     val typed: String = "",
+    /** The choice button tapped (cards with choices in the question). */
+    val picked: String? = null,
     /** What you said (or jotted down) in Speak mode, shown next to the model answer. */
     val spoken: String = "",
     val verdict: AnswerMatcher.Verdict? = null,
@@ -115,10 +117,10 @@ class ReviewViewModel(
                         },
                     previewOnly = !session.reschedule,
                     mode = deck?.settings?.mode ?: ReviewMode.Classic,
-                    language = deck?.settings?.language,
+                    language = deck?.let { d -> languageOf(d.id) },
                 )
             }
-            deckLanguage = deck?.settings?.language
+            deckLanguage = deck?.let { d -> languageOf(d.id) }
             showNext()
         }
     }
@@ -159,13 +161,14 @@ class ReviewViewModel(
                 canUndo = session.canUndo,
                 finished = false,
                 typed = "",
+                picked = null,
                 spoken = "",
                 verdict = null,
                 comparison = null,
                 suggested = null,
                 retrievability = scheduler.retrievability(view.card, shownAt),
                 // The card's own deck decides the voice, so "All decks" can still read English cards.
-                language = deckSettings.language ?: deckLanguage,
+                language = languageOf(view.deckId) ?: deckLanguage,
                 leechThreshold = deckSettings.leechThreshold,
             )
         }
@@ -190,6 +193,60 @@ class ReviewViewModel(
     }
 
     fun setTyped(text: String) = _state.update { it.copy(typed = text) }
+
+    /** A choice button: typed-answer cards check it like typing it; others say right or wrong. */
+    fun pick(choice: String) {
+        val s = _state.value
+        if (s.revealed || s.view == null) return
+        if (s.typing) {
+            _state.update { it.copy(typed = choice, picked = choice) }
+            reveal()
+            return
+        }
+        val right = s.rendered?.rightChoice
+        if (right == null) {
+            _state.update { it.copy(picked = choice, revealed = true) }
+            return
+        }
+        val ok = choice.equals(right, ignoreCase = true)
+        val fast = graph.clock.now() - shownAt < 6_000
+        _state.update {
+            it.copy(
+                picked = choice,
+                revealed = true,
+                verdict = if (ok) AnswerMatcher.Verdict.Correct else AnswerMatcher.Verdict.Wrong,
+                suggested =
+                    if (!ok) {
+                        Rating.Again
+                    } else if (fast) {
+                        Rating.Easy
+                    } else {
+                        Rating.Good
+                    },
+            )
+        }
+    }
+
+    private val languages = mutableMapOf<Long, String?>()
+
+    /**
+     * The voice for a deck: its own language, else the nearest parent's (sub-decks made before
+     * the language was set have none), else a guess from the path ("German …" reads German).
+     */
+    private suspend fun languageOf(deckId: Long): String? =
+        languages.getOrPut(deckId) {
+            var id: Long? = deckId
+            var root = ""
+            var found: String? = null
+            var hops = 0
+            while (id != null && found == null && hops++ < 12) {
+                val d = graph.decks.byId(id) ?: break
+                found = d.settings.language?.takeIf { it.isNotBlank() }
+                root = d.name
+                id = d.parentId
+            }
+            found ?: guessLanguage(root)
+        }
 
     /** Speak mode: replaces (desktop text box) or extends (each recording adds on) the answer. */
     fun setSpoken(text: String) = _state.update { it.copy(spoken = text) }
@@ -295,4 +352,18 @@ class ReviewViewModel(
     }
 
     fun dismissToast() = _state.update { it.copy(toast = null) }
+}
+
+/** A language from a deck's path when none is set: "German (A0)::…" → "de". */
+internal fun guessLanguage(path: String): String? {
+    val root = path.substringBefore("::").lowercase()
+    return when {
+        "german" in root || "deutsch" in root -> "de"
+        "spanish" in root || "español" in root -> "es"
+        "french" in root || "français" in root -> "fr"
+        "italian" in root -> "it"
+        "portuguese" in root -> "pt"
+        "english" in root -> "en"
+        else -> null
+    }
 }

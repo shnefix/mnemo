@@ -171,6 +171,7 @@ class ScreenshotTest {
         graph: AppGraph,
         mode: ThemeMode = ThemeMode.Dark,
         tapAt: Offset? = null,
+        thenTap: Offset? = null,
         content: @Composable () -> Unit,
     ) {
         val scene =
@@ -187,9 +188,9 @@ class ScreenshotTest {
                 t += 16_000_000L
             }
             // A tap once the screen has loaded (say, on the card to show its answer), then let it settle.
-            if (tapAt != null) {
-                scene.sendPointerEvent(PointerEventType.Press, tapAt)
-                scene.sendPointerEvent(PointerEventType.Release, tapAt)
+            for (tap in listOfNotNull(tapAt, thenTap)) {
+                scene.sendPointerEvent(PointerEventType.Press, tap)
+                scene.sendPointerEvent(PointerEventType.Release, tap)
                 // A second of animation time, in 50 ms frames.
                 repeat(20) {
                     scene.render(t)
@@ -264,5 +265,39 @@ class ScreenshotTest {
         render("review-basic-answer-phone", phone.first, phone.second, g, tapAt = Offset(195f, 300f)) {
             ReviewScreen(pairs, onExit = {}, onEdit = {})
         }
+        // Choices from the question as buttons: a built-in confusing-pairs card, then a wrong pick.
+        val choice =
+            runBlocking {
+                val deck =
+                    g.decks.createByPath(
+                        "English::Choices",
+                        app.mnemo.domain.model
+                            .DeckSettings(language = "en"),
+                    )
+                val card =
+                    app.mnemo.data.seed.EnglishDeck
+                        .pairCards()
+                        .first()
+                g.notes.create(deck, g.notes.noteTypeOf(NoteKind.Basic), card.fields, listOf("pairs"))
+                deck
+            }
+        render("review-choice-phone", phone.first, phone.second, g) { ReviewScreen(choice, onExit = {}, onEdit = {}) }
+        render("review-choice-answer-phone", phone.first, phone.second, g, tapAt = Offset(choiceTapX, choiceTapY)) {
+            ReviewScreen(choice, onExit = {}, onEdit = {})
+        }
+        // Then the Arabic button under the answer.
+        render(
+            "review-choice-arabic-phone",
+            phone.first,
+            phone.second,
+            g,
+            tapAt = Offset(choiceTapX, choiceTapY),
+            thenTap = Offset(175f, 370f),
+        ) {
+            ReviewScreen(choice, onExit = {}, onEdit = {})
+        }
     }
+
+    private val choiceTapX = 150f
+    private val choiceTapY = 470f
 }
