@@ -1,0 +1,64 @@
+{
+    "decks": [
+        {
+            "id": "english",
+            "name": "English (B1–B2)",
+            "description": "Vocabulary, idioms, grammar, pronunciation and photo cards for B1–B2 English.",
+            "version": 8,
+            "notes": 759,
+            "sizeKb": 4155,
+            "file": "decks/english.json",
+            "image": "covers/english.png"
+        },
+        {
+            "id": "english-b2",
+            "name": "English B2 practice",
+            "description": "Common mistakes, work English, phrasal verbs, word families and linking words.",
+            "version": 3,
+            "notes": 501,
+            "sizeKb": 232,
+            "file": "decks/english-b2.json",
+            "image": "covers/english-b2.png"
+        },
+        {
+            "id": "german-a0",
+            "name": "German (A0)",
+            "description": "First German words, colours, articles and phrases.",
+            "version": 2,
+            "notes": 431,
+            "sizeKb": 180,
+            "file": "decks/german-a0.json",
+            "image": "covers/german-a0.png"
+        },
+        {
+            "id": "german-a1",
+            "name": "German (A1)",
+            "description": "German A1 verbs, word order, questions and the du form.",
+            "version": 1,
+            "notes": 148,
+            "sizeKb": 64,
+            "file": "decks/german-a1.json",
+            "image": "covers/german-a1.png"
+        },
+        {
+            "id": "ai",
+            "name": "AI & ML",
+            "description": "AI & machine learning: history, people, papers, formulas, diagrams and debugging.",
+            "version": 2,
+            "notes": 322,
+            "sizeKb": 480,
+            "file": "decks/ai.json",
+            "image": "covers/ai.png"
+        },
+        {
+            "id": "ai-engineering",
+            "name": "AI Engineering (Chip Huyen)",
+            "description": "Question cards on Chip Huyen's book AI Engineering, one sub-deck per chapter.",
+            "version": 1,
+            "notes": 193,
+            "sizeKb": 243,
+            "file": "decks/ai-engineering.json",
+            "image": "covers/ai-engineering.png"
+        }
+    ]
+}

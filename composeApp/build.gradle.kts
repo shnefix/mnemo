@@ -95,7 +95,9 @@ kotlin {
             implementation(libs.kotlinx.coroutines.swing)
             implementation(libs.sqldelight.sqlite.driver)
         }
-        val desktopTest by getting
+        // The built-in deck builders: not part of the app, they export the deck catalog
+        // (`make catalog`) and give the tests real decks to work with.
+        val desktopTest by getting { kotlin.srcDir("src/seedDecks/kotlin") }
         desktopTest.dependencies {
             implementation(libs.sqldelight.sqlite.driver)
         }
@@ -116,6 +118,7 @@ kotlin {
             }
             // On-device tests (`./gradlew :composeApp:connectedDebugAndroidTest` with a phone attached).
             val androidInstrumentedTest by getting {
+                kotlin.srcDir("src/seedDecks/kotlin")
                 dependencies {
                     implementation(libs.kotlin.test)
                     implementation(libs.kotlinx.coroutines.test)
@@ -269,4 +272,13 @@ tasks.withType<Test>().configureEach {
             .get()
             .asFile.absolutePath,
     )
+}
+
+// `make catalog` (`-PcatalogOut=<dir>`): CatalogExport writes the downloadable decks there.
+tasks.withType<Test>().configureEach {
+    systemProperty("mnemo.repoDir", rootProject.projectDir.absolutePath)
+    (findProperty("catalogOut") as String?)?.let {
+        systemProperty("mnemo.catalogOut", it)
+        outputs.upToDateWhen { false }
+    }
 }

@@ -75,7 +75,7 @@ object AiDeck {
         )
 
     /** Learn the first topic before the second, or the two are related. */
-    private val topicEdges =
+    internal val topicEdges =
         listOf(
             Triple("linalg", "nn", Relation.PrerequisiteOf),
             Triple("calc", "optim", Relation.PrerequisiteOf),

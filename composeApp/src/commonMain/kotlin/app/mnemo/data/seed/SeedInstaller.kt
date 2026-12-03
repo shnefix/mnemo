@@ -57,6 +57,15 @@ internal class SeedInstaller(
         return graph.decks.createByPath(full, DeckSettings(newPerDay = newPerDay, language = language, mode = mode))
     }
 
+    /** A deck at [path] (relative to the root) with all of its settings, as a catalog deck gives them. */
+    suspend fun deck(
+        path: String,
+        settings: DeckSettings,
+    ): Long {
+        val full = if (path.isEmpty()) root else "$root::$path"
+        return graph.decks.createByPath(full, settings)
+    }
+
     /** Adds or updates [cards] in the deck at [path] (relative to the root). */
     suspend fun fill(
         deckId: Long,
@@ -95,7 +104,7 @@ internal class SeedInstaller(
         cards: List<Card>,
         kind: NoteKind,
         tags: List<String>,
-        packSize: Int = EnglishDeck.PACK_SIZE,
+        packSize: Int = 10,
         mode: ReviewMode = ReviewMode.Classic,
         firstNumber: Int = 1,
     ) {

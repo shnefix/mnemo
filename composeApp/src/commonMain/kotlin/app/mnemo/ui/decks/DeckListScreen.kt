@@ -98,6 +98,7 @@ fun DeckListScreen(
     val state by vm.state.collectAsState()
     val scope = rememberCoroutineScope()
     var showCreate by remember { mutableStateOf(false) }
+    var showCatalog by remember { mutableStateOf(false) }
     var searching by remember { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
@@ -212,8 +213,8 @@ fun DeckListScreen(
                     item(key = "empty") {
                         EmptyState(
                             title = "No decks yet",
-                            body = "Create one, then add cards or import an Anki deck.",
-                            action = { MnemoButton("Create a deck", onClick = { showCreate = true }, primary = true) },
+                            body = "Download a ready-made deck, create your own, or import an Anki deck.",
+                            action = { MnemoButton("Get decks", onClick = { showCatalog = true }, primary = true) },
                         )
                     }
                 }
@@ -230,6 +231,8 @@ fun DeckListScreen(
                     )
                 }
                 item(key = "add") {
+                    DashedTile("Get decks", MnemoIcons.Import, Modifier.fillMaxWidth()) { showCatalog = true }
+                    Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         DashedTile("New deck", MnemoIcons.Plus, Modifier.weight(1f)) { showCreate = true }
                         DashedTile(if (importing) "Importing…" else "Import .apkg", MnemoIcons.Import, Modifier.weight(1f)) {
@@ -258,6 +261,9 @@ fun DeckListScreen(
         }
     }
 
+    if (showCatalog) {
+        GetDecksDialog(graph, onDismiss = { showCatalog = false }, onInstalled = { vm.refresh() })
+    }
     if (showCreate) {
         NameDialog(
             title = "New deck",

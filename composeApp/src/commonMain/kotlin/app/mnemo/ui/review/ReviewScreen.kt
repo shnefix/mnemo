@@ -382,12 +382,15 @@ private fun ReviewTopBar(
             )
             Spacer(Modifier.height(6.dp))
             Row(
-                Modifier.semantics(mergeDescendants = true) { contentDescription = "${state.done} of ${state.total} cards done" },
+                // The bar gives way to the count on a narrow phone, never the other way round.
+                Modifier
+                    .widthIn(max = 180.dp)
+                    .semantics(mergeDescendants = true) { contentDescription = "${state.done} of ${state.total} cards done" },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
                     Modifier
-                        .width(120.dp)
+                        .weight(1f)
                         .height(4.dp)
                         .clip(RoundedCornerShape(999.dp))
                         .background(MnemoColors.surface3),
@@ -401,7 +404,14 @@ private fun ReviewTopBar(
                     )
                 }
                 Spacer(Modifier.width(8.dp))
-                Text("${state.done}/${state.total}", style = MaterialTheme.typography.labelSmall, color = MnemoColors.text2)
+                // One line, always: "34/96" wrapped to "34/9 / 6" on a narrow phone.
+                Text(
+                    "${state.done}/${state.total}",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MnemoColors.text2,
+                    maxLines = 1,
+                    softWrap = false,
+                )
             }
         }
         Box {

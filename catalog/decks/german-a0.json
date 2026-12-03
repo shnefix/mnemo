@@ -1,0 +1,5696 @@
+{
+    "id": "german-a0",
+    "version": 2,
+    "root": "German (A0)",
+    "decks": [
+        {
+            "path": "",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it",
+            "settings": {
+                "newPerDay": 5,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::1. Things",
+            "settings": {
+                "newPerDay": 5,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::1. Things::Things 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::1. Things::Things 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::1. Things::Things 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::1. Things::Things 04",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::1. Things::Things 05",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::1. Things::Things 06",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::2. People & places",
+            "settings": {
+                "newPerDay": 5,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::2. People & places::People & places 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::2. People & places::People & places 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::3. Colours & numbers",
+            "settings": {
+                "newPerDay": 5,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::3. Colours & numbers::Colours & numbers 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::4. Food & drink",
+            "settings": {
+                "newPerDay": 5,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::4. Food & drink::Food & drink 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::4. Food & drink::Food & drink 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::4. Food & drink::Food & drink 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::4. Food & drink::Food & drink 04",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::5. Animals",
+            "settings": {
+                "newPerDay": 5,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::5. Animals::Animals 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::5. Animals::Animals 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::5. Animals::Animals 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::6. Nature & body",
+            "settings": {
+                "newPerDay": 5,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::6. Nature & body::Nature & body 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::6. Nature & body::Nature & body 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::6. Nature & body::Nature & body 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::7. Actions",
+            "settings": {
+                "newPerDay": 5,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::7. Actions::Actions 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::7. Actions::Actions 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::7. Actions::Actions 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Name it::7. Actions::Actions 04",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. What to say",
+            "settings": {
+                "newPerDay": 3,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. What to say::Phrases 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. What to say::Phrases 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. What to say::Phrases 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. What to say::Phrases 04",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. What to say::Phrases 05",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Type it (articles)",
+            "settings": {
+                "newPerDay": 3,
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Type it (articles)::Articles 01",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Type it (articles)::Articles 02",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Type it (articles)::Articles 03",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Type it (articles)::Articles 04",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Type it (articles)::Articles 05",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Type it (articles)::Articles 06",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Type it (articles)::Articles 07",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Type it (articles)::Articles 08",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Type it (articles)::Articles 09",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        }
+    ],
+    "notes": [
+        {
+            "deck": "1. Name it::1. Things::Things 01",
+            "fields": {
+                "Front": "# 📕\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Buch**\n\nbook\n\nPlural: *die Bücher*\n\n> Das Buch ist gut.  \n> *The book is good.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 01",
+            "fields": {
+                "Front": "# ✏️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Bleistift**\n\npencil\n\nPlural: *die Bleistifte*\n\n> Ich habe einen Bleistift.  \n> *I have a pencil.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 01",
+            "fields": {
+                "Front": "# 🖊️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Kugelschreiber**\n\npen\n\nPlural: *die Kugelschreiber*\n\n> Ich brauche einen Kugelschreiber.  \n> *I need a pen.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 01",
+            "fields": {
+                "Front": "# ✂️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Schere**\n\nscissors\n\nPlural: *die Scheren*\n\n> Die Schere ist scharf.  \n> *The scissors are sharp.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 01",
+            "fields": {
+                "Front": "# 🔑\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Schlüssel**\n\nkey\n\nPlural: *die Schlüssel*\n\n> Wo ist mein Schlüssel?  \n> *Where is my key?*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 01",
+            "fields": {
+                "Front": "# 📱\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Handy**\n\nmobile phone\n\nPlural: *die Handys*\n\n> Mein Handy ist neu.  \n> *My phone is new.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 01",
+            "fields": {
+                "Front": "# 💻\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Computer**\n\ncomputer\n\nPlural: *die Computer*\n\n> Der Computer ist an.  \n> *The computer is on.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 01",
+            "fields": {
+                "Front": "# 📺\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Fernseher**\n\ntelevision\n\nPlural: *die Fernseher*\n\n> Der Fernseher ist laut.  \n> *The TV is loud.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 01",
+            "fields": {
+                "Front": "# ⌚\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Uhr**\n\nwatch, clock\n\nPlural: *die Uhren*\n\n> Die Uhr ist alt.  \n> *The watch is old.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 01",
+            "fields": {
+                "Front": "# ⏰\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Wecker**\n\nalarm clock\n\nPlural: *die Wecker*\n\n> Der Wecker klingelt.  \n> *The alarm clock is ringing.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 02",
+            "fields": {
+                "Front": "# 💡\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Licht**\n\nlight\n\nPlural: *die Lichter*\n\n> Das Licht ist an.  \n> *The light is on.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 02",
+            "fields": {
+                "Front": "# 🚪\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Tür**\n\ndoor\n\nPlural: *die Türen*\n\n> Die Tür ist offen.  \n> *The door is open.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 02",
+            "fields": {
+                "Front": "# 🪟\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Fenster**\n\nwindow\n\nPlural: *die Fenster*\n\n> Das Fenster ist zu.  \n> *The window is closed.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 02",
+            "fields": {
+                "Front": "# 🛏️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Bett**\n\nbed\n\nPlural: *die Betten*\n\n> Das Bett ist weich.  \n> *The bed is soft.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 02",
+            "fields": {
+                "Front": "# 🪑\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Stuhl**\n\nchair\n\nPlural: *die Stühle*\n\n> Der Stuhl ist braun.  \n> *The chair is brown.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 02",
+            "fields": {
+                "Front": "# 🛋️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Sofa**\n\nsofa\n\nPlural: *die Sofas*\n\n> Das Sofa ist bequem.  \n> *The sofa is comfortable.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 02",
+            "fields": {
+                "Front": "# 🪞\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Spiegel**\n\nmirror\n\nPlural: *die Spiegel*\n\n> Der Spiegel ist groß.  \n> *The mirror is big.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 02",
+            "fields": {
+                "Front": "# 🧹\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Besen**\n\nbroom\n\nPlural: *die Besen*\n\n> Der Besen ist dort.  \n> *The broom is there.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 02",
+            "fields": {
+                "Front": "# 🛁\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Badewanne**\n\nbathtub\n\nPlural: *die Badewannen*\n\n> Die Badewanne ist voll.  \n> *The bathtub is full.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 02",
+            "fields": {
+                "Front": "# 🚿\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Dusche**\n\nshower\n\nPlural: *die Duschen*\n\n> Die Dusche ist kalt.  \n> *The shower is cold.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 03",
+            "fields": {
+                "Front": "# 🪥\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Zahnbürste**\n\ntoothbrush\n\nPlural: *die Zahnbürsten*\n\n> Das ist meine Zahnbürste.  \n> *That is my toothbrush.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 03",
+            "fields": {
+                "Front": "# 🧼\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Seife**\n\nsoap\n\nPlural: *die Seifen*\n\n> Die Seife riecht gut.  \n> *The soap smells good.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 03",
+            "fields": {
+                "Front": "# 🕯️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Kerze**\n\ncandle\n\nPlural: *die Kerzen*\n\n> Die Kerze brennt.  \n> *The candle is burning.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 03",
+            "fields": {
+                "Front": "# 🔦\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Taschenlampe**\n\ntorch\n\nPlural: *die Taschenlampen*\n\n> Ich habe eine Taschenlampe.  \n> *I have a torch.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 03",
+            "fields": {
+                "Front": "# 🎒\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Rucksack**\n\nbackpack\n\nPlural: *die Rucksäcke*\n\n> Mein Rucksack ist schwer.  \n> *My backpack is heavy.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 03",
+            "fields": {
+                "Front": "# 👜\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Tasche**\n\nbag\n\nPlural: *die Taschen*\n\n> Die Tasche ist leer.  \n> *The bag is empty.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 03",
+            "fields": {
+                "Front": "# ☂️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Regenschirm**\n\numbrella\n\nPlural: *die Regenschirme*\n\n> Ich habe einen Regenschirm.  \n> *I have an umbrella.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 03",
+            "fields": {
+                "Front": "# 👓\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Brille**\n\nglasses\n\nPlural: *die Brillen*\n\n> Ich brauche eine Brille.  \n> *I need glasses.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 03",
+            "fields": {
+                "Front": "# 💍\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Ring**\n\nring\n\nPlural: *die Ringe*\n\n> Der Ring ist schön.  \n> *The ring is beautiful.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 03",
+            "fields": {
+                "Front": "# 🎁\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Geschenk**\n\ngift\n\nPlural: *die Geschenke*\n\n> Das Geschenk ist für dich.  \n> *The gift is for you.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 04",
+            "fields": {
+                "Front": "# 💰\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Geld**\n\nmoney\n\nNo plural\n\n> Das Geld ist weg.  \n> *The money is gone.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 04",
+            "fields": {
+                "Front": "# 📦\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Paket**\n\nparcel\n\nPlural: *die Pakete*\n\n> Das Paket ist schwer.  \n> *The parcel is heavy.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 04",
+            "fields": {
+                "Front": "# ✉️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Brief**\n\nletter\n\nPlural: *die Briefe*\n\n> Der Brief ist von Anna.  \n> *The letter is from Anna.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 04",
+            "fields": {
+                "Front": "# 🗺️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Karte**\n\nmap\n\nPlural: *die Karten*\n\n> Ich habe eine Karte.  \n> *I have a map.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 04",
+            "fields": {
+                "Front": "# 📷\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Kamera**\n\ncamera\n\nPlural: *die Kameras*\n\n> Die Kamera ist neu.  \n> *The camera is new.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 04",
+            "fields": {
+                "Front": "# 🎈\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Luftballon**\n\nballoon\n\nPlural: *die Luftballons*\n\n> Der Luftballon ist rot.  \n> *The balloon is red.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 04",
+            "fields": {
+                "Front": "# ⚽\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Fußball**\n\nfootball\n\nPlural: *die Fußbälle*\n\n> Der Fußball ist rund.  \n> *The football is round.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 04",
+            "fields": {
+                "Front": "# 🎸\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Gitarre**\n\nguitar\n\nPlural: *die Gitarren*\n\n> Die Gitarre ist alt.  \n> *The guitar is old.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 04",
+            "fields": {
+                "Front": "# 🎹\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Klavier**\n\npiano\n\nPlural: *die Klaviere*\n\n> Das Klavier ist groß.  \n> *The piano is big.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 04",
+            "fields": {
+                "Front": "# 🧸\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Teddybär**\n\nteddy bear\n\nPlural: *die Teddybären*\n\n> Der Teddybär ist weich.  \n> *The teddy bear is soft.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 05",
+            "fields": {
+                "Front": "# 👕\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das T-Shirt**\n\nT-shirt\n\nPlural: *die T-Shirts*\n\n> Das T-Shirt ist blau.  \n> *The T-shirt is blue.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 05",
+            "fields": {
+                "Front": "# 👖\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Hose**\n\ntrousers\n\nPlural: *die Hosen*\n\n> Die Hose ist neu.  \n> *The trousers are new.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 05",
+            "fields": {
+                "Front": "# 👗\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Kleid**\n\ndress\n\nPlural: *die Kleider*\n\n> Das Kleid ist rot.  \n> *The dress is red.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 05",
+            "fields": {
+                "Front": "# 🧥\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Jacke**\n\njacket\n\nPlural: *die Jacken*\n\n> Die Jacke ist warm.  \n> *The jacket is warm.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 05",
+            "fields": {
+                "Front": "# 👟\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Schuh**\n\nshoe\n\nPlural: *die Schuhe*\n\n> Der Schuh ist klein.  \n> *The shoe is small.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 05",
+            "fields": {
+                "Front": "# 🧦\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Socke**\n\nsock\n\nPlural: *die Socken*\n\n> Die Socke ist nass.  \n> *The sock is wet.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 05",
+            "fields": {
+                "Front": "# 🧢\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Kappe**\n\ncap\n\nPlural: *die Kappen*\n\n> Die Kappe ist schwarz.  \n> *The cap is black.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 05",
+            "fields": {
+                "Front": "# 🧣\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Schal**\n\nscarf\n\nPlural: *die Schals*\n\n> Der Schal ist lang.  \n> *The scarf is long.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 05",
+            "fields": {
+                "Front": "# 🧤\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Handschuh**\n\nglove\n\nPlural: *die Handschuhe*\n\n> Der Handschuh ist warm.  \n> *The glove is warm.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 05",
+            "fields": {
+                "Front": "# 🔔\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Glocke**\n\nbell\n\nPlural: *die Glocken*\n\n> Die Glocke ist laut.  \n> *The bell is loud.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::1. Things::Things 06",
+            "fields": {
+                "Front": "# 🔥\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Feuer**\n\nfire\n\nPlural: *die Feuer*\n\n> Das Feuer ist heiß.  \n> *The fire is hot.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 01",
+            "fields": {
+                "Front": "# 👶\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Baby**\n\nbaby\n\nPlural: *die Babys*\n\n> Das Baby schläft.  \n> *The baby is sleeping.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 01",
+            "fields": {
+                "Front": "# 👦\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Junge**\n\nboy\n\nPlural: *die Jungen*\n\n> Der Junge spielt.  \n> *The boy is playing.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 01",
+            "fields": {
+                "Front": "# 👧\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Mädchen**\n\ngirl\n\nPlural: *die Mädchen*\n\n> Das Mädchen lacht.  \n> *The girl is laughing.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 01",
+            "fields": {
+                "Front": "# 👨\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Mann**\n\nman\n\nPlural: *die Männer*\n\n> Der Mann ist nett.  \n> *The man is nice.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 01",
+            "fields": {
+                "Front": "# 👩\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Frau**\n\nwoman\n\nPlural: *die Frauen*\n\n> Die Frau ist nett.  \n> *The woman is nice.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 01",
+            "fields": {
+                "Front": "# 🏠\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Haus**\n\nhouse\n\nPlural: *die Häuser*\n\n> Das Haus ist groß.  \n> *The house is big.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 01",
+            "fields": {
+                "Front": "# 🏫\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Schule**\n\nschool\n\nPlural: *die Schulen*\n\n> Die Schule ist groß.  \n> *The school is big.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 01",
+            "fields": {
+                "Front": "# 🏥\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Krankenhaus**\n\nhospital\n\nPlural: *die Krankenhäuser*\n\n> Das Krankenhaus ist hier.  \n> *The hospital is here.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 01",
+            "fields": {
+                "Front": "# ⛪\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Kirche**\n\nchurch\n\nPlural: *die Kirchen*\n\n> Die Kirche ist alt.  \n> *The church is old.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 01",
+            "fields": {
+                "Front": "# 🏨\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Hotel**\n\nhotel\n\nPlural: *die Hotels*\n\n> Das Hotel ist neu.  \n> *The hotel is new.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 02",
+            "fields": {
+                "Front": "# 🏦\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Bank**\n\nbank\n\nPlural: *die Banken*\n\n> Die Bank ist zu.  \n> *The bank is closed.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 02",
+            "fields": {
+                "Front": "# 🚉\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Bahnhof**\n\ntrain station\n\nPlural: *die Bahnhöfe*\n\n> Der Bahnhof ist hier.  \n> *The train station is here.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 02",
+            "fields": {
+                "Front": "# 🚗\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Auto**\n\ncar\n\nPlural: *die Autos*\n\n> Das Auto ist rot.  \n> *The car is red.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 02",
+            "fields": {
+                "Front": "# 🚌\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Bus**\n\nbus\n\nPlural: *die Busse*\n\n> Der Bus kommt.  \n> *The bus is coming.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 02",
+            "fields": {
+                "Front": "# 🚲\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Fahrrad**\n\nbicycle\n\nPlural: *die Fahrräder*\n\n> Ich habe ein Fahrrad.  \n> *I have a bicycle.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 02",
+            "fields": {
+                "Front": "# 🚆\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Zug**\n\ntrain\n\nPlural: *die Züge*\n\n> Der Zug ist schnell.  \n> *The train is fast.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 02",
+            "fields": {
+                "Front": "# ✈️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Flugzeug**\n\nplane\n\nPlural: *die Flugzeuge*\n\n> Das Flugzeug fliegt.  \n> *The plane is flying.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 02",
+            "fields": {
+                "Front": "# 🚢\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Schiff**\n\nship\n\nPlural: *die Schiffe*\n\n> Das Schiff ist groß.  \n> *The ship is big.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 02",
+            "fields": {
+                "Front": "# 🚑\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Krankenwagen**\n\nambulance\n\nPlural: *die Krankenwagen*\n\n> Der Krankenwagen kommt.  \n> *The ambulance is coming.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::2. People & places::People & places 02",
+            "fields": {
+                "Front": "# 🚦\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Ampel**\n\ntraffic light\n\nPlural: *die Ampeln*\n\n> Die Ampel ist rot.  \n> *The traffic light is red.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "fields": {
+                "Front": "# 🔴\n\nWhat is this in German?",
+                "Back": "**rot**\n\nred\n\n> Der Apfel ist rot.  \n> *The apple is red.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "fields": {
+                "Front": "# 🟠\n\nWhat is this in German?",
+                "Back": "**orange**\n\norange\n\n> Die Orange ist orange.  \n> *The orange is orange.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "fields": {
+                "Front": "# 🟡\n\nWhat is this in German?",
+                "Back": "**gelb**\n\nyellow\n\n> Die Banane ist gelb.  \n> *The banana is yellow.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "fields": {
+                "Front": "# 🟢\n\nWhat is this in German?",
+                "Back": "**grün**\n\ngreen\n\n> Der Frosch ist grün.  \n> *The frog is green.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "fields": {
+                "Front": "# 🔵\n\nWhat is this in German?",
+                "Back": "**blau**\n\nblue\n\n> Das Meer ist blau.  \n> *The sea is blue.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "fields": {
+                "Front": "# 🟣\n\nWhat is this in German?",
+                "Back": "**lila**\n\npurple\n\n> Die Blume ist lila.  \n> *The flower is purple.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "fields": {
+                "Front": "# 🟤\n\nWhat is this in German?",
+                "Back": "**braun**\n\nbrown\n\n> Der Bär ist braun.  \n> *The bear is brown.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "fields": {
+                "Front": "# ⚫\n\nWhat is this in German?",
+                "Back": "**schwarz**\n\nblack\n\n> Die Katze ist schwarz.  \n> *The cat is black.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "fields": {
+                "Front": "# ⚪\n\nWhat is this in German?",
+                "Back": "**weiß**\n\nwhite\n\n> Der Schnee ist weiß.  \n> *The snow is white.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 01",
+            "fields": {
+                "Front": "# 🩶\n\nWhat is this in German?",
+                "Back": "**grau**\n\ngrey\n\n> Die Wolke ist grau.  \n> *The cloud is grey.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "fields": {
+                "Front": "# 🩷\n\nWhat is this in German?",
+                "Back": "**rosa**\n\npink\n\n> Das Schwein ist rosa.  \n> *The pig is pink.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "fields": {
+                "Front": "# 1️⃣\n\nWhat is this in German?",
+                "Back": "**eins**\n\none (1)\n\n> Eins, zwei, drei!  \n> *One, two, three!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "fields": {
+                "Front": "# 2️⃣\n\nWhat is this in German?",
+                "Back": "**zwei**\n\ntwo (2)\n\n> Ich habe zwei Katzen.  \n> *I have two cats.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "fields": {
+                "Front": "# 3️⃣\n\nWhat is this in German?",
+                "Back": "**drei**\n\nthree (3)\n\n> Wir sind drei.  \n> *There are three of us.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "fields": {
+                "Front": "# 4️⃣\n\nWhat is this in German?",
+                "Back": "**vier**\n\nfour (4)\n\n> Das Auto hat vier Räder.  \n> *The car has four wheels.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "fields": {
+                "Front": "# 5️⃣\n\nWhat is this in German?",
+                "Back": "**fünf**\n\nfive (5)\n\n> Eine Hand hat fünf Finger.  \n> *A hand has five fingers.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "fields": {
+                "Front": "# 6️⃣\n\nWhat is this in German?",
+                "Back": "**sechs**\n\nsix (6)\n\n> Ein Würfel hat sechs Seiten.  \n> *A die has six sides.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "fields": {
+                "Front": "# 7️⃣\n\nWhat is this in German?",
+                "Back": "**sieben**\n\nseven (7)\n\n> Eine Woche hat sieben Tage.  \n> *A week has seven days.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "fields": {
+                "Front": "# 8️⃣\n\nWhat is this in German?",
+                "Back": "**acht**\n\neight (8)\n\n> Eine Spinne hat acht Beine.  \n> *A spider has eight legs.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 02",
+            "fields": {
+                "Front": "# 9️⃣\n\nWhat is this in German?",
+                "Back": "**neun**\n\nnine (9)\n\n> Es ist neun Uhr.  \n> *It is nine o'clock.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::3. Colours & numbers::Colours & numbers 03",
+            "fields": {
+                "Front": "# 🔟\n\nWhat is this in German?",
+                "Back": "**zehn**\n\nten (10)\n\n> Ich bin zehn Jahre alt.  \n> *I am ten years old.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 01",
+            "fields": {
+                "Front": "# 🍎\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Apfel**\n\napple\n\nPlural: *die Äpfel*\n\n> Der Apfel ist rot.  \n> *The apple is red.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 01",
+            "fields": {
+                "Front": "# 🍌\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Banane**\n\nbanana\n\nPlural: *die Bananen*\n\n> Die Banane ist gelb.  \n> *The banana is yellow.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 01",
+            "fields": {
+                "Front": "# 🍊\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Orange**\n\norange\n\nPlural: *die Orangen*\n\n> Die Orange ist süß.  \n> *The orange is sweet.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 01",
+            "fields": {
+                "Front": "# 🍇\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Traube**\n\ngrape\n\nPlural: *die Trauben*\n\n> Ich esse Trauben.  \n> *I eat grapes.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 01",
+            "fields": {
+                "Front": "# 🍓\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Erdbeere**\n\nstrawberry\n\nPlural: *die Erdbeeren*\n\n> Ich mag Erdbeeren.  \n> *I like strawberries.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 01",
+            "fields": {
+                "Front": "# 🍉\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Wassermelone**\n\nwatermelon\n\nPlural: *die Wassermelonen*\n\n> Die Wassermelone ist groß.  \n> *The watermelon is big.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 01",
+            "fields": {
+                "Front": "# 🍋\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Zitrone**\n\nlemon\n\nPlural: *die Zitronen*\n\n> Die Zitrone ist sauer.  \n> *The lemon is sour.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 01",
+            "fields": {
+                "Front": "# 🍅\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Tomate**\n\ntomato\n\nPlural: *die Tomaten*\n\n> Die Tomate ist rot.  \n> *The tomato is red.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 01",
+            "fields": {
+                "Front": "# 🥕\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Karotte**\n\ncarrot\n\nPlural: *die Karotten*\n\n> Ich esse eine Karotte.  \n> *I eat a carrot.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 01",
+            "fields": {
+                "Front": "# 🥔\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Kartoffel**\n\npotato\n\nPlural: *die Kartoffeln*\n\n> Ich esse Kartoffeln.  \n> *I eat potatoes.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 02",
+            "fields": {
+                "Front": "# 🌽\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Mais**\n\ncorn\n\nNo plural\n\n> Ich mag Mais.  \n> *I like corn.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 02",
+            "fields": {
+                "Front": "# 🧅\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Zwiebel**\n\nonion\n\nPlural: *die Zwiebeln*\n\n> Die Zwiebel ist groß.  \n> *The onion is big.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 02",
+            "fields": {
+                "Front": "# 🥒\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Gurke**\n\ncucumber\n\nPlural: *die Gurken*\n\n> Die Gurke ist grün.  \n> *The cucumber is green.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 02",
+            "fields": {
+                "Front": "# 🍞\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Brot**\n\nbread\n\nPlural: *die Brote*\n\n> Das Brot ist frisch.  \n> *The bread is fresh.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 02",
+            "fields": {
+                "Front": "# 🥐\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Croissant**\n\ncroissant\n\nPlural: *die Croissants*\n\n> Das Croissant ist warm.  \n> *The croissant is warm.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 02",
+            "fields": {
+                "Front": "# 🧀\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Käse**\n\ncheese\n\nPlural: *die Käse*\n\n> Der Käse ist lecker.  \n> *The cheese is tasty.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 02",
+            "fields": {
+                "Front": "# 🥚\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Ei**\n\negg\n\nPlural: *die Eier*\n\n> Das Ei ist kalt.  \n> *The egg is cold.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 02",
+            "fields": {
+                "Front": "# 🥩\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Fleisch**\n\nmeat\n\nNo plural\n\n> Ich esse kein Fleisch.  \n> *I don't eat meat.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 02",
+            "fields": {
+                "Front": "# 🍗\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Hähnchen**\n\nchicken (meat)\n\nPlural: *die Hähnchen*\n\n> Das Hähnchen ist lecker.  \n> *The chicken is tasty.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 02",
+            "fields": {
+                "Front": "# 🍕\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Pizza**\n\npizza\n\nPlural: *die Pizzen*\n\n> Ich esse Pizza.  \n> *I eat pizza.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 03",
+            "fields": {
+                "Front": "# 🍔\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Hamburger**\n\nburger\n\nPlural: *die Hamburger*\n\n> Der Hamburger ist groß.  \n> *The burger is big.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 03",
+            "fields": {
+                "Front": "# 🍟\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Pommes**\n\nchips, fries\n\nPlural: *die Pommes*\n\n> Ich mag Pommes.  \n> *I like fries.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 03",
+            "fields": {
+                "Front": "# 🍝\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Nudeln**\n\npasta, noodles\n\nPlural: *die Nudeln*\n\n> Ich esse gern Nudeln.  \n> *I like eating pasta.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 03",
+            "fields": {
+                "Front": "# 🍚\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Reis**\n\nrice\n\nNo plural\n\n> Der Reis ist heiß.  \n> *The rice is hot.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 03",
+            "fields": {
+                "Front": "# 🥗\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Salat**\n\nsalad\n\nPlural: *die Salate*\n\n> Der Salat ist frisch.  \n> *The salad is fresh.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 03",
+            "fields": {
+                "Front": "# 🍰\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Kuchen**\n\ncake\n\nPlural: *die Kuchen*\n\n> Der Kuchen ist süß.  \n> *The cake is sweet.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 03",
+            "fields": {
+                "Front": "# 🍫\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Schokolade**\n\nchocolate\n\nPlural: *die Schokoladen*\n\n> Ich mag Schokolade.  \n> *I like chocolate.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 03",
+            "fields": {
+                "Front": "# 🍦\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Eis**\n\nice cream\n\nNo plural\n\n> Das Eis ist kalt.  \n> *The ice cream is cold.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 03",
+            "fields": {
+                "Front": "# 🥛\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Milch**\n\nmilk\n\nNo plural\n\n> Die Milch ist kalt.  \n> *The milk is cold.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 03",
+            "fields": {
+                "Front": "# 💧\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Wasser**\n\nwater\n\nNo plural\n\n> Ich trinke Wasser.  \n> *I drink water.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 04",
+            "fields": {
+                "Front": "# ☕\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Kaffee**\n\ncoffee\n\nPlural: *die Kaffees*\n\n> Der Kaffee ist heiß.  \n> *The coffee is hot.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 04",
+            "fields": {
+                "Front": "# 🍵\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Tee**\n\ntea\n\nPlural: *die Tees*\n\n> Der Tee ist heiß.  \n> *The tea is hot.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 04",
+            "fields": {
+                "Front": "# 🧃\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Saft**\n\njuice\n\nPlural: *die Säfte*\n\n> Der Saft ist süß.  \n> *The juice is sweet.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 04",
+            "fields": {
+                "Front": "# 🍺\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Bier**\n\nbeer\n\nPlural: *die Biere*\n\n> Das Bier ist kalt.  \n> *The beer is cold.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 04",
+            "fields": {
+                "Front": "# 🍷\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Wein**\n\nwine\n\nPlural: *die Weine*\n\n> Der Wein ist rot.  \n> *The wine is red.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 04",
+            "fields": {
+                "Front": "# 🥄\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Löffel**\n\nspoon\n\nPlural: *die Löffel*\n\n> Der Löffel ist klein.  \n> *The spoon is small.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 04",
+            "fields": {
+                "Front": "# 🔪\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Messer**\n\nknife\n\nPlural: *die Messer*\n\n> Das Messer ist scharf.  \n> *The knife is sharp.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 04",
+            "fields": {
+                "Front": "# 🍽️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Teller**\n\nplate\n\nPlural: *die Teller*\n\n> Der Teller ist leer.  \n> *The plate is empty.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 04",
+            "fields": {
+                "Front": "# 🥣\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Schüssel**\n\nbowl\n\nPlural: *die Schüsseln*\n\n> Die Schüssel ist voll.  \n> *The bowl is full.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::4. Food & drink::Food & drink 04",
+            "fields": {
+                "Front": "# 🍳\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Pfanne**\n\nfrying pan\n\nPlural: *die Pfannen*\n\n> Die Pfanne ist heiß.  \n> *The frying pan is hot.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 01",
+            "fields": {
+                "Front": "# 🐶\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Hund**\n\ndog\n\nPlural: *die Hunde*\n\n> Der Hund ist klein.  \n> *The dog is small.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 01",
+            "fields": {
+                "Front": "# 🐱\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Katze**\n\ncat\n\nPlural: *die Katzen*\n\n> Die Katze schläft.  \n> *The cat is sleeping.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 01",
+            "fields": {
+                "Front": "# 🐭\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Maus**\n\nmouse\n\nPlural: *die Mäuse*\n\n> Die Maus ist klein.  \n> *The mouse is small.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 01",
+            "fields": {
+                "Front": "# 🐰\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Kaninchen**\n\nrabbit\n\nPlural: *die Kaninchen*\n\n> Das Kaninchen ist weiß.  \n> *The rabbit is white.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 01",
+            "fields": {
+                "Front": "# 🐻\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Bär**\n\nbear\n\nPlural: *die Bären*\n\n> Der Bär ist groß.  \n> *The bear is big.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 01",
+            "fields": {
+                "Front": "# 🦊\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Fuchs**\n\nfox\n\nPlural: *die Füchse*\n\n> Der Fuchs ist schlau.  \n> *The fox is clever.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 01",
+            "fields": {
+                "Front": "# 🐷\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Schwein**\n\npig\n\nPlural: *die Schweine*\n\n> Das Schwein ist rosa.  \n> *The pig is pink.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 01",
+            "fields": {
+                "Front": "# 🐮\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Kuh**\n\ncow\n\nPlural: *die Kühe*\n\n> Die Kuh gibt Milch.  \n> *The cow gives milk.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 01",
+            "fields": {
+                "Front": "# 🐴\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Pferd**\n\nhorse\n\nPlural: *die Pferde*\n\n> Das Pferd ist schnell.  \n> *The horse is fast.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 01",
+            "fields": {
+                "Front": "# 🐑\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Schaf**\n\nsheep\n\nPlural: *die Schafe*\n\n> Das Schaf ist weiß.  \n> *The sheep is white.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 02",
+            "fields": {
+                "Front": "# 🐔\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Huhn**\n\nchicken (bird)\n\nPlural: *die Hühner*\n\n> Das Huhn legt Eier.  \n> *The chicken lays eggs.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 02",
+            "fields": {
+                "Front": "# 🐦\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Vogel**\n\nbird\n\nPlural: *die Vögel*\n\n> Der Vogel singt.  \n> *The bird is singing.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 02",
+            "fields": {
+                "Front": "# 🦆\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Ente**\n\nduck\n\nPlural: *die Enten*\n\n> Die Ente schwimmt.  \n> *The duck is swimming.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 02",
+            "fields": {
+                "Front": "# 🦉\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Eule**\n\nowl\n\nPlural: *die Eulen*\n\n> Die Eule schläft am Tag.  \n> *The owl sleeps during the day.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 02",
+            "fields": {
+                "Front": "# 🐸\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Frosch**\n\nfrog\n\nPlural: *die Frösche*\n\n> Der Frosch ist grün.  \n> *The frog is green.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 02",
+            "fields": {
+                "Front": "# 🐢\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Schildkröte**\n\nturtle\n\nPlural: *die Schildkröten*\n\n> Die Schildkröte ist langsam.  \n> *The turtle is slow.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 02",
+            "fields": {
+                "Front": "# 🐍\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Schlange**\n\nsnake\n\nPlural: *die Schlangen*\n\n> Die Schlange ist lang.  \n> *The snake is long.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 02",
+            "fields": {
+                "Front": "# 🐟\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Fisch**\n\nfish\n\nPlural: *die Fische*\n\n> Der Fisch schwimmt.  \n> *The fish is swimming.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 02",
+            "fields": {
+                "Front": "# 🦈\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Hai**\n\nshark\n\nPlural: *die Haie*\n\n> Der Hai ist gefährlich.  \n> *The shark is dangerous.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 02",
+            "fields": {
+                "Front": "# 🐘\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Elefant**\n\nelephant\n\nPlural: *die Elefanten*\n\n> Der Elefant ist groß.  \n> *The elephant is big.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 03",
+            "fields": {
+                "Front": "# 🦁\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Löwe**\n\nlion\n\nPlural: *die Löwen*\n\n> Der Löwe ist stark.  \n> *The lion is strong.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 03",
+            "fields": {
+                "Front": "# 🐯\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Tiger**\n\ntiger\n\nPlural: *die Tiger*\n\n> Der Tiger ist schnell.  \n> *The tiger is fast.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 03",
+            "fields": {
+                "Front": "# 🐵\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Affe**\n\nmonkey\n\nPlural: *die Affen*\n\n> Der Affe isst eine Banane.  \n> *The monkey is eating a banana.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 03",
+            "fields": {
+                "Front": "# 🦒\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Giraffe**\n\ngiraffe\n\nPlural: *die Giraffen*\n\n> Die Giraffe ist sehr groß.  \n> *The giraffe is very tall.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 03",
+            "fields": {
+                "Front": "# 🐝\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Biene**\n\nbee\n\nPlural: *die Bienen*\n\n> Die Biene macht Honig.  \n> *The bee makes honey.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 03",
+            "fields": {
+                "Front": "# 🦋\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Schmetterling**\n\nbutterfly\n\nPlural: *die Schmetterlinge*\n\n> Der Schmetterling ist bunt.  \n> *The butterfly is colourful.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 03",
+            "fields": {
+                "Front": "# 🐜\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Ameise**\n\nant\n\nPlural: *die Ameisen*\n\n> Die Ameise ist klein.  \n> *The ant is small.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 03",
+            "fields": {
+                "Front": "# 🕷️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Spinne**\n\nspider\n\nPlural: *die Spinnen*\n\n> Die Spinne ist schwarz.  \n> *The spider is black.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::5. Animals::Animals 03",
+            "fields": {
+                "Front": "# 🐌\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Schnecke**\n\nsnail\n\nPlural: *die Schnecken*\n\n> Die Schnecke ist langsam.  \n> *The snail is slow.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 01",
+            "fields": {
+                "Front": "# ☀️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Sonne**\n\nsun\n\nNo plural\n\n> Die Sonne scheint.  \n> *The sun is shining.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 01",
+            "fields": {
+                "Front": "# 🌙\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Mond**\n\nmoon\n\nPlural: *die Monde*\n\n> Der Mond ist hell.  \n> *The moon is bright.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 01",
+            "fields": {
+                "Front": "# ⭐\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Stern**\n\nstar\n\nPlural: *die Sterne*\n\n> Der Stern ist hell.  \n> *The star is bright.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 01",
+            "fields": {
+                "Front": "# ☁️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Wolke**\n\ncloud\n\nPlural: *die Wolken*\n\n> Die Wolke ist grau.  \n> *The cloud is grey.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 01",
+            "fields": {
+                "Front": "# 🌧️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Regen**\n\nrain\n\nNo plural\n\n> Der Regen ist kalt.  \n> *The rain is cold.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 01",
+            "fields": {
+                "Front": "# ❄️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Schnee**\n\nsnow\n\nNo plural\n\n> Der Schnee ist weiß.  \n> *The snow is white.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 01",
+            "fields": {
+                "Front": "# 🌈\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Regenbogen**\n\nrainbow\n\nPlural: *die Regenbögen*\n\n> Der Regenbogen ist bunt.  \n> *The rainbow is colourful.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 01",
+            "fields": {
+                "Front": "# 🌳\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Baum**\n\ntree\n\nPlural: *die Bäume*\n\n> Der Baum ist hoch.  \n> *The tree is tall.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 01",
+            "fields": {
+                "Front": "# 🌻\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Sonnenblume**\n\nsunflower\n\nPlural: *die Sonnenblumen*\n\n> Die Sonnenblume ist gelb.  \n> *The sunflower is yellow.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 01",
+            "fields": {
+                "Front": "# 🌹\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Rose**\n\nrose\n\nPlural: *die Rosen*\n\n> Die Rose ist rot.  \n> *The rose is red.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 02",
+            "fields": {
+                "Front": "# 🍂\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Blatt**\n\nleaf\n\nPlural: *die Blätter*\n\n> Das Blatt ist braun.  \n> *The leaf is brown.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 02",
+            "fields": {
+                "Front": "# ⛰️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Berg**\n\nmountain\n\nPlural: *die Berge*\n\n> Der Berg ist hoch.  \n> *The mountain is high.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 02",
+            "fields": {
+                "Front": "# 🌊\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Meer**\n\nsea\n\nPlural: *die Meere*\n\n> Das Meer ist blau.  \n> *The sea is blue.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 02",
+            "fields": {
+                "Front": "# 🏖️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Strand**\n\nbeach\n\nPlural: *die Strände*\n\n> Der Strand ist schön.  \n> *The beach is beautiful.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 02",
+            "fields": {
+                "Front": "# 👁️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Auge**\n\neye\n\nPlural: *die Augen*\n\n> Ich habe blaue Augen.  \n> *I have blue eyes.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 02",
+            "fields": {
+                "Front": "# 👂\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Ohr**\n\near\n\nPlural: *die Ohren*\n\n> Mein Ohr tut weh.  \n> *My ear hurts.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 02",
+            "fields": {
+                "Front": "# 👃\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Nase**\n\nnose\n\nPlural: *die Nasen*\n\n> Meine Nase ist kalt.  \n> *My nose is cold.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 02",
+            "fields": {
+                "Front": "# 👄\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Mund**\n\nmouth\n\nPlural: *die Münder*\n\n> Mach den Mund auf!  \n> *Open your mouth!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 02",
+            "fields": {
+                "Front": "# 🦷\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Zahn**\n\ntooth\n\nPlural: *die Zähne*\n\n> Der Zahn tut weh.  \n> *The tooth hurts.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 02",
+            "fields": {
+                "Front": "# 🖐️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**die Hand**\n\nhand\n\nPlural: *die Hände*\n\n> Meine Hände sind kalt.  \n> *My hands are cold.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 03",
+            "fields": {
+                "Front": "# 🦶\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Fuß**\n\nfoot\n\nPlural: *die Füße*\n\n> Mein Fuß tut weh.  \n> *My foot hurts.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 03",
+            "fields": {
+                "Front": "# 🦵\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Bein**\n\nleg\n\nPlural: *die Beine*\n\n> Das Bein ist lang.  \n> *The leg is long.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 03",
+            "fields": {
+                "Front": "# 💪\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**der Arm**\n\narm\n\nPlural: *die Arme*\n\n> Mein Arm tut weh.  \n> *My arm hurts.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::6. Nature & body::Nature & body 03",
+            "fields": {
+                "Front": "# ❤️\n\nWhat is this called in German? (with der / die / das)",
+                "Back": "**das Herz**\n\nheart\n\nPlural: *die Herzen*\n\n> Das Herz schlägt schnell.  \n> *The heart is beating fast.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 01",
+            "fields": {
+                "Front": "# 😋\n\nWhat is this person doing? (in German)",
+                "Back": "**essen**\n\nto eat\n\n*ich esse*\n\n> Ich esse einen Apfel.  \n> *I am eating an apple.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 01",
+            "fields": {
+                "Front": "# 🥤\n\nWhat is this person doing? (in German)",
+                "Back": "**trinken**\n\nto drink\n\n*ich trinke*\n\n> Ich trinke Wasser.  \n> *I drink water.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 01",
+            "fields": {
+                "Front": "# 😴\n\nWhat is this person doing? (in German)",
+                "Back": "**schlafen**\n\nto sleep\n\n*ich schlafe*\n\n> Ich schlafe gern.  \n> *I like sleeping.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 01",
+            "fields": {
+                "Front": "# 🚶\n\nWhat is this person doing? (in German)",
+                "Back": "**gehen**\n\nto go, to walk\n\n*ich gehe*\n\n> Ich gehe zur Schule.  \n> *I go to school.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 01",
+            "fields": {
+                "Front": "# 🏃\n\nWhat is this person doing? (in German)",
+                "Back": "**rennen**\n\nto run\n\n*ich renne*\n\n> Ich renne schnell.  \n> *I run fast.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 01",
+            "fields": {
+                "Front": "# 🏊\n\nWhat is this person doing? (in German)",
+                "Back": "**schwimmen**\n\nto swim\n\n*ich schwimme*\n\n> Ich schwimme im Meer.  \n> *I swim in the sea.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 01",
+            "fields": {
+                "Front": "# 📖\n\nWhat is this person doing? (in German)",
+                "Back": "**lesen**\n\nto read\n\n*ich lese*\n\n> Ich lese ein Buch.  \n> *I am reading a book.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 01",
+            "fields": {
+                "Front": "# ✍️\n\nWhat is this person doing? (in German)",
+                "Back": "**schreiben**\n\nto write\n\n*ich schreibe*\n\n> Ich schreibe einen Brief.  \n> *I am writing a letter.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 01",
+            "fields": {
+                "Front": "# 🧑‍🍳\n\nWhat is this person doing? (in German)",
+                "Back": "**kochen**\n\nto cook\n\n*ich koche*\n\n> Ich koche Nudeln.  \n> *I am cooking pasta.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 01",
+            "fields": {
+                "Front": "# 💃\n\nWhat is this person doing? (in German)",
+                "Back": "**tanzen**\n\nto dance\n\n*ich tanze*\n\n> Ich tanze gern.  \n> *I like dancing.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 02",
+            "fields": {
+                "Front": "# 🧑‍🎤\n\nWhat is this person doing? (in German)",
+                "Back": "**singen**\n\nto sing\n\n*ich singe*\n\n> Ich singe ein Lied.  \n> *I sing a song.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 02",
+            "fields": {
+                "Front": "# 😂\n\nWhat is this person doing? (in German)",
+                "Back": "**lachen**\n\nto laugh\n\n*ich lache*\n\n> Ich lache viel.  \n> *I laugh a lot.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 02",
+            "fields": {
+                "Front": "# 😭\n\nWhat is this person doing? (in German)",
+                "Back": "**weinen**\n\nto cry\n\n*ich weine*\n\n> Das Baby weint.  \n> *The baby is crying.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 02",
+            "fields": {
+                "Front": "# 🗣️\n\nWhat is this person doing? (in German)",
+                "Back": "**sprechen**\n\nto speak\n\n*ich spreche*\n\n> Ich spreche Deutsch.  \n> *I speak German.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 02",
+            "fields": {
+                "Front": "# 🎧\n\nWhat is this person doing? (in German)",
+                "Back": "**hören**\n\nto listen, to hear\n\n*ich höre*\n\n> Ich höre Musik.  \n> *I am listening to music.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 02",
+            "fields": {
+                "Front": "# 👀\n\nWhat is this person doing? (in German)",
+                "Back": "**sehen**\n\nto see\n\n*ich sehe*\n\n> Ich sehe einen Vogel.  \n> *I see a bird.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 02",
+            "fields": {
+                "Front": "# 🚴\n\nWhat is this person doing? (in German)",
+                "Back": "**fahren**\n\nto ride, to drive\n\n*ich fahre*\n\n> Ich fahre Fahrrad.  \n> *I ride a bicycle.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 02",
+            "fields": {
+                "Front": "# 🛫\n\nWhat is this person doing? (in German)",
+                "Back": "**fliegen**\n\nto fly\n\n*ich fliege*\n\n> Ich fliege nach Berlin.  \n> *I am flying to Berlin.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 02",
+            "fields": {
+                "Front": "# 🎮\n\nWhat is this person doing? (in German)",
+                "Back": "**spielen**\n\nto play\n\n*ich spiele*\n\n> Ich spiele gern.  \n> *I like playing.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 02",
+            "fields": {
+                "Front": "# 🛍️\n\nWhat is this person doing? (in German)",
+                "Back": "**kaufen**\n\nto buy\n\n*ich kaufe*\n\n> Ich kaufe Brot.  \n> *I am buying bread.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 03",
+            "fields": {
+                "Front": "# 🧑‍💻\n\nWhat is this person doing? (in German)",
+                "Back": "**arbeiten**\n\nto work\n\n*ich arbeite*\n\n> Ich arbeite heute.  \n> *I am working today.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 03",
+            "fields": {
+                "Front": "# 🧑‍🎓\n\nWhat is this person doing? (in German)",
+                "Back": "**lernen**\n\nto learn\n\n*ich lerne*\n\n> Ich lerne Deutsch.  \n> *I am learning German.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 03",
+            "fields": {
+                "Front": "# ⏳\n\nWhat is this person doing? (in German)",
+                "Back": "**warten**\n\nto wait\n\n*ich warte*\n\n> Ich warte auf den Bus.  \n> *I am waiting for the bus.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 03",
+            "fields": {
+                "Front": "# 🔓\n\nWhat is this person doing? (in German)",
+                "Back": "**öffnen**\n\nto open\n\n*ich öffne*\n\n> Ich öffne die Tür.  \n> *I open the door.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 03",
+            "fields": {
+                "Front": "# 🔒\n\nWhat is this person doing? (in German)",
+                "Back": "**schließen**\n\nto close, to lock\n\n*ich schließe*\n\n> Ich schließe das Fenster.  \n> *I close the window.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 03",
+            "fields": {
+                "Front": "# 🧍\n\nWhat is this person doing? (in German)",
+                "Back": "**stehen**\n\nto stand\n\n*ich stehe*\n\n> Ich stehe hier.  \n> *I am standing here.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 03",
+            "fields": {
+                "Front": "# 👋\n\nWhat is this person doing? (in German)",
+                "Back": "**winken**\n\nto wave\n\n*ich winke*\n\n> Ich winke dir.  \n> *I wave at you.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 03",
+            "fields": {
+                "Front": "# 👏\n\nWhat is this person doing? (in German)",
+                "Back": "**klatschen**\n\nto clap\n\n*ich klatsche*\n\n> Ich klatsche laut.  \n> *I clap loudly.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 03",
+            "fields": {
+                "Front": "# 🫂\n\nWhat is this person doing? (in German)",
+                "Back": "**umarmen**\n\nto hug\n\n*ich umarme*\n\n> Ich umarme meine Mama.  \n> *I hug my mum.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 03",
+            "fields": {
+                "Front": "# 📞\n\nWhat is this person doing? (in German)",
+                "Back": "**telefonieren**\n\nto make a phone call\n\n*ich telefoniere*\n\n> Ich telefoniere mit Anna.  \n> *I am on the phone with Anna.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 04",
+            "fields": {
+                "Front": "# 🤔\n\nWhat is this person doing? (in German)",
+                "Back": "**denken**\n\nto think\n\n*ich denke*\n\n> Ich denke an dich.  \n> *I am thinking of you.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 04",
+            "fields": {
+                "Front": "# 🎨\n\nWhat is this person doing? (in German)",
+                "Back": "**malen**\n\nto paint, to draw\n\n*ich male*\n\n> Ich male ein Bild.  \n> *I am painting a picture.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "1. Name it::7. Actions::Actions 04",
+            "fields": {
+                "Front": "# 📸\n\nWhat is this person doing? (in German)",
+                "Back": "**fotografieren**\n\nto take photos\n\n*ich fotografiere*\n\n> Ich fotografiere den Hund.  \n> *I am photographing the dog.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "name-it"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 01",
+            "fields": {
+                "Front": "You meet someone in the morning.\n\n*What do you say?*",
+                "Back": "**Guten Morgen!**\n\n*Good morning!*\n\nAnother way:\n\n- Morgen! — *Morning!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 01",
+            "fields": {
+                "Front": "You meet someone during the day.\n\n*What do you say?*",
+                "Back": "**Guten Tag!**\n\n*Hello! (lit. good day)*\n\nAnother way:\n\n- Hallo! — *Hi!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 01",
+            "fields": {
+                "Front": "You meet someone in the evening.\n\n*What do you say?*",
+                "Back": "**Guten Abend!**\n\n*Good evening!*\n\nAnother way:\n\n- Hallo! — *Hi!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 01",
+            "fields": {
+                "Front": "You say goodbye.\n\n*What do you say?*",
+                "Back": "**Auf Wiedersehen!**\n\n*Goodbye!*\n\nAnother way:\n\n- Tschüss! — *Bye!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 01",
+            "fields": {
+                "Front": "You say goodnight.\n\n*What do you say?*",
+                "Back": "**Gute Nacht!**\n\n*Good night!*\n\nAnother way:\n\n- Schlaf gut! — *Sleep well!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 01",
+            "fields": {
+                "Front": "You ask a friend how they are.\n\n*What do you say?*",
+                "Back": "**Wie geht's?**\n\n*How are you?*\n\nAnother way:\n\n- Wie geht es dir? — *How are you doing?*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 01",
+            "fields": {
+                "Front": "You ask a stranger how they are (formal).\n\n*What do you say?*",
+                "Back": "**Wie geht es Ihnen?**\n\n*How are you? (formal)*\n\nAnother way:\n\n- Wie geht's Ihnen? — *How are you? (formal)*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 01",
+            "fields": {
+                "Front": "You are fine.\n\n*What do you say?*",
+                "Back": "**Gut, danke. Und dir?**\n\n*Fine, thanks. And you?*\n\nAnother way:\n\n- Mir geht es gut. — *I'm fine.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 01",
+            "fields": {
+                "Front": "You are so-so.\n\n*What do you say?*",
+                "Back": "**Es geht.**\n\n*So-so.*\n\nAnother way:\n\n- Nicht so gut. — *Not so good.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 01",
+            "fields": {
+                "Front": "You tell someone your name.\n\n*What do you say?*",
+                "Back": "**Ich heiße Anna.**\n\n*My name is Anna.*\n\nAnother way:\n\n- Mein Name ist Anna. — *My name is Anna.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 02",
+            "fields": {
+                "Front": "You ask a friend their name.\n\n*What do you say?*",
+                "Back": "**Wie heißt du?**\n\n*What is your name?*\n\nAnother way:\n\n- Wie heißen Sie? — *What is your name? (formal)*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 02",
+            "fields": {
+                "Front": "You ask where a friend is from.\n\n*What do you say?*",
+                "Back": "**Woher kommst du?**\n\n*Where are you from?*\n\nAnother way:\n\n- Woher kommen Sie? — *Where are you from? (formal)*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 02",
+            "fields": {
+                "Front": "You say where you are from.\n\n*What do you say?*",
+                "Back": "**Ich komme aus Spanien.**\n\n*I come from Spain.*\n\nAnother way:\n\n- Ich bin aus Spanien. — *I am from Spain.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 02",
+            "fields": {
+                "Front": "You meet someone for the first time.\n\n*What do you say?*",
+                "Back": "**Freut mich!**\n\n*Nice to meet you!*\n\nAnother way:\n\n- Schön, dich kennenzulernen. — *Nice to meet you.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 02",
+            "fields": {
+                "Front": "You hand someone something.\n\n*What do you say?*",
+                "Back": "**Bitte schön.**\n\n*Here you are.*\n\nAnother way:\n\n- Bitte. — *Please. / Here you go.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 02",
+            "fields": {
+                "Front": "Someone gives you something.\n\n*What do you say?*",
+                "Back": "**Danke!**\n\n*Thank you!*\n\nAnother way:\n\n- Vielen Dank! — *Thank you very much!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 02",
+            "fields": {
+                "Front": "Someone thanks you.\n\n*What do you say?*",
+                "Back": "**Bitte!**\n\n*You're welcome!*\n\nAnother way:\n\n- Gern geschehen! — *My pleasure!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 02",
+            "fields": {
+                "Front": "You bump into someone.\n\n*What do you say?*",
+                "Back": "**Entschuldigung!**\n\n*Sorry! / Excuse me!*\n\nAnother way:\n\n- Tut mir leid. — *I'm sorry.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 02",
+            "fields": {
+                "Front": "Someone asks if you want something and you do.\n\n*What do you say?*",
+                "Back": "**Ja, gern.**\n\n*Yes, gladly.*\n\nAnother way:\n\n- Ja, bitte. — *Yes, please.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 02",
+            "fields": {
+                "Front": "Someone offers something you don't want.\n\n*What do you say?*",
+                "Back": "**Nein, danke.**\n\n*No, thank you.*\n\nAnother way:\n\n- Nein, danke, das ist nett. — *No, thank you, that is kind.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 03",
+            "fields": {
+                "Front": "You did not understand.\n\n*What do you say?*",
+                "Back": "**Ich verstehe nicht.**\n\n*I don't understand.*\n\nAnother way:\n\n- Das verstehe ich nicht. — *I don't understand that.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 03",
+            "fields": {
+                "Front": "You want someone to say it again.\n\n*What do you say?*",
+                "Back": "**Noch einmal, bitte.**\n\n*One more time, please.*\n\nAnother way:\n\n- Können Sie das bitte wiederholen? — *Can you repeat that, please?*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 03",
+            "fields": {
+                "Front": "Someone speaks too fast.\n\n*What do you say?*",
+                "Back": "**Langsamer, bitte.**\n\n*Slower, please.*\n\nAnother way:\n\n- Sprechen Sie bitte langsamer. — *Please speak more slowly.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 03",
+            "fields": {
+                "Front": "You want to know if someone speaks English.\n\n*What do you say?*",
+                "Back": "**Sprechen Sie Englisch?**\n\n*Do you speak English? (formal)*\n\nAnother way:\n\n- Sprichst du Englisch? — *Do you speak English?*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 03",
+            "fields": {
+                "Front": "You say how well you speak German.\n\n*What do you say?*",
+                "Back": "**Ich spreche ein bisschen Deutsch.**\n\n*I speak a little German.*\n\nAnother way:\n\n- Ich lerne Deutsch. — *I am learning German.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 03",
+            "fields": {
+                "Front": "You want a word in German.\n\n*What do you say?*",
+                "Back": "**Wie sagt man \"apple\" auf Deutsch?**\n\n*How do you say \"apple\" in German?*\n\nAnother way:\n\n- Was heißt \"apple\" auf Deutsch? — *What does \"apple\" mean in German?*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 03",
+            "fields": {
+                "Front": "You order a coffee.\n\n*What do you say?*",
+                "Back": "**Einen Kaffee, bitte.**\n\n*A coffee, please.*\n\nAnother way:\n\n- Ich möchte einen Kaffee. — *I would like a coffee.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 03",
+            "fields": {
+                "Front": "You order water.\n\n*What do you say?*",
+                "Back": "**Ein Wasser, bitte.**\n\n*A water, please.*\n\nAnother way:\n\n- Ich hätte gern ein Wasser. — *I would like a water.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 03",
+            "fields": {
+                "Front": "You want to see the menu.\n\n*What do you say?*",
+                "Back": "**Die Speisekarte, bitte.**\n\n*The menu, please.*\n\nAnother way:\n\n- Haben Sie eine Speisekarte? — *Do you have a menu?*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 03",
+            "fields": {
+                "Front": "You want to pay in a restaurant.\n\n*What do you say?*",
+                "Back": "**Zahlen, bitte!**\n\n*The bill, please!*\n\nAnother way:\n\n- Die Rechnung, bitte. — *The bill, please.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 04",
+            "fields": {
+                "Front": "You want to know the price.\n\n*What do you say?*",
+                "Back": "**Wie viel kostet das?**\n\n*How much is that?*\n\nAnother way:\n\n- Was kostet das? — *What does that cost?*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 04",
+            "fields": {
+                "Front": "Something costs too much.\n\n*What do you say?*",
+                "Back": "**Das ist zu teuer.**\n\n*That is too expensive.*\n\nAnother way:\n\n- Das ist teuer. — *That is expensive.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 04",
+            "fields": {
+                "Front": "You decide to buy something.\n\n*What do you say?*",
+                "Back": "**Ich nehme das.**\n\n*I'll take it.*\n\nAnother way:\n\n- Das nehme ich. — *I'll take that.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 04",
+            "fields": {
+                "Front": "You are looking for the station.\n\n*What do you say?*",
+                "Back": "**Wo ist der Bahnhof?**\n\n*Where is the train station?*\n\nAnother way:\n\n- Wo ist die Toilette? — *Where is the toilet?*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 04",
+            "fields": {
+                "Front": "Someone tells you the way.\n\n*What do you say?*",
+                "Back": "**Geradeaus, dann links.**\n\n*Straight ahead, then left.*\n\nAnother way:\n\n- Dann rechts. — *Then right.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 04",
+            "fields": {
+                "Front": "You need help.\n\n*What do you say?*",
+                "Back": "**Können Sie mir helfen?**\n\n*Can you help me?*\n\nAnother way:\n\n- Hilfe! — *Help!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 04",
+            "fields": {
+                "Front": "You don't know.\n\n*What do you say?*",
+                "Back": "**Ich weiß nicht.**\n\n*I don't know.*\n\nAnother way:\n\n- Keine Ahnung. — *No idea.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 04",
+            "fields": {
+                "Front": "You raise a glass.\n\n*What do you say?*",
+                "Back": "**Prost!**\n\n*Cheers!*\n\nAnother way:\n\n- Zum Wohl! — *To your health!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 04",
+            "fields": {
+                "Front": "Someone starts to eat.\n\n*What do you say?*",
+                "Back": "**Guten Appetit!**\n\n*Enjoy your meal!*\n\nAnother way:\n\n- Mahlzeit! — *Enjoy your meal! (casual)*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 04",
+            "fields": {
+                "Front": "It is someone's birthday.\n\n*What do you say?*",
+                "Back": "**Alles Gute zum Geburtstag!**\n\n*Happy birthday!*\n\nAnother way:\n\n- Herzlichen Glückwunsch! — *Congratulations!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 05",
+            "fields": {
+                "Front": "You'll see a friend later.\n\n*What do you say?*",
+                "Back": "**Bis später!**\n\n*See you later!*\n\nAnother way:\n\n- Bis morgen! — *See you tomorrow!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 05",
+            "fields": {
+                "Front": "It is Friday and you say goodbye.\n\n*What do you say?*",
+                "Back": "**Schönes Wochenende!**\n\n*Have a nice weekend!*\n\nAnother way:\n\n- Schönen Tag noch! — *Have a nice day!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 05",
+            "fields": {
+                "Front": "You say how old you are.\n\n*What do you say?*",
+                "Back": "**Ich bin zwanzig Jahre alt.**\n\n*I am twenty years old.*\n\nAnother way:\n\n- Ich bin zwanzig. — *I am twenty.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 05",
+            "fields": {
+                "Front": "You ask a friend how old they are.\n\n*What do you say?*",
+                "Back": "**Wie alt bist du?**\n\n*How old are you?*\n\nAnother way:\n\n- Wie alt sind Sie? — *How old are you? (formal)*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 05",
+            "fields": {
+                "Front": "You need a moment.\n\n*What do you say?*",
+                "Back": "**Einen Moment, bitte.**\n\n*One moment, please.*\n\nAnother way:\n\n- Moment mal! — *Just a moment!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 05",
+            "fields": {
+                "Front": "You are hungry.\n\n*What do you say?*",
+                "Back": "**Ich habe Hunger.**\n\n*I am hungry.*\n\nAnother way:\n\n- Ich habe Durst. — *I am thirsty.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 05",
+            "fields": {
+                "Front": "You are tired.\n\n*What do you say?*",
+                "Back": "**Ich bin müde.**\n\n*I am tired.*\n\nAnother way:\n\n- Ich bin krank. — *I am ill.*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 05",
+            "fields": {
+                "Front": "Someone suggests something you like.\n\n*What do you say?*",
+                "Back": "**Gute Idee!**\n\n*Good idea!*\n\nAnother way:\n\n- Das ist toll! — *That's great!*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "2. What to say::Phrases 05",
+            "fields": {
+                "Front": "You ask the time.\n\n*What do you say?*",
+                "Back": "**Wie spät ist es?**\n\n*What time is it?*\n\nAnother way:\n\n- Wie viel Uhr ist es? — *What time is it?*"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "situation"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 📕\n\n…… Buch\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# ✏️\n\n…… Bleistift\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🖊️\n\n…… Kugelschreiber\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# ✂️\n\n…… Schere\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🔑\n\n…… Schlüssel\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 📱\n\n…… Handy\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 💻\n\n…… Computer\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 📺\n\n…… Fernseher\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# ⌚\n\n…… Uhr\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# ⏰\n\n…… Wecker\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 💡\n\n…… Licht\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🚪\n\n…… Tür\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🪟\n\n…… Fenster\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🛏️\n\n…… Bett\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🪑\n\n…… Stuhl\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🛋️\n\n…… Sofa\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🪞\n\n…… Spiegel\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧹\n\n…… Besen\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🛁\n\n…… Badewanne\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 01",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🚿\n\n…… Dusche\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🪥\n\n…… Zahnbürste\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧼\n\n…… Seife\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🕯️\n\n…… Kerze\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🔦\n\n…… Taschenlampe\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🎒\n\n…… Rucksack\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👜\n\n…… Tasche\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# ☂️\n\n…… Regenschirm\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👓\n\n…… Brille\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 💍\n\n…… Ring\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🎁\n\n…… Geschenk\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 💰\n\n…… Geld\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 📦\n\n…… Paket\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# ✉️\n\n…… Brief\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🗺️\n\n…… Karte\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 📷\n\n…… Kamera\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🎈\n\n…… Luftballon\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# ⚽\n\n…… Fußball\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🎸\n\n…… Gitarre\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🎹\n\n…… Klavier\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 02",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧸\n\n…… Teddybär\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👕\n\n…… T-Shirt\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👖\n\n…… Hose\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👗\n\n…… Kleid\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧥\n\n…… Jacke\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👟\n\n…… Schuh\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧦\n\n…… Socke\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧢\n\n…… Kappe\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧣\n\n…… Schal\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧤\n\n…… Handschuh\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🔔\n\n…… Glocke\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🔥\n\n…… Feuer\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👶\n\n…… Baby\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👦\n\n…… Junge\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👧\n\n…… Mädchen\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👨\n\n…… Mann\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👩\n\n…… Frau\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🏠\n\n…… Haus\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🏫\n\n…… Schule\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🏥\n\n…… Krankenhaus\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 03",
+            "kind": "type",
+            "fields": {
+                "Front": "# ⛪\n\n…… Kirche\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🏨\n\n…… Hotel\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🏦\n\n…… Bank\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🚉\n\n…… Bahnhof\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🚗\n\n…… Auto\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🚌\n\n…… Bus\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🚲\n\n…… Fahrrad\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🚆\n\n…… Zug\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# ✈️\n\n…… Flugzeug\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🚢\n\n…… Schiff\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🚑\n\n…… Krankenwagen\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🚦\n\n…… Ampel\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍎\n\n…… Apfel\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍌\n\n…… Banane\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍊\n\n…… Orange\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍇\n\n…… Traube\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍓\n\n…… Erdbeere\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍉\n\n…… Wassermelone\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍋\n\n…… Zitrone\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍅\n\n…… Tomate\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 04",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🥕\n\n…… Karotte\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🥔\n\n…… Kartoffel\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🌽\n\n…… Mais\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧅\n\n…… Zwiebel\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🥒\n\n…… Gurke\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍞\n\n…… Brot\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🥐\n\n…… Croissant\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧀\n\n…… Käse\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🥚\n\n…… Ei\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🥩\n\n…… Fleisch\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍗\n\n…… Hähnchen\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍕\n\n…… Pizza\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍔\n\n…… Hamburger\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍟\n\n…… Pommes\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍝\n\n…… Nudeln\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍚\n\n…… Reis\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🥗\n\n…… Salat\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍰\n\n…… Kuchen\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍫\n\n…… Schokolade\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍦\n\n…… Eis\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 05",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🥛\n\n…… Milch\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 💧\n\n…… Wasser\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# ☕\n\n…… Kaffee\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍵\n\n…… Tee\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🧃\n\n…… Saft\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍺\n\n…… Bier\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍷\n\n…… Wein\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🥄\n\n…… Löffel\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🔪\n\n…… Messer\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍽️\n\n…… Teller\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🥣\n\n…… Schüssel\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍳\n\n…… Pfanne\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐶\n\n…… Hund\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐱\n\n…… Katze\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐭\n\n…… Maus\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐰\n\n…… Kaninchen\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐻\n\n…… Bär\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🦊\n\n…… Fuchs\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐷\n\n…… Schwein\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐮\n\n…… Kuh\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 06",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐴\n\n…… Pferd\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐑\n\n…… Schaf\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐔\n\n…… Huhn\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐦\n\n…… Vogel\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🦆\n\n…… Ente\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🦉\n\n…… Eule\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐸\n\n…… Frosch\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐢\n\n…… Schildkröte\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐍\n\n…… Schlange\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐟\n\n…… Fisch\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🦈\n\n…… Hai\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐘\n\n…… Elefant\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🦁\n\n…… Löwe\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐯\n\n…… Tiger\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐵\n\n…… Affe\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🦒\n\n…… Giraffe\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐝\n\n…… Biene\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🦋\n\n…… Schmetterling\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐜\n\n…… Ameise\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🕷️\n\n…… Spinne\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 07",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🐌\n\n…… Schnecke\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# ☀️\n\n…… Sonne\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🌙\n\n…… Mond\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# ⭐\n\n…… Stern\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# ☁️\n\n…… Wolke\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🌧️\n\n…… Regen\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# ❄️\n\n…… Schnee\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🌈\n\n…… Regenbogen\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🌳\n\n…… Baum\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🌻\n\n…… Sonnenblume\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🌹\n\n…… Rose\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🍂\n\n…… Blatt\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# ⛰️\n\n…… Berg\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🌊\n\n…… Meer\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🏖️\n\n…… Strand\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👁️\n\n…… Auge\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👂\n\n…… Ohr\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👃\n\n…… Nase\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 👄\n\n…… Mund\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🦷\n\n…… Zahn\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 08",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🖐️\n\n…… Hand\n\nder, die or das?",
+                "Back": "die"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 09",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🦶\n\n…… Fuß\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 09",
+            "kind": "type",
+            "fields": {
+                "Front": "# 🦵\n\n…… Bein\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 09",
+            "kind": "type",
+            "fields": {
+                "Front": "# 💪\n\n…… Arm\n\nder, die or das?",
+                "Back": "der"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        },
+        {
+            "deck": "3. Type it (articles)::Articles 09",
+            "kind": "type",
+            "fields": {
+                "Front": "# ❤️\n\n…… Herz\n\nder, die or das?",
+                "Back": "das"
+            },
+            "tags": [
+                "german",
+                "a0",
+                "article"
+            ]
+        }
+    ]
+}

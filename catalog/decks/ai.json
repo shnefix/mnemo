@@ -1,0 +1,4499 @@
+{
+    "id": "ai",
+    "version": 2,
+    "root": "AI & ML",
+    "decks": [
+        {
+            "path": "",
+            "settings": {
+                "newPerDay": 15,
+                "language": "en"
+            }
+        },
+        {
+            "path": "1. History",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "1. History::History 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "1. History::History 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "1. History::History 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "1. History::History 04",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "1. History::History 05",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "2. People",
+            "settings": {
+                "newPerDay": 1,
+                "language": "en"
+            }
+        },
+        {
+            "path": "2. People::People 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "2. People::People 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "2. People::People 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "3. Landmark papers",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "3. Landmark papers::Papers 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "3. Landmark papers::Papers 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "3. Landmark papers::Papers 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "3. Landmark papers::Papers 04",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "4. Failures & ethics",
+            "settings": {
+                "newPerDay": 1,
+                "language": "en"
+            }
+        },
+        {
+            "path": "4. Failures & ethics::Cases 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "4. Failures & ethics::Cases 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "5. Confusable pairs",
+            "settings": {
+                "newPerDay": 3,
+                "language": "en"
+            }
+        },
+        {
+            "path": "5. Confusable pairs::Pairs 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "5. Confusable pairs::Pairs 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "5. Confusable pairs::Pairs 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "5. Confusable pairs::Pairs 04",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "6. Formulas",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "6. Formulas::Formulas 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "6. Formulas::Formulas 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "6. Formulas::Formulas 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Diagrams",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Diagrams::Diagrams 01",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Diagrams::Diagrams 02",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Diagrams::Diagrams 03",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Diagrams::Diagrams 04",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Diagrams::Diagrams 05",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Diagrams::Diagrams 06",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "8. What's wrong?",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "8. What's wrong?::Debugging 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "8. What's wrong?::Debugging 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "8. What's wrong?::Debugging 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "9. Numbers to know",
+            "settings": {
+                "newPerDay": 1,
+                "language": "en"
+            }
+        },
+        {
+            "path": "9. Numbers to know::Numbers 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "9. Numbers to know::Numbers 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "9. Numbers to know::Numbers 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "10. Code",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "10. Code::Code 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "10. Code::Code 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "10. Code::Code 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "11. Tools",
+            "settings": {
+                "newPerDay": 1,
+                "language": "en"
+            }
+        },
+        {
+            "path": "11. Tools::Tools 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "11. Tools::Tools 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "11. Tools::Tools 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "12. Writing prompts",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "12. Writing prompts::Prompts 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "12. Writing prompts::Prompts 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        }
+    ],
+    "notes": [
+        {
+            "deck": "1. History::History 01",
+            "fields": {
+                "Front": "**McCulloch and Pitts' artificial neuron**\n\n*When was it, and why does it matter?*",
+                "Back": "**1943**\n\nThe first mathematical model of a neuron: weighted inputs, a threshold, an on/off output. Every artificial neural network descends from it."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "1. History::History 01",
+            "fields": {
+                "Front": "**Turing's \"Computing Machinery and Intelligence\"**\n\n*When was it, and why does it matter?*",
+                "Back": "**1950**\n\nTuring replaced \"Can machines think?\" with the imitation game (the Turing test): if you can't tell the machine's answers from a person's, call it intelligent."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 01",
+            "fields": {
+                "Front": "**The Dartmouth workshop**\n\n*When was it, and why does it matter?*",
+                "Back": "**1956**\n\nMcCarthy, Minsky, Rochester and Shannon's summer research project. Its 1955 proposal coined the name \"artificial intelligence\"; it counts as the birth of AI as a field."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 01",
+            "fields": {
+                "Front": "**The Logic Theorist**\n\n*When was it, and why does it matter?*",
+                "Back": "**1956**\n\nNewell, Simon and Shaw's program proved theorems from Principia Mathematica. Often called the first AI program: reasoning as search through possible steps."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 01",
+            "fields": {
+                "Front": "**Rosenblatt's perceptron**\n\n*When was it, and why does it matter?*",
+                "Back": "**1958**\n\nA single-layer neural network that learned to classify simple pictures from examples, built as the Mark I Perceptron machine. The press promised machines that would soon walk and talk."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "1. History::History 01",
+            "fields": {
+                "Front": "**LISP**\n\n*When was it, and why does it matter?*",
+                "Back": "**1958**\n\nJohn McCarthy's programming language, built on symbols and lists. It was the main language of AI research for about 30 years."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 01",
+            "fields": {
+                "Front": "**Arthur Samuel's checkers program**\n\n*When was it, and why does it matter?*",
+                "Back": "**1959**\n\nA checkers player that got better by playing against itself. Samuel's 1959 paper made the term \"machine learning\" popular."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-rl"
+            ]
+        },
+        {
+            "deck": "1. History::History 01",
+            "fields": {
+                "Front": "**ELIZA**\n\n*When was it, and why does it matter?*",
+                "Back": "**1966**\n\nJoseph Weizenbaum's chatbot played a therapist by matching patterns and turning your words into questions. People confided in it anyway: the \"ELIZA effect\"."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 01",
+            "fields": {
+                "Front": "**Shakey the robot**\n\n*When was it, and why does it matter?*",
+                "Back": "**1966–1972**\n\nSRI's mobile robot was the first to plan its own actions. The project gave us the A* search algorithm and the STRIPS planner."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 01",
+            "fields": {
+                "Front": "**Minsky and Papert's book \"Perceptrons\"**\n\n*When was it, and why does it matter?*",
+                "Back": "**1969**\n\nIt proved that a single-layer perceptron cannot learn functions such as XOR. Funding for neural networks dried up for more than a decade."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "1. History::History 02",
+            "fields": {
+                "Front": "**The Lighthill Report and the first AI winter**\n\n*When was it, and why does it matter?*",
+                "Back": "**1973**\n\nA report for the UK government said AI had not delivered what it promised. Funding was cut in the UK and the US: the first \"AI winter\" of the mid-1970s."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 02",
+            "fields": {
+                "Front": "**Expert systems in business (XCON)**\n\n*When was it, and why does it matter?*",
+                "Back": "**1980**\n\nRule-based systems captured specialists' knowledge as if-then rules. DEC's XCON configured computer orders and saved millions a year: AI's first big commercial success."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 02",
+            "fields": {
+                "Front": "**Japan's Fifth Generation Computer project**\n\n*When was it, and why does it matter?*",
+                "Back": "**1982**\n\nA ten-year national programme to build logic-programming AI computers. It fell short, but it pushed the US and UK into funding AI again."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 02",
+            "fields": {
+                "Front": "**Hopfield networks**\n\n*When was it, and why does it matter?*",
+                "Back": "**1982**\n\nJohn Hopfield's recurrent network stores memories as stable states of an energy function. It made physicists and computer scientists take neural networks seriously again."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "1. History::History 02",
+            "fields": {
+                "Front": "**Backpropagation made popular**\n\n*When was it, and why does it matter?*",
+                "Back": "**1986**\n\nRumelhart, Hinton and Williams showed in Nature how to train networks with hidden layers: send the error backwards with the chain rule. It solved the XOR problem that had stopped perceptrons."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-calc"
+            ]
+        },
+        {
+            "deck": "1. History::History 02",
+            "fields": {
+                "Front": "**The second AI winter**\n\n*When was it, and why does it matter?*",
+                "Back": "**1987**\n\nThe market for special LISP machines collapsed and expert systems proved costly to keep up to date. Funding and interest fell again into the early 1990s."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 02",
+            "fields": {
+                "Front": "**LeNet reads handwritten digits**\n\n*When was it, and why does it matter?*",
+                "Back": "**1989**\n\nYann LeCun's convolutional network read ZIP codes on US post. Later versions read a large share of the cheques written in the US."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "1. History::History 02",
+            "fields": {
+                "Front": "**TD-Gammon**\n\n*When was it, and why does it matter?*",
+                "Back": "**1992**\n\nGerald Tesauro's backgammon program learned by playing itself with temporal-difference learning and reached close to world-champion level."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-rl"
+            ]
+        },
+        {
+            "deck": "1. History::History 02",
+            "fields": {
+                "Front": "**Support vector machines take off**\n\n*When was it, and why does it matter?*",
+                "Back": "**1995**\n\nCortes and Vapnik's soft-margin SVM: find the boundary with the widest margin. With kernels, SVMs led many benchmarks until deep learning."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "1. History::History 02",
+            "fields": {
+                "Front": "**Long short-term memory (LSTM)**\n\n*When was it, and why does it matter?*",
+                "Back": "**1997**\n\nHochreiter and Schmidhuber added gates to recurrent networks so they can keep information over long sequences without the gradient vanishing."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-seq"
+            ]
+        },
+        {
+            "deck": "1. History::History 03",
+            "fields": {
+                "Front": "**Deep Blue beats Kasparov**\n\n*When was it, and why does it matter?*",
+                "Back": "**1997**\n\nIBM's chess computer beat the world champion 3½–2½ in a six-game match, with brute-force search and hand-tuned evaluation, not learning."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 03",
+            "fields": {
+                "Front": "**Deep belief networks and \"deep learning\"**\n\n*When was it, and why does it matter?*",
+                "Back": "**2006**\n\nHinton, Osindero and Teh trained deep networks one layer at a time. The start of the name \"deep learning\" and of neural networks' comeback."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "1. History::History 03",
+            "fields": {
+                "Front": "**The ImageNet dataset**\n\n*When was it, and why does it matter?*",
+                "Back": "**2009**\n\nFei-Fei Li's team labelled over 14 million images in about 20,000 categories. Its yearly challenge (2010–2017) became the benchmark for computer vision."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "1. History::History 03",
+            "fields": {
+                "Front": "**IBM Watson wins Jeopardy!**\n\n*When was it, and why does it matter?*",
+                "Back": "**2011**\n\nWatson beat champions Ken Jennings and Brad Rutter at the TV quiz, combining search, language processing and answer ranking."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 03",
+            "fields": {
+                "Front": "**AlexNet**\n\n*When was it, and why does it matter?*",
+                "Back": "**2012**\n\nKrizhevsky, Sutskever and Hinton's convolutional network, trained on two GPUs, won ImageNet with a top-5 error of 15.3% against 26.2% for the next team. The moment deep learning took over."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "1. History::History 03",
+            "fields": {
+                "Front": "**word2vec**\n\n*When was it, and why does it matter?*",
+                "Back": "**2013**\n\nMikolov and colleagues at Google learned word vectors where meaning becomes geometry: king − man + woman ≈ queen."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "1. History::History 03",
+            "fields": {
+                "Front": "**DeepMind's Atari player (DQN)**\n\n*When was it, and why does it matter?*",
+                "Back": "**2013**\n\nOne deep Q-network learned to play dozens of Atari games from the raw pixels and the score alone."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-rl"
+            ]
+        },
+        {
+            "deck": "1. History::History 03",
+            "fields": {
+                "Front": "**Generative adversarial networks (GANs)**\n\n*When was it, and why does it matter?*",
+                "Back": "**2014**\n\nIan Goodfellow's idea: a generator makes fakes, a discriminator tries to spot them, and both improve. The first very realistic generated faces."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-gen"
+            ]
+        },
+        {
+            "deck": "1. History::History 03",
+            "fields": {
+                "Front": "**Neural machine translation and attention**\n\n*When was it, and why does it matter?*",
+                "Back": "**2014**\n\nSequence-to-sequence networks (Sutskever and colleagues) and attention (Bahdanau, Cho and Bengio) translated whole sentences. Google Translate switched to a neural system in 2016."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-seq"
+            ]
+        },
+        {
+            "deck": "1. History::History 03",
+            "fields": {
+                "Front": "**ResNet**\n\n*When was it, and why does it matter?*",
+                "Back": "**2015**\n\nHe and colleagues' residual connections made networks of 152 layers trainable. It won ImageNet with an error below the roughly 5% estimated for humans."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "1. History::History 04",
+            "fields": {
+                "Front": "**AlphaGo beats Lee Sedol**\n\n*When was it, and why does it matter?*",
+                "Back": "**2016**\n\nDeepMind's Go program won 4–1 against one of the best players in the world, combining deep networks with tree search. Its \"move 37\" in game 2 surprised every expert."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-rl"
+            ]
+        },
+        {
+            "deck": "1. History::History 04",
+            "fields": {
+                "Front": "**The Transformer**\n\n*When was it, and why does it matter?*",
+                "Back": "**2017**\n\n\"Attention Is All You Need\" replaced recurrence with self-attention, so whole sequences are processed in parallel. Almost every modern language model is a Transformer."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-transformer"
+            ]
+        },
+        {
+            "deck": "1. History::History 04",
+            "fields": {
+                "Front": "**BERT and the first GPT**\n\n*When was it, and why does it matter?*",
+                "Back": "**2018**\n\nPre-train a Transformer on huge amounts of plain text, then fine-tune it: OpenAI's GPT (a decoder) and Google's BERT (an encoder) made this the standard recipe."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "1. History::History 04",
+            "fields": {
+                "Front": "**GPT-2's staged release**\n\n*When was it, and why does it matter?*",
+                "Back": "**2019**\n\nOpenAI first held back its 1.5-billion-parameter model over misuse fears and released it in stages: the start of the debate about releasing powerful models."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "1. History::History 04",
+            "fields": {
+                "Front": "**GPT-3**\n\n*When was it, and why does it matter?*",
+                "Back": "**2020**\n\n175 billion parameters. It could do new tasks from a few examples in the prompt, without any training: \"few-shot\" or in-context learning."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "1. History::History 04",
+            "fields": {
+                "Front": "**AlphaFold 2**\n\n*When was it, and why does it matter?*",
+                "Back": "**2020**\n\nDeepMind's model predicted the 3D shape of proteins almost as accurately as lab experiments. Hassabis and Jumper shared the 2024 Nobel Prize in Chemistry for it."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 04",
+            "fields": {
+                "Front": "**Text-to-image goes mainstream**\n\n*When was it, and why does it matter?*",
+                "Back": "**2021**\n\nOpenAI's CLIP and DALL·E linked pictures and text (January 2021); Stable Diffusion was released openly in 2022."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-gen"
+            ]
+        },
+        {
+            "deck": "1. History::History 04",
+            "fields": {
+                "Front": "**ChatGPT**\n\n*When was it, and why does it matter?*",
+                "Back": "**2022**\n\nReleased on 30 November 2022: a chat interface on a GPT-3.5 model tuned with human feedback (RLHF). It reached an estimated 100 million users in about two months."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "1. History::History 04",
+            "fields": {
+                "Front": "**GPT-4 and open-weight models**\n\n*When was it, and why does it matter?*",
+                "Back": "**2023**\n\nGPT-4 (March 2023) could read images and passed many professional exams; Meta's LLaMA (February 2023) started the wave of open-weight models."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "1. History::History 04",
+            "fields": {
+                "Front": "**Nobel Prizes for AI**\n\n*When was it, and why does it matter?*",
+                "Back": "**2024**\n\nPhysics: John Hopfield and Geoffrey Hinton, for neural networks. Chemistry: Demis Hassabis and John Jumper (AlphaFold), with David Baker."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 05",
+            "fields": {
+                "Front": "**The EU AI Act**\n\n*When was it, and why does it matter?*",
+                "Back": "**2024**\n\nThe first broad law on AI. Rules depend on the risk: some uses are banned (such as social scoring), high-risk systems need checks, chatbots must say they are AI. In force since August 2024."
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 05",
+            "fields": {
+                "Front": "**Reasoning models**\n\n*When was it, and why does it matter?*",
+                "Back": "**2024**\n\nModels such as OpenAI's o1 (September 2024) are trained to think step by step before they answer, spending more compute at answer time for better maths and code."
+            },
+            "tags": [
+                "ai-ml",
+                "history",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "1. History::History 05",
+            "fields": {
+                "Front": "**Put in order: AlexNet · Deep Blue beats Kasparov · the Transformer · the Dartmouth workshop**\n\n*Oldest first.*",
+                "Back": "the Dartmouth workshop (1956) → Deep Blue (1997) → AlexNet (2012) → the Transformer (2017)"
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 05",
+            "fields": {
+                "Front": "**Put in order: backpropagation made popular · the perceptron · \"Perceptrons\" (the book) · LSTM**\n\n*Oldest first.*",
+                "Back": "the perceptron (1958) → \"Perceptrons\" (1969) → backpropagation (1986) → LSTM (1997)"
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 05",
+            "fields": {
+                "Front": "**Put in order: ChatGPT · GPT-3 · BERT · word2vec**\n\n*Oldest first.*",
+                "Back": "word2vec (2013) → BERT (2018) → GPT-3 (2020) → ChatGPT (2022)"
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 05",
+            "fields": {
+                "Front": "**Put in order: the first AI winter · expert systems boom · the second AI winter · the Lighthill Report**\n\n*Oldest first.*",
+                "Back": "the Lighthill Report (1973) → first AI winter (mid-1970s) → expert systems boom (1980s) → second AI winter (1987)"
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 05",
+            "fields": {
+                "Front": "**Put in order: AlphaGo · ImageNet dataset · Watson wins Jeopardy! · GANs**\n\n*Oldest first.*",
+                "Back": "ImageNet dataset (2009) → Watson (2011) → GANs (2014) → AlphaGo (2016)"
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "1. History::History 05",
+            "fields": {
+                "Front": "**Put in order: ELIZA · the Turing test · LISP · Shakey the robot**\n\n*Oldest first.*",
+                "Back": "the Turing test (1950) → LISP (1958) → ELIZA (1966) → Shakey (1966–1972)"
+            },
+            "tags": [
+                "ai-ml",
+                "history"
+            ]
+        },
+        {
+            "deck": "2. People::People 01",
+            "fields": {
+                "Front": "**Ada Lovelace**\n\n*What are they known for?*",
+                "Back": "Wrote the first published program (1843), for Babbage's Analytical Engine, and the \"Lovelace objection\": a machine can only do what we tell it to."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 01",
+            "fields": {
+                "Front": "**Alan Turing**\n\n*What are they known for?*",
+                "Back": "The Turing machine (1936), codebreaking at Bletchley Park, and the Turing test (1950). Computing's top prize, the Turing Award, is named after him."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 01",
+            "fields": {
+                "Front": "**Donald Hebb**\n\n*What are they known for?*",
+                "Back": "\"Cells that fire together wire together\" (1949): learning by strengthening the connections that are used together. The idea behind many learning rules."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 01",
+            "fields": {
+                "Front": "**Claude Shannon**\n\n*What are they known for?*",
+                "Back": "Founded information theory (1948): bits and entropy. Co-organised the Dartmouth workshop and built a maze-learning mechanical mouse."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 01",
+            "fields": {
+                "Front": "**John McCarthy**\n\n*What are they known for?*",
+                "Back": "Coined \"artificial intelligence\" in the Dartmouth proposal (1955) and invented LISP."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 01",
+            "fields": {
+                "Front": "**Marvin Minsky**\n\n*What are they known for?*",
+                "Back": "Co-founded the MIT AI Lab, co-wrote \"Perceptrons\" (1969) with Seymour Papert and wrote \"The Society of Mind\"."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 01",
+            "fields": {
+                "Front": "**Frank Rosenblatt**\n\n*What are they known for?*",
+                "Back": "Invented the perceptron (1958), the first neural network that learned from examples."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 01",
+            "fields": {
+                "Front": "**Herbert Simon and Allen Newell**\n\n*What are they known for?*",
+                "Back": "The Logic Theorist and the General Problem Solver: AI as search. Simon also won the Nobel Prize in economics for \"bounded rationality\"."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 01",
+            "fields": {
+                "Front": "**Joseph Weizenbaum**\n\n*What are they known for?*",
+                "Back": "Built ELIZA (1966), then became a critic of handing human judgement to computers (\"Computer Power and Human Reason\")."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 01",
+            "fields": {
+                "Front": "**Judea Pearl**\n\n*What are they known for?*",
+                "Back": "Bayesian networks and the mathematics of cause and effect (the do-calculus). Turing Award 2011; wrote \"The Book of Why\"."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 02",
+            "fields": {
+                "Front": "**Vladimir Vapnik**\n\n*What are they known for?*",
+                "Back": "Statistical learning theory (VC dimension) and support vector machines."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 02",
+            "fields": {
+                "Front": "**Geoffrey Hinton**\n\n*What are they known for?*",
+                "Back": "Backpropagation (1986), Boltzmann machines, deep belief nets, and AlexNet with his students. Turing Award 2018 and Nobel Prize in Physics 2024. Left Google in 2023 to speak freely about AI risks."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 02",
+            "fields": {
+                "Front": "**Yann LeCun**\n\n*What are they known for?*",
+                "Back": "Convolutional networks (LeNet) that read cheques and post codes. Turing Award 2018; long-time head of AI research at Meta (FAIR)."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 02",
+            "fields": {
+                "Front": "**Yoshua Bengio**\n\n*What are they known for?*",
+                "Back": "Neural language models (2003) and much of the early attention work, from his lab in Montréal (Mila). Turing Award 2018; a leading voice on AI safety."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 02",
+            "fields": {
+                "Front": "**Jürgen Schmidhuber**\n\n*What are they known for?*",
+                "Back": "LSTM with Sepp Hochreiter (1997), and early work on meta-learning and artificial curiosity, at the IDSIA lab in Switzerland."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 02",
+            "fields": {
+                "Front": "**Richard Sutton**\n\n*What are they known for?*",
+                "Back": "Father of modern reinforcement learning: temporal-difference learning, the textbook with Andrew Barto, and the essay \"The Bitter Lesson\". Turing Award with Barto (2024)."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 02",
+            "fields": {
+                "Front": "**Fei-Fei Li**\n\n*What are they known for?*",
+                "Back": "Created ImageNet, the dataset behind the deep-learning boom in vision. Co-directs Stanford's Human-Centered AI Institute."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 02",
+            "fields": {
+                "Front": "**Andrew Ng**\n\n*What are they known for?*",
+                "Back": "Co-founded Google Brain and Coursera; his online Machine Learning course taught millions. Later led AI at Baidu."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 02",
+            "fields": {
+                "Front": "**Demis Hassabis**\n\n*What are they known for?*",
+                "Back": "Co-founder and CEO of DeepMind: Atari DQN, AlphaGo, AlphaFold. Nobel Prize in Chemistry 2024."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 02",
+            "fields": {
+                "Front": "**Ian Goodfellow**\n\n*What are they known for?*",
+                "Back": "Invented GANs (2014), co-wrote the \"Deep Learning\" textbook and helped start research on adversarial examples."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 03",
+            "fields": {
+                "Front": "**Ilya Sutskever**\n\n*What are they known for?*",
+                "Back": "AlexNet co-author and sequence-to-sequence learning; co-founded OpenAI and was its chief scientist; founded Safe Superintelligence in 2024."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 03",
+            "fields": {
+                "Front": "**Ashish Vaswani**\n\n*What are they known for?*",
+                "Back": "First author of \"Attention Is All You Need\" (2017), the paper that introduced the Transformer, written by eight researchers at Google."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 03",
+            "fields": {
+                "Front": "**Andrej Karpathy**\n\n*What are they known for?*",
+                "Back": "Stanford's CS231n course, led AI for Tesla Autopilot, founding member of OpenAI. Known for teaching videos that build GPT from scratch; coined \"vibe coding\" (2025)."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "2. People::People 03",
+            "fields": {
+                "Front": "**Timnit Gebru and Joy Buolamwini**\n\n*What are they known for?*",
+                "Back": "\"Gender Shades\" (2018): commercial face analysis was far less accurate for darker-skinned women. Gebru later co-wrote \"On the Dangers of Stochastic Parrots\"."
+            },
+            "tags": [
+                "ai-ml",
+                "people"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 01",
+            "fields": {
+                "Front": "**\"A Logical Calculus of the Ideas Immanent in Nervous Activity\"**\n\nMcCulloch & Pitts, 1943\n\n*What idea did it introduce?*",
+                "Back": "A neuron as a threshold logic unit: networks of them can compute logical functions."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 01",
+            "fields": {
+                "Front": "**\"Learning representations by back-propagating errors\"**\n\nRumelhart, Hinton & Williams, 1986\n\n*What idea did it introduce?*",
+                "Back": "Backpropagation: use the chain rule to send the error backwards and train hidden layers."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-calc"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 01",
+            "fields": {
+                "Front": "**\"Long Short-Term Memory\"**\n\nHochreiter & Schmidhuber, 1997\n\n*What idea did it introduce?*",
+                "Back": "A memory cell with gates (input, forget, output) that keeps gradients from vanishing over long sequences."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-seq"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 01",
+            "fields": {
+                "Front": "**\"Gradient-Based Learning Applied to Document Recognition\"**\n\nLeCun, Bottou, Bengio & Haffner, 1998\n\n*What idea did it introduce?*",
+                "Back": "LeNet-5: convolution and pooling layers trained end to end, plus the MNIST digit dataset."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 01",
+            "fields": {
+                "Front": "**\"Random Forests\"**\n\nBreiman, 2001\n\n*What idea did it introduce?*",
+                "Back": "Many decision trees, each grown on a bootstrap sample with random feature subsets; average their votes."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 01",
+            "fields": {
+                "Front": "**\"A Neural Probabilistic Language Model\"**\n\nBengio et al., 2003\n\n*What idea did it introduce?*",
+                "Back": "Learn a vector (embedding) for each word together with a neural network that predicts the next word."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 01",
+            "fields": {
+                "Front": "**\"ImageNet Classification with Deep Convolutional Neural Networks\"**\n\nKrizhevsky, Sutskever & Hinton, 2012\n\n*What idea did it introduce?*",
+                "Back": "AlexNet: a deep CNN trained on GPUs with ReLU, dropout and data augmentation."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 01",
+            "fields": {
+                "Front": "**\"Efficient Estimation of Word Representations in Vector Space\"**\n\nMikolov et al., 2013\n\n*What idea did it introduce?*",
+                "Back": "word2vec: skip-gram and CBOW learn word vectors from the words around them, cheaply and at scale."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 01",
+            "fields": {
+                "Front": "**\"Auto-Encoding Variational Bayes\"**\n\nKingma & Welling, 2013\n\n*What idea did it introduce?*",
+                "Back": "The variational autoencoder (VAE) and the reparameterisation trick: z = μ + σ·ε lets gradients flow through sampling."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-gen"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 01",
+            "fields": {
+                "Front": "**\"Playing Atari with Deep Reinforcement Learning\"**\n\nMnih et al., 2013\n\n*What idea did it introduce?*",
+                "Back": "Deep Q-networks (DQN): a CNN estimates action values from pixels, stabilised with experience replay."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-rl"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 02",
+            "fields": {
+                "Front": "**\"Generative Adversarial Nets\"**\n\nGoodfellow et al., 2014\n\n*What idea did it introduce?*",
+                "Back": "A generator and a discriminator play a game: one makes fakes, the other learns to tell them apart."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-gen"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 02",
+            "fields": {
+                "Front": "**\"Dropout: A Simple Way to Prevent Neural Networks from Overfitting\"**\n\nSrivastava, Hinton et al., 2014\n\n*What idea did it introduce?*",
+                "Back": "Randomly switch off units during training so the network can't rely on any one of them."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-regular"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 02",
+            "fields": {
+                "Front": "**\"Sequence to Sequence Learning with Neural Networks\"**\n\nSutskever, Vinyals & Le, 2014\n\n*What idea did it introduce?*",
+                "Back": "An encoder LSTM reads the input sentence into a vector; a decoder LSTM writes the output from it."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-seq"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 02",
+            "fields": {
+                "Front": "**\"Neural Machine Translation by Jointly Learning to Align and Translate\"**\n\nBahdanau, Cho & Bengio, 2014\n\n*What idea did it introduce?*",
+                "Back": "Attention: at each output word the decoder looks back at all input positions instead of one fixed vector."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-transformer"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 02",
+            "fields": {
+                "Front": "**\"Adam: A Method for Stochastic Optimization\"**\n\nKingma & Ba, 2014\n\n*What idea did it introduce?*",
+                "Back": "Per-parameter step sizes from running averages of the gradient and of its square."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 02",
+            "fields": {
+                "Front": "**\"Batch Normalization\"**\n\nIoffe & Szegedy, 2015\n\n*What idea did it introduce?*",
+                "Back": "Normalise each layer's inputs over the mini-batch: faster, more stable training with higher learning rates."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 02",
+            "fields": {
+                "Front": "**\"Deep Residual Learning for Image Recognition\"**\n\nHe, Zhang, Ren & Sun, 2015\n\n*What idea did it introduce?*",
+                "Back": "ResNet: skip connections learn F(x) + x, so very deep networks train."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 02",
+            "fields": {
+                "Front": "**\"U-Net\"**\n\nRonneberger, Fischer & Brox, 2015\n\n*What idea did it introduce?*",
+                "Back": "An encoder–decoder with skip connections for pixel-level segmentation; later the backbone of diffusion models."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 02",
+            "fields": {
+                "Front": "**\"Mastering the game of Go with deep neural networks and tree search\"**\n\nSilver et al., 2016\n\n*What idea did it introduce?*",
+                "Back": "AlphaGo: policy and value networks guide Monte Carlo tree search."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-rl"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 02",
+            "fields": {
+                "Front": "**\"Attention Is All You Need\"**\n\nVaswani et al., 2017\n\n*What idea did it introduce?*",
+                "Back": "The Transformer: self-attention and feed-forward layers only, no recurrence, so training runs in parallel."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-transformer"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 03",
+            "fields": {
+                "Front": "**\"Proximal Policy Optimization Algorithms\"**\n\nSchulman et al., 2017\n\n*What idea did it introduce?*",
+                "Back": "PPO: limit (clip) how much the policy changes per update. Simple and stable; later used for RLHF."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-rl"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 03",
+            "fields": {
+                "Front": "**\"BERT: Pre-training of Deep Bidirectional Transformers\"**\n\nDevlin et al., 2018\n\n*What idea did it introduce?*",
+                "Back": "An encoder pre-trained by filling in masked words, then fine-tuned for each task."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 03",
+            "fields": {
+                "Front": "**\"Improving Language Understanding by Generative Pre-Training\"**\n\nRadford et al., 2018\n\n*What idea did it introduce?*",
+                "Back": "GPT-1: pre-train a decoder to predict the next word, then fine-tune it."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 03",
+            "fields": {
+                "Front": "**\"Language Models are Few-Shot Learners\"**\n\nBrown et al., 2020\n\n*What idea did it introduce?*",
+                "Back": "GPT-3 (175B parameters) learns new tasks from examples in the prompt: in-context learning."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 03",
+            "fields": {
+                "Front": "**\"Scaling Laws for Neural Language Models\"**\n\nKaplan et al., 2020\n\n*What idea did it introduce?*",
+                "Back": "Loss falls smoothly, as a power law, with more parameters, data and compute."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 03",
+            "fields": {
+                "Front": "**\"Denoising Diffusion Probabilistic Models\"**\n\nHo, Jain & Abbeel, 2020\n\n*What idea did it introduce?*",
+                "Back": "Generate images by learning to undo noise added step by step."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-gen"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 03",
+            "fields": {
+                "Front": "**\"Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks\"**\n\nLewis et al., 2020\n\n*What idea did it introduce?*",
+                "Back": "RAG: retrieve relevant documents and give them to the generator as context."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 03",
+            "fields": {
+                "Front": "**\"An Image is Worth 16x16 Words\"**\n\nDosovitskiy et al., 2020\n\n*What idea did it introduce?*",
+                "Back": "The Vision Transformer (ViT): cut an image into patches and treat them like words."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-transformer"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 03",
+            "fields": {
+                "Front": "**\"Learning Transferable Visual Models From Natural Language Supervision\"**\n\nRadford et al., 2021\n\n*What idea did it introduce?*",
+                "Back": "CLIP: train image and text encoders so matching pairs end up close together (contrastive learning)."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 03",
+            "fields": {
+                "Front": "**\"LoRA: Low-Rank Adaptation of Large Language Models\"**\n\nHu et al., 2021\n\n*What idea did it introduce?*",
+                "Back": "Freeze the model and train small low-rank matrices added to its weights: a fraction of the parameters to fine-tune."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 04",
+            "fields": {
+                "Front": "**\"Training language models to follow instructions with human feedback\"**\n\nOuyang et al., 2022\n\n*What idea did it introduce?*",
+                "Back": "InstructGPT: supervised fine-tuning, then a reward model from human rankings, then PPO (RLHF)."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 04",
+            "fields": {
+                "Front": "**\"Training Compute-Optimal Large Language Models\"**\n\nHoffmann et al., 2022\n\n*What idea did it introduce?*",
+                "Back": "Chinchilla: for a fixed budget, train on about 20 tokens per parameter; earlier big models were undertrained."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 04",
+            "fields": {
+                "Front": "**\"Chain-of-Thought Prompting Elicits Reasoning in Large Language Models\"**\n\nWei et al., 2022\n\n*What idea did it introduce?*",
+                "Back": "Showing worked, step-by-step examples in the prompt makes large models much better at reasoning."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 04",
+            "fields": {
+                "Front": "**\"FlashAttention\"**\n\nDao et al., 2022\n\n*What idea did it introduce?*",
+                "Back": "Exact attention computed in tiles that fit in the GPU's fast memory: much faster and less memory."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-transformer"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 04",
+            "fields": {
+                "Front": "**\"High-Resolution Image Synthesis with Latent Diffusion Models\"**\n\nRombach et al., 2022\n\n*What idea did it introduce?*",
+                "Back": "Run diffusion in a compressed latent space instead of on pixels: the basis of Stable Diffusion."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-gen"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 04",
+            "fields": {
+                "Front": "**\"Constitutional AI: Harmlessness from AI Feedback\"**\n\nBai et al. (Anthropic), 2022\n\n*What idea did it introduce?*",
+                "Back": "Train a harmless assistant with feedback from an AI that follows a written list of principles."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "3. Landmark papers::Papers 04",
+            "fields": {
+                "Front": "**\"Direct Preference Optimization\"**\n\nRafailov et al., 2023\n\n*What idea did it introduce?*",
+                "Back": "DPO: learn from preference pairs directly with a simple loss, with no reward model and no RL."
+            },
+            "tags": [
+                "ai-ml",
+                "paper",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 01",
+            "fields": {
+                "Front": "**Microsoft's Tay chatbot (2016)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "A Twitter bot that learned from the people talking to it. Within about 16 hours trolls had taught it to post racist and offensive tweets, and it was shut down.\n\n**Lesson:** A system that learns from the public needs protection against coordinated abuse."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 01",
+            "fields": {
+                "Front": "**COMPAS risk scores (2016)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "ProPublica found that this US tool for predicting reoffending wrongly labelled Black defendants as high risk nearly twice as often as white defendants. Its maker answered that the scores were equally calibrated for both groups.\n\n**Lesson:** Fairness has several definitions that can't all be met at once; you have to choose one and justify it."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 01",
+            "fields": {
+                "Front": "**Amazon's CV-screening model (reported 2018)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "Trained on ten years of mostly male applications, it learned to mark down CVs containing the word \"women's\" (as in \"women's chess club\"). Amazon dropped it.\n\n**Lesson:** Historical data carries historical bias; a model learns it unless you check."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 01",
+            "fields": {
+                "Front": "**Google Photos labels people as gorillas (2015)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "The app labelled photos of Black people as gorillas. Google's fix was to remove the \"gorilla\" label altogether.\n\n**Lesson:** Test on diverse data; a quick patch can hide the problem without fixing it."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 01",
+            "fields": {
+                "Front": "**\"Gender Shades\" (2018)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "Commercial gender classifiers were wrong up to about 35% of the time for darker-skinned women and under 1% for lighter-skinned men.\n\n**Lesson:** Report accuracy for each group, not just the average."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 01",
+            "fields": {
+                "Front": "**Uber self-driving car crash, Tempe (2018)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "A test car killed Elaine Herzberg, who was walking her bike across the road. The software kept changing its mind about what she was, emergency braking was switched off, and the safety driver was watching a video.\n\n**Lesson:** People are bad at watching over automation; safety has to be designed into the whole system."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 01",
+            "fields": {
+                "Front": "**Adversarial examples (2013–2014)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "Changes to an image too small for people to see made networks confidently wrong: a panda classified as a gibbon.\n\n**Lesson:** A model can be accurate and still brittle; test robustness, not only accuracy."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 01",
+            "fields": {
+                "Front": "**Stickers on a stop sign (2018)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "Researchers put a few black and white stickers on a stop sign and a classifier read it as a 45 mph speed-limit sign.\n\n**Lesson:** Attacks work in the physical world too, not only on pixels."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 01",
+            "fields": {
+                "Front": "**Pneumonia models that read the hospital (2018)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "Networks trained to find pneumonia on chest X-rays partly learned which hospital (and which scanner) the image came from, and did worse at other hospitals.\n\n**Lesson:** Check what a model really uses: \"shortcut learning\" looks great on the test set and fails elsewhere."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 01",
+            "fields": {
+                "Front": "**Zillow Offers (2021)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "Zillow bought houses at prices set by its model. When the market changed, it paid too much, lost hundreds of millions of dollars, closed the business and cut about a quarter of its staff.\n\n**Lesson:** Models drift when the world changes, and that is exactly when their errors cost most."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 02",
+            "fields": {
+                "Front": "**The Dutch childcare benefits scandal**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "A tax-office risk system, with nationality among its factors, wrongly flagged thousands of families as fraudsters and made them repay benefits. The government resigned in 2021.\n\n**Lesson:** Automated decisions about people need human review, explanations and a way to appeal."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 02",
+            "fields": {
+                "Front": "**Lawyers cite invented cases (2023)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "Lawyers in a New York case (Mata v. Avianca) filed a brief with court decisions that ChatGPT had made up. The judge fined them $5,000.\n\n**Lesson:** Language models invent sources confidently; check every citation."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 02",
+            "fields": {
+                "Front": "**Samsung's code leak (2023)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "Engineers pasted confidential source code and meeting notes into ChatGPT to get help. Samsung then banned generative AI tools at work.\n\n**Lesson:** Know where your prompts go and who can keep them."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 02",
+            "fields": {
+                "Front": "**Air Canada's chatbot (2024)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "The airline's chatbot invented a refund rule for bereavement fares. A tribunal ruled that Air Canada had to honour it.\n\n**Lesson:** A company is responsible for what its chatbot tells customers."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "4. Failures & ethics::Cases 02",
+            "fields": {
+                "Front": "**The deepfake video call (2024)**\n\n*What went wrong, and what's the lesson?*",
+                "Back": "An employee of the firm Arup in Hong Kong paid out about 25 million US dollars after a video call in which the \"colleagues\", including the finance chief, were deepfakes.\n\n**Lesson:** Confirm money requests through a second, known channel."
+            },
+            "tags": [
+                "ai-ml",
+                "ethics"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 01",
+            "fields": {
+                "Front": "**Precision vs recall**\n\n*What's the difference?*",
+                "Back": "**Precision**: of everything you flagged, how much was right? TP / (TP + FP).\n\n**Recall**: of everything that was really there, how much did you find? TP / (TP + FN).\n\n> A spam filter needs precision (don't bin real mail); cancer screening needs recall (don't miss a case)."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 01",
+            "fields": {
+                "Front": "**Overfitting vs underfitting**\n\n*What's the difference?*",
+                "Back": "**Overfitting**: learns the training data by heart, noise included. Training score high, validation score much lower.\n\n**Underfitting**: too simple to capture the pattern. Both scores are low.\n\n> Overfitting: more data, regularisation, a smaller model. Underfitting: a bigger model, better features, train longer."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-regular"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 01",
+            "fields": {
+                "Front": "**Bias vs variance**\n\n*What's the difference?*",
+                "Back": "**Bias**: error from wrong assumptions; the model is too simple and misses the pattern.\n\n**Variance**: error from being too sensitive to the training sample; another sample gives a very different model.\n\n> More complexity lowers bias and raises variance; you look for the balance."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-regular"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 01",
+            "fields": {
+                "Front": "**Parameters vs hyperparameters**\n\n*What's the difference?*",
+                "Back": "**Parameters**: learned from the data during training (weights, biases).\n\n**Hyperparameters**: chosen by you before training (learning rate, batch size, number of layers).\n\n> Tune hyperparameters on the validation set, never on the test set."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 01",
+            "fields": {
+                "Front": "**Training vs validation vs test set**\n\n*What's the difference?*",
+                "Back": "**Training set**: fit the parameters. **Validation set**: compare models and tune hyperparameters.\n\n**Test set**: one final, honest score at the end.\n\n> If you tune on the test set, its score is no longer honest."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 01",
+            "fields": {
+                "Front": "**Epoch vs batch vs iteration**\n\n*What's the difference?*",
+                "Back": "**Epoch**: one pass over the whole training set. **Batch**: the examples used for one update.\n\n**Iteration (step)**: one update of the weights, i.e. one batch.\n\n> 1,000 examples with batch size 100 → 10 iterations per epoch."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 01",
+            "fields": {
+                "Front": "**Classification vs regression**\n\n*What's the difference?*",
+                "Back": "**Classification**: predict a category (spam / not spam, which digit).\n\n**Regression**: predict a number (a price, a temperature).\n\n> The loss differs: cross-entropy for classification, mean squared error (or similar) for regression."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 01",
+            "fields": {
+                "Front": "**Supervised vs unsupervised vs self-supervised**\n\n*What's the difference?*",
+                "Back": "**Supervised**: learn from labelled examples. **Unsupervised**: find structure without labels (clustering).\n\n**Self-supervised**: make labels from the data itself, e.g. predict the next word or a masked word.\n\n> Language models are pre-trained self-supervised, so they can use the whole web without labels."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 01",
+            "fields": {
+                "Front": "**L1 vs L2 regularisation**\n\n*What's the difference?*",
+                "Back": "**L1 (lasso)**: adds the sum of absolute weights; pushes many weights to exactly zero, a kind of feature selection.\n\n**L2 (ridge, weight decay)**: adds the sum of squared weights; makes all weights small but rarely zero.\n\n> Use L1 when you expect few useful features; L2 is the everyday default."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-regular"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 01",
+            "fields": {
+                "Front": "**Bagging vs boosting**\n\n*What's the difference?*",
+                "Back": "**Bagging**: train many models independently on random samples and average them (random forest). Mainly lowers variance.\n\n**Boosting**: train models one after another, each fixing the previous ones' errors (XGBoost). Mainly lowers bias.\n\n> Boosted trees are often the best choice for tables of data."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 02",
+            "fields": {
+                "Front": "**Batch norm vs layer norm**\n\n*What's the difference?*",
+                "Back": "**Batch norm**: normalises each feature across the examples in a batch; behaves differently in training and inference.\n\n**Layer norm**: normalises across the features of each single example; works the same for any batch size.\n\n> CNNs often use batch norm; Transformers use layer norm."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 02",
+            "fields": {
+                "Front": "**Generative vs discriminative models**\n\n*What's the difference?*",
+                "Back": "**Generative**: models how the data itself is made, p(x) or p(x, y), so it can create new examples.\n\n**Discriminative**: models only p(y given x), the boundary between classes.\n\n> Logistic regression is discriminative; GPT, diffusion models and naive Bayes are generative."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-gen"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 02",
+            "fields": {
+                "Front": "**Encoder vs decoder (Transformers)**\n\n*What's the difference?*",
+                "Back": "**Encoder** (BERT): sees the whole text in both directions; good for understanding, classification and embeddings.\n\n**Decoder** (GPT): sees only earlier tokens and predicts the next; good for generating text.\n\n> Translation models such as T5 use both: an encoder reads, a decoder writes."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-transformer"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 02",
+            "fields": {
+                "Front": "**Prompting vs RAG vs fine-tuning**\n\n*What's the difference?*",
+                "Back": "**Prompting**: change only the instructions and examples. **RAG**: fetch relevant documents into the prompt at question time.\n\n**Fine-tuning**: change the model's weights with more training.\n\n> Try prompting first; RAG for knowledge that changes or must be cited; fine-tuning for style, format or a narrow skill."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 02",
+            "fields": {
+                "Front": "**Token vs embedding**\n\n*What's the difference?*",
+                "Back": "**Token**: a piece of text the model reads (a word, part of a word or a symbol), stored as an ID number.\n\n**Embedding**: the vector of numbers the model uses for that token (or for a whole text).\n\n> Tokens are what you count for price and context length; embeddings are what you compare for similarity."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 02",
+            "fields": {
+                "Front": "**Logits vs probabilities**\n\n*What's the difference?*",
+                "Back": "**Logits**: the raw scores a model outputs; any real numbers.\n\n**Probabilities**: logits after softmax (or sigmoid); between 0 and 1 and summing to 1.\n\n> PyTorch's CrossEntropyLoss expects logits: don't apply softmax yourself first."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 02",
+            "fields": {
+                "Front": "**Sigmoid vs softmax**\n\n*What's the difference?*",
+                "Back": "**Sigmoid**: one score → one probability; for yes/no, or several independent labels.\n\n**Softmax**: several scores → probabilities that sum to 1; for exactly one class out of many.\n\n> A photo can be both \"beach\" and \"sunset\": use sigmoids, not softmax."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 02",
+            "fields": {
+                "Front": "**Cross-entropy vs mean squared error**\n\n*What's the difference?*",
+                "Back": "**Cross-entropy**: compares predicted probabilities with the true class; the loss for classification.\n\n**Mean squared error**: the average squared difference between numbers; the loss for regression.\n\n> MSE on probabilities learns slowly when the model is confidently wrong; cross-entropy punishes that hard."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 02",
+            "fields": {
+                "Front": "**False positive vs false negative**\n\n*What's the difference?*",
+                "Back": "**False positive (type I error)**: a false alarm; you said yes, the truth was no.\n\n**False negative (type II error)**: a miss; you said no, the truth was yes.\n\n> Which one costs more decides where you set the threshold."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 02",
+            "fields": {
+                "Front": "**ROC-AUC vs PR-AUC**\n\n*What's the difference?*",
+                "Back": "**ROC-AUC**: recall against false-positive rate; 0.5 is guessing.\n\n**PR-AUC**: precision against recall; its baseline is the share of positives.\n\n> With rare positives (fraud, disease) ROC-AUC looks flattering; PR-AUC shows the real difficulty."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 03",
+            "fields": {
+                "Front": "**Correlation vs causation**\n\n*What's the difference?*",
+                "Back": "**Correlation**: two things move together.\n\n**Causation**: changing one changes the other.\n\n> Models learn correlations; a hidden third factor or a shortcut can make them fail when the world changes."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-prob"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 03",
+            "fields": {
+                "Front": "**Data drift vs concept drift**\n\n*What's the difference?*",
+                "Back": "**Data drift**: the inputs change (new kinds of users, a new camera) while the rule stays the same.\n\n**Concept drift**: the relationship itself changes (what counts as fraud, what people buy in a crisis).\n\n> Both lower accuracy over time; monitor inputs and results, and retrain."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 03",
+            "fields": {
+                "Front": "**Data parallelism vs model parallelism**\n\n*What's the difference?*",
+                "Back": "**Data parallelism**: every GPU holds the whole model and works on different examples; gradients are averaged.\n\n**Model parallelism**: the model is split across GPUs (by layers, or tensors within layers).\n\n> Use model parallelism when the model doesn't fit on one GPU."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 03",
+            "fields": {
+                "Front": "**Temperature vs top-p**\n\n*What's the difference?*",
+                "Back": "**Temperature**: rescales the probabilities; low = safe and repetitive, high = varied and riskier.\n\n**Top-p (nucleus sampling)**: samples only from the smallest set of tokens whose probabilities add up to p.\n\n> For facts and code use a low temperature; for brainstorming a higher one."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 03",
+            "fields": {
+                "Front": "**Keyword search vs semantic search**\n\n*What's the difference?*",
+                "Back": "**Keyword search** (BM25): matches the words themselves; great for names, codes and exact terms.\n\n**Semantic search**: compares embeddings; finds the same meaning in different words.\n\n> Good RAG systems often combine both (hybrid search)."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 03",
+            "fields": {
+                "Front": "**Dropout vs weight decay**\n\n*What's the difference?*",
+                "Back": "**Dropout**: randomly switches off units during training.\n\n**Weight decay**: shrinks the weights a little at every step (L2).\n\n> Both fight overfitting; they're often used together."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-regular"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 03",
+            "fields": {
+                "Front": "**Normalisation vs standardisation**\n\n*What's the difference?*",
+                "Back": "**Normalisation (min–max)**: rescale a feature to 0–1.\n\n**Standardisation (z-score)**: subtract the mean, divide by the standard deviation.\n\n> Distance-based models (k-NN, k-means, SVM) need scaled features; tree models don't."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 03",
+            "fields": {
+                "Front": "**k-means vs k-nearest neighbours**\n\n*What's the difference?*",
+                "Back": "**k-means**: unsupervised; splits the data into k clusters around centres.\n\n**k-NN**: supervised; labels a point by a vote of its k closest labelled points.\n\n> Same letter k, different jobs: number of clusters vs number of neighbours."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 03",
+            "fields": {
+                "Front": "**Zero-shot vs few-shot**\n\n*What's the difference?*",
+                "Back": "**Zero-shot**: only the instruction, no examples.\n\n**Few-shot**: a handful of solved examples in the prompt.\n\n> Few-shot helps when the format or the judgement is hard to describe in words."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 03",
+            "fields": {
+                "Front": "**Pre-training vs fine-tuning**\n\n*What's the difference?*",
+                "Back": "**Pre-training**: learn from huge amounts of general data; very expensive, done once.\n\n**Fine-tuning**: adapt the pre-trained model with a small, task-specific dataset.\n\n> Almost nobody pre-trains; most teams fine-tune or just prompt existing models."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 04",
+            "fields": {
+                "Front": "**Vanishing vs exploding gradients**\n\n*What's the difference?*",
+                "Back": "**Vanishing**: gradients shrink layer after layer, so early layers stop learning.\n\n**Exploding**: gradients grow layer after layer, so weights jump and the loss becomes NaN.\n\n> Vanishing: ReLU, residual connections, normalisation. Exploding: gradient clipping, a lower learning rate."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 04",
+            "fields": {
+                "Front": "**Accuracy vs balanced accuracy**\n\n*What's the difference?*",
+                "Back": "**Accuracy**: share of all predictions that are right.\n\n**Balanced accuracy**: the average of the recall of each class.\n\n> With 99% negatives, \"always no\" has 99% accuracy but only 50% balanced accuracy."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 04",
+            "fields": {
+                "Front": "**Object detection vs segmentation**\n\n*What's the difference?*",
+                "Back": "**Object detection**: boxes around objects, with a label each.\n\n**Segmentation**: a label for every pixel (semantic), or for every pixel of each separate object (instance).\n\n> Self-driving cars need both: boxes for cars, pixels for the road."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 04",
+            "fields": {
+                "Front": "**fp16 vs bf16**\n\n*What's the difference?*",
+                "Back": "**fp16**: 16-bit floats with more precision but a small range; can overflow and needs loss scaling.\n\n**bf16**: 16-bit floats with the same range as fp32 but less precision.\n\n> bf16 is the usual choice for training on modern GPUs because it rarely overflows."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 04",
+            "fields": {
+                "Front": "**Online vs batch inference**\n\n*What's the difference?*",
+                "Back": "**Online (real-time)**: answer each request as it comes, in milliseconds.\n\n**Batch**: score many examples at once on a schedule (e.g. every night).\n\n> Recommendations for tomorrow's email: batch. Fraud check at payment time: online."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "5. Confusable pairs::Pairs 04",
+            "fields": {
+                "Front": "**Agent vs workflow**\n\n*What's the difference?*",
+                "Back": "**Workflow**: the steps are fixed in code; the LLM fills in each step.\n\n**Agent**: the LLM decides the next step and which tool to use, in a loop.\n\n> Workflows are cheaper and more predictable; use an agent only when the steps can't be known in advance."
+            },
+            "tags": [
+                "ai-ml",
+                "pairs",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 01",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Softmax: softmax(z)ᵢ = {{c1::exp(zᵢ) / Σⱼ exp(zⱼ)}}",
+                "Extra": "Turns scores (logits) into probabilities that sum to 1. Subtract the largest zᵢ first so exp doesn't overflow; the result is the same."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 01",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Sigmoid: σ(x) = {{c1::1 / (1 + e⁻ˣ)}}",
+                "Extra": "Squashes any number into (0, 1). Its derivative is σ(x)·(1 − σ(x)), never more than 0.25: one reason deep sigmoid networks had vanishing gradients."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 01",
+            "kind": "cloze",
+            "fields": {
+                "Text": "ReLU(x) = {{c1::max(0, x)}}",
+                "Extra": "Cheap, and its gradient is 1 for positive inputs, so it doesn't vanish. Units that only ever get negative inputs \"die\"."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 01",
+            "kind": "cloze",
+            "fields": {
+                "Text": "A linear layer: y = {{c1::Wx + b}}",
+                "Extra": "W is the weight matrix, b the bias. Without an activation between them, stacked linear layers collapse into one linear layer."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-linalg"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 01",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Cross-entropy for one example: L = {{c1::− Σᵢ yᵢ log pᵢ}}; with a one-hot label it is just {{c2::− log p(true class)}}",
+                "Extra": "Probability 0.9 on the right class costs 0.105; probability 0.01 costs 4.6. Confident mistakes are punished hard."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 01",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Binary cross-entropy: L = {{c1::− [y log p + (1 − y) log(1 − p)]}}",
+                "Extra": "The loss for yes/no outputs from a sigmoid. Only one of the two terms is active for each example."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 01",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Mean squared error: MSE = {{c1::(1/n) Σ (yᵢ − ŷᵢ)²}}",
+                "Extra": "The default loss for regression. Squaring makes big errors count much more, so outliers pull hard; MAE (absolute errors) is more robust."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 01",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Gradient descent: θ ← {{c1::θ − η ∇L(θ)}}",
+                "Extra": "Take a small step (η, the learning rate) against the gradient, the direction in which the loss rises fastest."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 01",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Momentum: v ← {{c1::β v + ∇L(θ)}}, then θ ← θ − η v",
+                "Extra": "Keeps a running direction like a ball rolling downhill: smooths noisy gradients and speeds up through flat valleys. β is often 0.9."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 01",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Adam keeps m ← β₁ m + (1 − β₁) g and {{c1::v ← β₂ v + (1 − β₂) g²}}, then θ ← θ − η m̂ / {{c2::(√v̂ + ε)}}",
+                "Extra": "m is the average gradient, v the average squared gradient; m̂ and v̂ correct their start-up bias. Parameters with large gradients get smaller steps."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 02",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Chain rule: dL/dx = {{c1::dL/dy · dy/dx}}",
+                "Extra": "Backpropagation is the chain rule applied layer by layer, from the loss back to the first weights."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-calc"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 02",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Bayes' rule: P(A∣B) = {{c1::P(B∣A) · P(A) / P(B)}}",
+                "Extra": "Posterior = likelihood × prior / evidence. A test that's 99% accurate for a 1-in-1,000 disease still gives mostly false alarms."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-prob"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 02",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Precision = {{c1::TP / (TP + FP)}} and recall = {{c2::TP / (TP + FN)}}",
+                "Extra": "Precision asks \"how many of my yeses were right?\"; recall asks \"how many of the real yeses did I find?\"."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 02",
+            "kind": "cloze",
+            "fields": {
+                "Text": "F1 = {{c1::2 · precision · recall / (precision + recall)}}",
+                "Extra": "The harmonic mean: it stays low if either precision or recall is low."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 02",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Attention(Q, K, V) = {{c1::softmax(QKᵀ / √dₖ)}} · V",
+                "Extra": "Each query is compared with every key; the weights mix the values. Dividing by √dₖ keeps the dot products from growing with the dimension and saturating the softmax."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-transformer"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 02",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Cosine similarity: cos(a, b) = {{c1::(a · b) / (‖a‖ · ‖b‖)}}",
+                "Extra": "1 = same direction, 0 = unrelated, −1 = opposite. The usual way to compare embeddings."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 02",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Entropy: H(p) = {{c1::− Σ p(x) log p(x)}}",
+                "Extra": "Average surprise, in bits with log₂. A fair coin has 1 bit; a coin that always lands heads has 0."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-prob"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 02",
+            "kind": "cloze",
+            "fields": {
+                "Text": "KL divergence: KL(p ‖ q) = {{c1::Σ p(x) log (p(x) / q(x))}}",
+                "Extra": "How much information is lost using q instead of p. Never negative, and not symmetric: KL(p ‖ q) ≠ KL(q ‖ p)."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-prob"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 02",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Perplexity = {{c1::exp(average cross-entropy per token)}}",
+                "Extra": "\"How many choices is the model torn between, on average?\" Lower is better; 1 would be perfect."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 02",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Standardisation: z = {{c1::(x − μ) / σ}}",
+                "Extra": "Mean 0, standard deviation 1. Compute μ and σ on the training set only."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 03",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Layer norm: y = {{c1::γ · (x − μ) / √(σ² + ε) + β}}",
+                "Extra": "μ and σ² over the features of one example; γ and β are learned. ε avoids dividing by zero."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 03",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Logistic regression: p(y = 1 given x) = {{c1::σ(wᵀx + b)}}",
+                "Extra": "A linear score turned into a probability. Despite the name, it's for classification."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 03",
+            "kind": "cloze",
+            "fields": {
+                "Text": "The normal equation for linear regression: w = {{c1::(XᵀX)⁻¹ Xᵀ y}}",
+                "Extra": "The exact least-squares solution. For many features gradient descent is cheaper than inverting XᵀX."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-linalg"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 03",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Training compute of a Transformer ≈ {{c1::6 · N · D}} FLOPs (N parameters, D training tokens)",
+                "Extra": "About 2 for the forward pass and 4 for the backward pass, per parameter per token. Generating one token costs about 2 · N."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 03",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Q-learning: Q(s, a) ← Q(s, a) + α · [{{c1::r + γ · maxₐ′ Q(s′, a′)}} − Q(s, a)]",
+                "Extra": "Move the estimate towards the reward plus the discounted value of the best next action. γ (gamma) sets how much the future counts."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-rl"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 03",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Convolution output size = {{c1::(W − K + 2P) / S + 1}} (input W, kernel K, padding P, stride S)",
+                "Extra": "32×32 input, 3×3 kernel, padding 1, stride 1 → 32×32. Stride 2 would halve it."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "6. Formulas::Formulas 03",
+            "kind": "cloze",
+            "fields": {
+                "Text": "Inverted dropout keeps each unit with probability p during training and scales it by {{c1::1 / p}}",
+                "Extra": "So the expected activation is the same in training and at inference, where nothing is dropped."
+            },
+            "tags": [
+                "ai-ml",
+                "formula",
+                "ml-regular"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 01",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-transformer-block.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.2396,\"y\":0.1,\"w\":0.5208,\"h\":0.0711,\"group\":1},{\"x\":0.2396,\"y\":0.2,\"w\":0.5208,\"h\":0.0711,\"group\":2},{\"x\":0.2396,\"y\":0.3,\"w\":0.5208,\"h\":0.0711,\"group\":3},{\"x\":0.2396,\"y\":0.4,\"w\":0.5208,\"h\":0.0711,\"group\":4},{\"x\":0.2396,\"y\":0.5,\"w\":0.5208,\"h\":0.0711,\"group\":5},{\"x\":0.2396,\"y\":0.6,\"w\":0.5208,\"h\":0.0711,\"group\":6},{\"x\":0.2396,\"y\":0.7,\"w\":0.5208,\"h\":0.0711,\"group\":7},{\"x\":0.2396,\"y\":0.8,\"w\":0.5208,\"h\":0.0711,\"group\":8},{\"x\":0.2396,\"y\":0.9,\"w\":0.5208,\"h\":0.0711,\"group\":9},{\"x\":0.8146,\"y\":0.5489,\"w\":0.1646,\"h\":0.0733,\"group\":10},{\"x\":0.1052,\"y\":0.5444,\"w\":0.0958,\"h\":0.0822,\"group\":11}]}",
+                "Header": "A decoder-only Transformer (GPT-style), bottom to top. Name the hidden part.",
+                "Back Extra": "Each block = masked self-attention + feed-forward, each wrapped in a residual connection and layer norm. GPT models stack dozens of blocks; the last layer turns each position into next-token probabilities."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 01",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-confusion-matrix.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.5443,\"y\":0.1554,\"w\":0.1615,\"h\":0.0464,\"group\":1},{\"x\":0.0682,\"y\":0.5244,\"w\":0.1135,\"h\":0.0464,\"group\":2},{\"x\":0.3521,\"y\":0.2833,\"w\":0.2646,\"h\":0.2548,\"group\":3},{\"x\":0.6333,\"y\":0.2833,\"w\":0.2646,\"h\":0.2548,\"group\":4},{\"x\":0.3521,\"y\":0.5571,\"w\":0.2646,\"h\":0.2548,\"group\":5},{\"x\":0.6333,\"y\":0.5571,\"w\":0.2646,\"h\":0.2548,\"group\":6}]}",
+                "Header": "A confusion matrix for a yes/no classifier. Name the hidden cell or axis.",
+                "Back Extra": "Precision = TP / (TP + FP). Recall = TP / (TP + FN). Accuracy = (TP + TN) / everything. FP is a type I error (false alarm), FN a type II error (a miss)."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 02",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-neural-network.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.0958,\"y\":0.1839,\"w\":0.1625,\"h\":0.0488,\"group\":1},{\"x\":0.4375,\"y\":0.1839,\"w\":0.1979,\"h\":0.0488,\"group\":2},{\"x\":0.7828,\"y\":0.1839,\"w\":0.1844,\"h\":0.0488,\"group\":3},{\"x\":0.2062,\"y\":0.8988,\"w\":0.1812,\"h\":0.0833,\"group\":4},{\"x\":0.4839,\"y\":0.9179,\"w\":0.3448,\"h\":0.0452,\"group\":5}]}",
+                "Header": "A small fully connected neural network. Name the hidden part.",
+                "Back Extra": "Each connection has a weight; each neuron adds its inputs times weights plus a bias, then applies an activation function (e.g. ReLU). Training adjusts weights and biases with backpropagation."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 02",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-bias-variance.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.4052,\"y\":0.8923,\"w\":0.2521,\"h\":0.0488,\"group\":1},{\"x\":0.0292,\"y\":0.5393,\"w\":0.0833,\"h\":0.0405,\"group\":2},{\"x\":0.3628,\"y\":0.1417,\"w\":0.151,\"h\":0.0464,\"group\":3},{\"x\":0.6156,\"y\":0.6339,\"w\":0.1854,\"h\":0.0476,\"group\":4},{\"x\":0.5198,\"y\":0.3384,\"w\":0.2094,\"h\":0.0405,\"group\":5},{\"x\":0.1974,\"y\":0.7452,\"w\":0.1677,\"h\":0.0857,\"group\":6},{\"x\":0.6823,\"y\":0.7452,\"w\":0.1979,\"h\":0.0857,\"group\":7}]}",
+                "Header": "Training and validation error as the model gets more complex. Name the hidden label.",
+                "Back Extra": "Too simple: both errors high (underfitting, high bias). Too complex: training error keeps falling but validation error rises (overfitting, high variance). Pick the complexity where validation error is lowest."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 03",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-roc-curve.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.4552,\"y\":0.9042,\"w\":0.2562,\"h\":0.0488,\"group\":1},{\"x\":0.0844,\"y\":0.4821,\"w\":0.174,\"h\":0.0833,\"group\":2},{\"x\":0.6838,\"y\":0.5143,\"w\":0.1812,\"h\":0.0774,\"group\":3},{\"x\":0.3817,\"y\":0.2443,\"w\":0.1646,\"h\":0.0405,\"group\":4},{\"x\":0.5564,\"y\":0.7079,\"w\":0.199,\"h\":0.0738,\"group\":5}]}",
+                "Header": "A ROC curve. Name the hidden label.",
+                "Back Extra": "The ROC curve plots recall (true positive rate) against the false positive rate as you move the decision threshold. AUC = 1.0 is perfect, 0.5 is guessing. With rare positives, a precision-recall curve is often clearer."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 03",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-data-splits.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.0625,\"y\":0.3226,\"w\":0.6062,\"h\":0.2097,\"group\":1},{\"x\":0.675,\"y\":0.3226,\"w\":0.125,\"h\":0.2097,\"group\":2},{\"x\":0.8063,\"y\":0.3226,\"w\":0.125,\"h\":0.2097,\"group\":3},{\"x\":0.1083,\"y\":0.8387,\"w\":0.7833,\"h\":0.0645,\"group\":4}]}",
+                "Header": "How a dataset is usually split. Name the hidden part.",
+                "Back Extra": "Train on the training set, tune hyperparameters and choose models on the validation set, and touch the test set once at the end. Cross-validation rotates the validation fold when data is scarce."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 04",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-cnn-pipeline.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.0521,\"y\":0.119,\"w\":0.401,\"h\":0.1458,\"group\":1},{\"x\":0.5469,\"y\":0.119,\"w\":0.401,\"h\":0.1458,\"group\":2},{\"x\":0.5469,\"y\":0.3482,\"w\":0.401,\"h\":0.1458,\"group\":3},{\"x\":0.0521,\"y\":0.3482,\"w\":0.401,\"h\":0.1458,\"group\":4},{\"x\":0.0521,\"y\":0.5774,\"w\":0.401,\"h\":0.1458,\"group\":5},{\"x\":0.5469,\"y\":0.5774,\"w\":0.401,\"h\":0.1458,\"group\":6},{\"x\":0.5469,\"y\":0.8065,\"w\":0.401,\"h\":0.1458,\"group\":7}]}",
+                "Header": "How a CNN classifies an image, in order. Name the hidden step.",
+                "Back Extra": "Convolutions find local patterns (edges, then shapes, then parts); pooling shrinks the map; the last layers turn features into class scores."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 04",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-rag-pipeline.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.0521,\"y\":0.119,\"w\":0.401,\"h\":0.1458,\"group\":1},{\"x\":0.5469,\"y\":0.119,\"w\":0.401,\"h\":0.1458,\"group\":2},{\"x\":0.5469,\"y\":0.3482,\"w\":0.401,\"h\":0.1458,\"group\":3},{\"x\":0.0521,\"y\":0.3482,\"w\":0.401,\"h\":0.1458,\"group\":4},{\"x\":0.0521,\"y\":0.5774,\"w\":0.401,\"h\":0.1458,\"group\":5},{\"x\":0.5469,\"y\":0.5774,\"w\":0.401,\"h\":0.1458,\"group\":6},{\"x\":0.5469,\"y\":0.8065,\"w\":0.401,\"h\":0.1458,\"group\":7}]}",
+                "Header": "How a RAG system answers a question, in order. Name the hidden step.",
+                "Back Extra": "Documents are split into chunks and embedded ahead of time. At question time the closest chunks are retrieved and put in the prompt, so the model answers from your sources."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 05",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-ml-lifecycle.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.0521,\"y\":0.119,\"w\":0.401,\"h\":0.1458,\"group\":1},{\"x\":0.5469,\"y\":0.119,\"w\":0.401,\"h\":0.1458,\"group\":2},{\"x\":0.5469,\"y\":0.3482,\"w\":0.401,\"h\":0.1458,\"group\":3},{\"x\":0.0521,\"y\":0.3482,\"w\":0.401,\"h\":0.1458,\"group\":4},{\"x\":0.0521,\"y\":0.5774,\"w\":0.401,\"h\":0.1458,\"group\":5},{\"x\":0.5469,\"y\":0.5774,\"w\":0.401,\"h\":0.1458,\"group\":6},{\"x\":0.5469,\"y\":0.8065,\"w\":0.401,\"h\":0.1458,\"group\":7},{\"x\":0.0521,\"y\":0.8065,\"w\":0.401,\"h\":0.1458,\"group\":8}]}",
+                "Header": "The life of an ML project, in order. Name the hidden stage.",
+                "Back Extra": "Most of the time goes into data. Monitoring closes the loop: drift in production sends you back to collect new data and retrain."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 05",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-rlhf-pipeline.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.0521,\"y\":0.119,\"w\":0.401,\"h\":0.1548,\"group\":1},{\"x\":0.5469,\"y\":0.119,\"w\":0.401,\"h\":0.1548,\"group\":2},{\"x\":0.5469,\"y\":0.4583,\"w\":0.401,\"h\":0.1548,\"group\":3},{\"x\":0.0521,\"y\":0.4583,\"w\":0.401,\"h\":0.1548,\"group\":4},{\"x\":0.0521,\"y\":0.7976,\"w\":0.401,\"h\":0.1548,\"group\":5},{\"x\":0.5469,\"y\":0.7976,\"w\":0.401,\"h\":0.1548,\"group\":6}]}",
+                "Header": "From raw text to a chat assistant, in order. Name the hidden stage.",
+                "Back Extra": "Pre-training teaches language and facts; supervised fine-tuning teaches the assistant format; preference tuning (RLHF with PPO, or DPO) teaches which answers people prefer."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "7. Diagrams::Diagrams 06",
+            "kind": "occlusion",
+            "fields": {
+                "Image": "mnemo-ai-agent-loop.webp",
+                "Occlusions": "{\"mode\":\"one\",\"masks\":[{\"x\":0.0521,\"y\":0.119,\"w\":0.401,\"h\":0.1548,\"group\":1},{\"x\":0.5469,\"y\":0.119,\"w\":0.401,\"h\":0.1548,\"group\":2},{\"x\":0.5469,\"y\":0.4583,\"w\":0.401,\"h\":0.1548,\"group\":3},{\"x\":0.0521,\"y\":0.4583,\"w\":0.401,\"h\":0.1548,\"group\":4},{\"x\":0.0521,\"y\":0.7976,\"w\":0.401,\"h\":0.1548,\"group\":5},{\"x\":0.5469,\"y\":0.7976,\"w\":0.401,\"h\":0.1548,\"group\":6}]}",
+                "Header": "How an LLM agent works, step by step. Name the hidden step.",
+                "Back Extra": "The loop repeats until the model decides the goal is met. Tools can be search, code execution, APIs or files; each result is fed back as an observation."
+            },
+            "tags": [
+                "ai-ml",
+                "diagram"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 01",
+            "fields": {
+                "Front": "**The training loss suddenly becomes NaN after a few hundred steps.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Learning rate too high (gradients explode), log(0) or division by zero, or fp16 overflow.\n\n**Do:** Lower the learning rate or add warm-up, clip gradients, add a small ε, use bf16 or loss scaling."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 01",
+            "fields": {
+                "Front": "**Training accuracy is 99%, validation accuracy 70%.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Overfitting: the model memorised the training set.\n\n**Do:** More data or augmentation, dropout or weight decay, a smaller model, early stopping."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-regular"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 01",
+            "fields": {
+                "Front": "**Training and validation loss are both high and barely move.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Underfitting or a bug: model too small, learning rate too low, uninformative features, labels misaligned with inputs.\n\n**Do:** First make the model overfit one small batch: if it can't, there's a bug in the pipeline."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 01",
+            "fields": {
+                "Front": "**Validation accuracy is suspiciously high (99%) on a hard problem.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Data leakage: duplicates across the splits, a feature that gives away the label, or preprocessing fitted on all the data.\n\n**Do:** Split first, fit scalers on the training set only, remove duplicates, look at the most important features."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 01",
+            "fields": {
+                "Front": "**A fraud model is 99% accurate but catches almost no fraud.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Class imbalance: it predicts \"not fraud\" every time.\n\n**Do:** Look at precision, recall and PR-AUC; use class weights or resampling; tune the decision threshold."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 01",
+            "fields": {
+                "Front": "**The loss doesn't move at all from the first step.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Forgot optimizer.step() or zero_grad(), learning rate 0, frozen parameters, or the graph was detached.\n\n**Do:** Print the gradient norms: if they are zero or None, follow the graph back to find where it breaks."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 01",
+            "fields": {
+                "Front": "**The loss falls, then keeps spiking upwards.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Learning rate too high, no warm-up, or a few bad batches.\n\n**Do:** A learning-rate schedule with warm-up, gradient clipping, check the data in the spiking batches."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 01",
+            "fields": {
+                "Front": "**Excellent offline metrics, poor results in production.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Training–serving skew (features computed differently) or the live data differs from the training data.\n\n**Do:** Share the feature code between training and serving; log and compare live inputs with training inputs."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 01",
+            "fields": {
+                "Front": "**Accuracy slowly falls over months in production.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Data drift or concept drift: the world changed.\n\n**Do:** Monitor inputs and results, label fresh data, retrain on a schedule or when drift is detected."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 01",
+            "fields": {
+                "Front": "**CUDA out of memory.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Batch or sequence too long, a model too big, or loss tensors kept for logging (keeping the whole graph).\n\n**Do:** Smaller batches with gradient accumulation, mixed precision, gradient checkpointing, log loss.item() not loss."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 02",
+            "fields": {
+                "Front": "**The GPU sits at 20% utilisation during training.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** The data loading can't keep up.\n\n**Do:** More DataLoader workers, pin_memory, preprocess and cache the data once, use faster storage."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 02",
+            "fields": {
+                "Front": "**Every run gives a different result.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Random seeds, data order and non-deterministic GPU operations.\n\n**Do:** Set seeds, use deterministic settings when debugging, and report the mean and spread over several seeds."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 02",
+            "fields": {
+                "Front": "**Predictions at inference are oddly different from what you saw in training.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** The model is still in training mode: dropout is on and batch norm uses the current batch.\n\n**Do:** Call model.eval() (and use torch.no_grad()) before predicting."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 02",
+            "fields": {
+                "Front": "**Validation loss is lower than training loss.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Dropout and augmentation only apply in training, or the validation set is easier.\n\n**Do:** Usually fine; check that the splits come from the same distribution."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-regular"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 02",
+            "fields": {
+                "Front": "**Gradients in the first layers of a deep network are almost zero.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Vanishing gradients: sigmoid or tanh activations, poor initialisation, no skip connections.\n\n**Do:** ReLU-family activations, He or Xavier initialisation, residual connections, normalisation layers."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 02",
+            "fields": {
+                "Front": "**k-means gives clusters that make no sense.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Features on very different scales, or the wrong number of clusters.\n\n**Do:** Standardise the features; try several k and compare (elbow method, silhouette score)."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 02",
+            "fields": {
+                "Front": "**\"70% confident\" predictions are right 95% of the time.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** The model is badly calibrated.\n\n**Do:** Calibrate on validation data: temperature scaling, Platt scaling or isotonic regression."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 02",
+            "fields": {
+                "Front": "**An X-ray model is great on its test set but fails at a new hospital.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Shortcut learning or domain shift: it learned hospital-specific details, not the disease.\n\n**Do:** Test on external data, inspect what the model looks at, train on data from many sources."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 02",
+            "fields": {
+                "Front": "**The chatbot confidently makes up facts and sources.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Hallucination: the model generates plausible text, not checked facts.\n\n**Do:** Ground it with RAG and quote the sources, let it say \"I don't know\", lower the temperature, verify citations."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 02",
+            "fields": {
+                "Front": "**A RAG system retrieves chunks that don't answer the question.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Poor chunking, a weak embedding model, no reranking, or questions phrased very differently from the documents.\n\n**Do:** Tune chunk size and overlap, add keyword (hybrid) search and a reranker, rewrite the query."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 03",
+            "fields": {
+                "Front": "**The model ignores an instruction in the middle of a very long prompt.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** \"Lost in the middle\": instructions buried in a long context get less attention.\n\n**Do:** Put key instructions at the start or end, cut unneeded context, give the prompt clear sections."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 03",
+            "fields": {
+                "Front": "**After fine-tuning, the model is worse at everything else.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Catastrophic forgetting.\n\n**Do:** A lower learning rate, fewer epochs, LoRA instead of full fine-tuning, mix in some general data."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 03",
+            "fields": {
+                "Front": "**The model's text keeps repeating the same phrase.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Greedy decoding or a very low temperature.\n\n**Do:** Sample with a moderate temperature and top-p, add a repetition penalty."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 03",
+            "fields": {
+                "Front": "**A web page the assistant summarised made it leak private data.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** Prompt injection: text from an untrusted source was treated as instructions.\n\n**Do:** Keep untrusted content separate from instructions, give tools the least access needed, ask a person before risky actions."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "8. What's wrong?::Debugging 03",
+            "fields": {
+                "Front": "**The model is great at the benchmark but users don't like it.**\n\n*What's likely wrong, and what do you do?*",
+                "Back": "**Likely:** The benchmark doesn't measure what users need, or it leaked into the training data.\n\n**Do:** Build your own evaluation set from real tasks, and check for contamination."
+            },
+            "tags": [
+                "ai-ml",
+                "debugging",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 01",
+            "fields": {
+                "Front": "**Bytes per parameter in fp32, fp16/bf16, int8 and int4?**",
+                "Back": "**4 · 2 · 1 · ½**\n\nQuantising from fp16 to int4 makes a model about four times smaller."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 01",
+            "fields": {
+                "Front": "**Memory for the weights of a 7-billion-parameter model in fp16?**",
+                "Back": "**About 14 GB**\n\n7 billion × 2 bytes. In 4-bit it fits in about 4 GB."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 01",
+            "fields": {
+                "Front": "**Memory per parameter to fully fine-tune with Adam in mixed precision?**",
+                "Back": "**About 16 bytes**\n\nWeights (2) + gradients (2) + fp32 master weights (4) + Adam's two averages (4 + 4). A 7B model needs over 100 GB before activations."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 01",
+            "fields": {
+                "Front": "**Compute to train a Transformer with N parameters on D tokens?**",
+                "Back": "**About 6 · N · D FLOPs**\n\n2 for the forward pass, 4 for the backward pass, per parameter per token."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 01",
+            "fields": {
+                "Front": "**Compute to generate one token with an N-parameter model?**",
+                "Back": "**About 2 · N FLOPs**\n\nOne multiply and one add per parameter."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 01",
+            "fields": {
+                "Front": "**Chinchilla's compute-optimal tokens per parameter?**",
+                "Back": "**About 20**\n\nSo a 70B model wants about 1.4 trillion tokens. Many models now train far beyond this to be cheaper to run."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 01",
+            "fields": {
+                "Front": "**How much text is one token, in English?**",
+                "Back": "**About 4 characters, or ¾ of a word**\n\nSo 1,000 tokens ≈ 750 words. Other languages often need more tokens per word."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 01",
+            "fields": {
+                "Front": "**How many parameters does GPT-3 have?**",
+                "Back": "**175 billion**\n\nTrained on about 300 billion tokens (2020)."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 01",
+            "fields": {
+                "Front": "**The original Transformer (base model)?**",
+                "Back": "**6 encoder and 6 decoder layers, width 512, 8 heads, about 65 million parameters**\n\n\"Attention Is All You Need\", 2017."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-transformer"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 01",
+            "fields": {
+                "Front": "**BERT-base and BERT-large?**",
+                "Back": "**110 million and 340 million parameters**\n\n12 layers, width 768 (base); 24 layers, width 1024 (large)."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-transformer"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 02",
+            "fields": {
+                "Front": "**How does the cost of self-attention grow with the sequence length n?**",
+                "Back": "**With n² (time and memory)**\n\nEvery token is compared with every other one; doubling the context quadruples the attention cost."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-transformer"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 02",
+            "fields": {
+                "Front": "**Size of the KV cache per token?**",
+                "Back": "**2 × layers × width × bytes per number**\n\nKeys and values for every layer. It's why long contexts need so much memory; grouped-query attention shrinks it."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 02",
+            "fields": {
+                "Front": "**ImageNet (the competition version)?**",
+                "Back": "**About 1.28 million training images in 1,000 classes**\n\nPlus 50,000 validation images."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 02",
+            "fields": {
+                "Front": "**MNIST?**",
+                "Back": "**60,000 training and 10,000 test images of handwritten digits, 28 × 28 pixels, greyscale**\n\nThe \"hello world\" of deep learning."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 02",
+            "fields": {
+                "Front": "**AlexNet's top-5 error in 2012, against the runner-up?**",
+                "Back": "**15.3% against 26.2%**\n\nA gap of almost 11 points: the moment deep learning won computer vision."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 02",
+            "fields": {
+                "Front": "**Estimated human top-5 error on ImageNet?**",
+                "Back": "**About 5%**\n\nAndrej Karpathy's own test (5.1%); ResNet got below it in 2015."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 02",
+            "fields": {
+                "Front": "**Adam's default settings?**",
+                "Back": "**Learning rate 0.001, β₁ = 0.9, β₂ = 0.999, ε = 10⁻⁸**\n\nAdamW adds decoupled weight decay, often 0.01–0.1."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 02",
+            "fields": {
+                "Front": "**Typical learning rate to fine-tune a pre-trained Transformer?**",
+                "Back": "**About 1e-5 to 5e-5 (full fine-tuning); about 1e-4 to 2e-4 with LoRA**\n\nMuch lower than from scratch, so you don't destroy what it already knows."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 02",
+            "fields": {
+                "Front": "**Common sizes of text embeddings?**",
+                "Back": "**384 (small sentence models), 768 (BERT-base), 1,536 or more (large API models)**\n\nBigger isn't always better: cost and storage grow with the size."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 02",
+            "fields": {
+                "Front": "**GPU memory on an NVIDIA H100?**",
+                "Back": "**80 GB**\n\nOne H100 can't hold a 70B model in fp16 (≈ 140 GB); you need several, or quantisation."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 03",
+            "fields": {
+                "Front": "**Accuracy of a random guess with 10 balanced classes?**",
+                "Back": "**10%**\n\nAlways compare with a baseline: chance, or always predicting the most common class."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 03",
+            "fields": {
+                "Front": "**AUC of a classifier that guesses at random?**",
+                "Back": "**0.5**\n\nBelow 0.5 means its scores are upside down."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 03",
+            "fields": {
+                "Front": "**95% margin of error for 90% accuracy measured on 1,000 test examples?**",
+                "Back": "**About ±1.9 points**\n\n1.96 × √(0.9 × 0.1 / 1000). A 1-point gain on 1,000 examples may be noise."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-prob"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 03",
+            "fields": {
+                "Front": "**A usual train / validation / test split?**",
+                "Back": "**About 70/15/15 or 80/10/10**\n\nWith millions of examples, 1% for validation and test can be plenty."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "9. Numbers to know::Numbers 03",
+            "fields": {
+                "Front": "**What does temperature 0 mean when sampling?**",
+                "Back": "**Always take the most likely token (greedy)**\n\nSame prompt, (almost) the same answer. Temperature 1 samples from the model's own probabilities."
+            },
+            "tags": [
+                "ai-ml",
+                "numbers",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 01",
+            "fields": {
+                "Front": "**The three lines of a PyTorch training step, in order?**\n\n```python\nfor x, y in loader:\n    ____\n    loss = loss_fn(model(x), y)\n    ____\n    ____\n```",
+                "Back": "```python\nfor x, y in loader:\n    optimizer.zero_grad()\n    loss = loss_fn(model(x), y)\n    loss.backward()\n    optimizer.step()\n```\n\nClear the old gradients, compute new ones, then update. Forget zero_grad() and gradients add up across steps."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 01",
+            "fields": {
+                "Front": "**What must you call before predicting with a PyTorch model?**\n\n```python\n____\nwith ____:\n    preds = model(x)\n```",
+                "Back": "```python\nmodel.eval()\nwith torch.no_grad():\n    preds = model(x)\n```\n\neval() turns off dropout and makes batch norm use its running statistics; no_grad() saves memory by not building the graph."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 01",
+            "fields": {
+                "Front": "**What does nn.CrossEntropyLoss expect as input?**\n\n```python\nloss_fn = nn.CrossEntropyLoss()\nloss = loss_fn(____, targets)  # targets: class indices, shape (N,)\n```",
+                "Back": "```python\nloss_fn = nn.CrossEntropyLoss()\nloss = loss_fn(logits, targets)  # logits: shape (N, C), no softmax\n```\n\nIt applies log-softmax itself. Passing probabilities applies softmax twice and trains badly."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 01",
+            "fields": {
+                "Front": "**What is the output shape?**\n\n```python\nlayer = nn.Linear(784, 128)\nx = torch.randn(32, 784)\nlayer(x).shape  # ____\n```",
+                "Back": "```python\nlayer = nn.Linear(784, 128)\nx = torch.randn(32, 784)\nlayer(x).shape  # torch.Size([32, 128])\n```\n\nA linear layer works on the last dimension: (batch, in) → (batch, out)."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-linalg"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 01",
+            "fields": {
+                "Front": "**What is the shape of a + b?**\n\n```python\na = np.ones((3, 1))\nb = np.ones((1, 4))\n(a + b).shape  # ____\n```",
+                "Back": "```python\na = np.ones((3, 1))\nb = np.ones((1, 4))\n(a + b).shape  # (3, 4)\n```\n\nBroadcasting: dimensions of size 1 are stretched to match."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-linalg"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 01",
+            "fields": {
+                "Front": "**Fill in a numerically stable softmax.**\n\n```python\ndef softmax(x):\n    e = np.exp(x - ____)\n    return e / e.sum(axis=-1, keepdims=True)\n```",
+                "Back": "```python\ndef softmax(x):\n    e = np.exp(x - x.max(axis=-1, keepdims=True))\n    return e / e.sum(axis=-1, keepdims=True)\n```\n\nSubtracting the maximum keeps exp from overflowing and doesn't change the result."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 01",
+            "fields": {
+                "Front": "**How do you keep class proportions in a train/test split?**\n\n```python\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, ____, random_state=42)\n```",
+                "Back": "```python\nX_train, X_test, y_train, y_test = train_test_split(\n    X, y, test_size=0.2, stratify=y, random_state=42)\n```\n\nstratify=y keeps the same share of each class in both parts; important with rare classes."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 01",
+            "fields": {
+                "Front": "**Scale features without leaking the test set.**\n\n```python\nscaler = StandardScaler()\nX_train_s = scaler.____(X_train)\nX_test_s = scaler.____(X_test)\n```",
+                "Back": "```python\nscaler = StandardScaler()\nX_train_s = scaler.fit_transform(X_train)\nX_test_s = scaler.transform(X_test)\n```\n\nFit only on training data; the test set is transformed with the training mean and standard deviation."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 01",
+            "fields": {
+                "Front": "**Chain preprocessing and a model in scikit-learn.**\n\n```python\nmodel = ____(StandardScaler(), LogisticRegression())\nmodel.fit(X_train, y_train)\n```",
+                "Back": "```python\nmodel = make_pipeline(StandardScaler(), LogisticRegression())\nmodel.fit(X_train, y_train)\n```\n\nA pipeline refits the scaler inside each cross-validation fold, so nothing leaks."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 01",
+            "fields": {
+                "Front": "**Five-fold cross-validation in one line?**\n\n```python\nscores = ____(model, X, y, cv=5)\nprint(scores.mean(), scores.std())\n```",
+                "Back": "```python\nscores = cross_val_score(model, X, y, cv=5)\nprint(scores.mean(), scores.std())\n```\n\nFive train/validation splits; report the mean and the spread."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 02",
+            "fields": {
+                "Front": "**Clip gradients in PyTorch: where does the line go?**\n\n```python\nloss.backward()\n____\noptimizer.step()\n```",
+                "Back": "```python\nloss.backward()\ntorch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)\noptimizer.step()\n```\n\nAfter the gradients exist and before the update: caps their total size to stop explosions."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-optim"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 02",
+            "fields": {
+                "Front": "**Shuffle the training data each epoch.**\n\n```python\ntrain_loader = DataLoader(train_ds, batch_size=32, ____)\n```",
+                "Back": "```python\ntrain_loader = DataLoader(train_ds, batch_size=32, shuffle=True)\n```\n\nShuffle for training, not for validation or test (order doesn't matter there, and fixed order is easier to debug)."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 02",
+            "fields": {
+                "Front": "**Run on the GPU when there is one.**\n\n```python\ndevice = \"cuda\" if ____ else \"cpu\"\nmodel = model.to(device)\nx = x.to(device)\n```",
+                "Back": "```python\ndevice = \"cuda\" if torch.cuda.is_available() else \"cpu\"\nmodel = model.to(device)\nx = x.to(device)\n```\n\nThe model and its inputs must be on the same device."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 02",
+            "fields": {
+                "Front": "**Log the loss without keeping the graph in memory.**\n\n```python\nrunning_loss += ____\n```",
+                "Back": "```python\nrunning_loss += loss.item()\n```\n\nloss.item() is a plain Python number; adding the tensor keeps every step's graph alive and leaks memory."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 02",
+            "fields": {
+                "Front": "**Save and load a PyTorch model's weights.**\n\n```python\ntorch.save(model.____(), \"model.pt\")\nmodel.____(torch.load(\"model.pt\"))\n```",
+                "Back": "```python\ntorch.save(model.state_dict(), \"model.pt\")\nmodel.load_state_dict(torch.load(\"model.pt\"))\n```\n\nSave the state dict (the weights), not the whole object: it survives code changes."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 02",
+            "fields": {
+                "Front": "**Flatten feature maps before a linear layer.**\n\n```python\nx = x.view(x.size(0), ____)\n```",
+                "Back": "```python\nx = x.view(x.size(0), -1)\n```\n\nKeep the batch dimension; -1 lets PyTorch work out the rest. torch.flatten(x, 1) does the same."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 02",
+            "fields": {
+                "Front": "**Load a Hugging Face model and generate text.**\n\n```python\ntok = AutoTokenizer.from_pretrained(name)\nmodel = ____.from_pretrained(name)\ninputs = tok(\"Once upon a time\", return_tensors=\"pt\")\nout = model.____(**inputs, max_new_tokens=40)\nprint(tok.decode(out[0], skip_special_tokens=True))\n```",
+                "Back": "```python\ntok = AutoTokenizer.from_pretrained(name)\nmodel = AutoModelForCausalLM.from_pretrained(name)\ninputs = tok(\"Once upon a time\", return_tensors=\"pt\")\nout = model.generate(**inputs, max_new_tokens=40)\nprint(tok.decode(out[0], skip_special_tokens=True))\n```\n\n\"CausalLM\" = a decoder that predicts the next token. generate() runs the sampling loop for you."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 02",
+            "fields": {
+                "Front": "**The quickest Hugging Face classifier?**\n\n```python\nclf = ____(\"sentiment-analysis\")\nclf(\"I love this phone!\")\n```",
+                "Back": "```python\nclf = pipeline(\"sentiment-analysis\")\nclf(\"I love this phone!\")  # [{'label': 'POSITIVE', 'score': 0.99…}]\n```\n\npipeline() picks a default model, tokenizer and post-processing for the task."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 02",
+            "fields": {
+                "Front": "**Add LoRA adapters with the PEFT library.**\n\n```python\nconfig = LoraConfig(r=8, lora_alpha=16, target_modules=[\"q_proj\", \"v_proj\"])\nmodel = ____(model, config)\nmodel.print_trainable_parameters()\n```",
+                "Back": "```python\nconfig = LoraConfig(r=8, lora_alpha=16, target_modules=[\"q_proj\", \"v_proj\"])\nmodel = get_peft_model(model, config)\nmodel.print_trainable_parameters()\n```\n\nOnly the small adapter matrices train, often well under 1% of the parameters."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 02",
+            "fields": {
+                "Front": "**Cosine similarity of two embeddings in NumPy.**\n\n```python\nsim = a @ b / (____ * ____)\n```",
+                "Back": "```python\nsim = a @ b / (np.linalg.norm(a) * np.linalg.norm(b))\n```\n\nIf the embeddings are already normalised to length 1, the dot product alone is the cosine similarity."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 03",
+            "fields": {
+                "Front": "**Count the missing values in each column with pandas.**\n\n```python\ndf.____().sum()\n```",
+                "Back": "```python\ndf.isna().sum()\n```\n\nLook before you train: then drop, fill or flag the gaps."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 03",
+            "fields": {
+                "Front": "**Average price per city with pandas.**\n\n```python\ndf.____(\"city\")[\"price\"].mean()\n```",
+                "Back": "```python\ndf.groupby(\"city\")[\"price\"].mean()\n```\n\nSplit by a column, then apply a function to each group."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 03",
+            "fields": {
+                "Front": "**Make a PyTorch experiment repeatable.**\n\n```python\nrandom.seed(0)\nnp.random.seed(0)\n____(0)\n```",
+                "Back": "```python\nrandom.seed(0)\nnp.random.seed(0)\ntorch.manual_seed(0)\n```\n\nSeed every library that draws random numbers. Some GPU operations stay non-deterministic unless you ask otherwise."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-eval"
+            ]
+        },
+        {
+            "deck": "10. Code::Code 03",
+            "fields": {
+                "Front": "**Stop training when validation loss stops improving.**\n\n```python\nif val_loss < best:\n    best, bad = val_loss, 0\n    torch.save(model.state_dict(), \"best.pt\")\nelse:\n    bad += 1\n    if bad >= ____:\n        break\n```",
+                "Back": "```python\nif val_loss < best:\n    best, bad = val_loss, 0\n    torch.save(model.state_dict(), \"best.pt\")\nelse:\n    bad += 1\n    if bad >= patience:\n        break\n```\n\nEarly stopping with \"patience\": keep the best checkpoint, stop after a few epochs without improvement."
+            },
+            "tags": [
+                "ai-ml",
+                "code",
+                "ml-regular"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 01",
+            "fields": {
+                "Front": "**PyTorch**\n\n*What is it for?*",
+                "Back": "The most used deep-learning framework: tensors on the GPU, automatic gradients, and code that runs like normal Python."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 01",
+            "fields": {
+                "Front": "**TensorFlow and Keras**\n\n*What is it for?*",
+                "Back": "Google's deep-learning framework; Keras is its simple, high-level API for building and training models."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 01",
+            "fields": {
+                "Front": "**JAX**\n\n*What is it for?*",
+                "Back": "NumPy with automatic gradients, compiled to fast code (XLA), with vmap and pmap for batching and many devices. Popular at Google DeepMind."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-nn"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 01",
+            "fields": {
+                "Front": "**NumPy**\n\n*What is it for?*",
+                "Back": "Fast n-dimensional arrays and maths in Python; the base of almost every other data library."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-linalg"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 01",
+            "fields": {
+                "Front": "**pandas**\n\n*What is it for?*",
+                "Back": "Tables (data frames) in Python: load, clean, join, group and summarise data."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 01",
+            "fields": {
+                "Front": "**scikit-learn**\n\n*What is it for?*",
+                "Back": "Classic machine learning: regression, trees, SVMs, clustering, pipelines, cross-validation and metrics."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 01",
+            "fields": {
+                "Front": "**XGBoost and LightGBM**\n\n*What is it for?*",
+                "Back": "Gradient-boosted decision trees: often the best models for tabular data, and fast."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-classic"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 01",
+            "fields": {
+                "Front": "**Hugging Face Transformers**\n\n*What is it for?*",
+                "Back": "Thousands of pre-trained models with their tokenizers, downloaded from the Hugging Face Hub in a couple of lines."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 01",
+            "fields": {
+                "Front": "**PEFT**\n\n*What is it for?*",
+                "Back": "Hugging Face's library for parameter-efficient fine-tuning, such as LoRA adapters."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-llmtrain"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 01",
+            "fields": {
+                "Front": "**vLLM**\n\n*What is it for?*",
+                "Back": "A fast server for language models: PagedAttention manages the KV cache in pages and continuous batching keeps the GPU busy."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 02",
+            "fields": {
+                "Front": "**llama.cpp and Ollama**\n\n*What is it for?*",
+                "Back": "Run quantised language models (GGUF files) on a laptop or a CPU; Ollama makes it a one-line install."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 02",
+            "fields": {
+                "Front": "**LangChain and LlamaIndex**\n\n*What is it for?*",
+                "Back": "Frameworks for LLM apps: chain calls, connect tools and build retrieval (RAG) over your documents."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 02",
+            "fields": {
+                "Front": "**FAISS**\n\n*What is it for?*",
+                "Back": "Meta's library for fast nearest-neighbour search over millions of vectors."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 02",
+            "fields": {
+                "Front": "**Vector databases (Qdrant, Weaviate, Pinecone, Chroma, pgvector)**\n\n*What is it for?*",
+                "Back": "Store embeddings with their metadata and find the most similar ones quickly; pgvector adds this to PostgreSQL."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-embed"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 02",
+            "fields": {
+                "Front": "**MLflow**\n\n*What is it for?*",
+                "Back": "Track experiments (parameters, metrics, models) and keep a registry of model versions."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 02",
+            "fields": {
+                "Front": "**Weights & Biases**\n\n*What is it for?*",
+                "Back": "Dashboards for training runs, hyperparameter sweeps and comparing experiments."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 02",
+            "fields": {
+                "Front": "**DVC**\n\n*What is it for?*",
+                "Back": "Version large data files and models next to your Git code."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 02",
+            "fields": {
+                "Front": "**Docker**\n\n*What is it for?*",
+                "Back": "Packs an app with everything it needs into a container that runs the same everywhere."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 02",
+            "fields": {
+                "Front": "**Kubernetes**\n\n*What is it for?*",
+                "Back": "Runs and scales containers across many machines; restarts them when they fail."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 02",
+            "fields": {
+                "Front": "**Airflow**\n\n*What is it for?*",
+                "Back": "Schedules and monitors data pipelines written as graphs of tasks (DAGs)."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 03",
+            "fields": {
+                "Front": "**Ray**\n\n*What is it for?*",
+                "Back": "Distributed Python: spread training, tuning and serving over a cluster."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 03",
+            "fields": {
+                "Front": "**DeepSpeed and PyTorch FSDP**\n\n*What is it for?*",
+                "Back": "Train models too big for one GPU by sharding weights, gradients and optimiser state across GPUs (ZeRO)."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 03",
+            "fields": {
+                "Front": "**CUDA**\n\n*What is it for?*",
+                "Back": "NVIDIA's platform for programming GPUs; the deep-learning frameworks are built on it."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 03",
+            "fields": {
+                "Front": "**ONNX**\n\n*What is it for?*",
+                "Back": "An open file format for models, to move them between frameworks and fast inference runtimes."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 03",
+            "fields": {
+                "Front": "**TensorRT**\n\n*What is it for?*",
+                "Back": "NVIDIA's tool that optimises trained models for fast inference on its GPUs."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 03",
+            "fields": {
+                "Front": "**Jupyter**\n\n*What is it for?*",
+                "Back": "Notebooks that mix code, results, charts and notes: the usual place to explore data."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-data"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 03",
+            "fields": {
+                "Front": "**OpenCV**\n\n*What is it for?*",
+                "Back": "Classic computer vision: read and transform images and video, detect edges, track objects."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-cnn"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 03",
+            "fields": {
+                "Front": "**spaCy**\n\n*What is it for?*",
+                "Back": "Fast natural-language processing pipelines: tokens, entities, parts of speech."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-seq"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 03",
+            "fields": {
+                "Front": "**Gradio and Streamlit**\n\n*What is it for?*",
+                "Back": "Turn a model into a small web demo with a few lines of Python."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-mlops"
+            ]
+        },
+        {
+            "deck": "11. Tools::Tools 03",
+            "fields": {
+                "Front": "**Model Context Protocol (MCP)**\n\n*What is it for?*",
+                "Back": "An open standard (Anthropic, 2024) for connecting AI apps to tools and data sources through one interface."
+            },
+            "tags": [
+                "ai-ml",
+                "tools",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 01",
+            "fields": {
+                "Front": "**Give the piece a title**\n\n*What is it, and why does it work?*",
+                "Back": "A working title tells the model what the whole thing is about and sets its tone before any detail.\n\n> **In the AI history prompt:** \"Turn the sources into a narrated story called 'The Long Road to Thinking Machines'\": the title alone promises a journey."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 01",
+            "fields": {
+                "Front": "**State the task in the first sentence**\n\n*What is it, and why does it work?*",
+                "Back": "Lead with the one thing you want done; everything after it is detail. The model reads the rest in the light of that sentence.\n\n> **In the AI history prompt:** It opens with \"Turn the sources into a narrated story…\", not with background."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 01",
+            "fields": {
+                "Front": "**Name the format you want, and the one you don't**\n\n*What is it, and why does it work?*",
+                "Back": "Saying what to avoid is as useful as saying what to do when the model has a default it falls back to.\n\n> **In the AI history prompt:** \"Structure it as a story in chapters, not a list of facts\": it blocks the default bullet-point summary."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 01",
+            "fields": {
+                "Front": "**Give the structure as a numbered outline**\n\n*What is it, and why does it work?*",
+                "Back": "A numbered list of parts fixes the order, the coverage and the boundaries, so nothing is skipped or merged.\n\n> **In the AI history prompt:** Six chapters, each with a name and a date range: \"1. The Dream (1943–1959)…\"."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 01",
+            "fields": {
+                "Front": "**Name each part evocatively**\n\n*What is it, and why does it work?*",
+                "Back": "Short memorable names give each section a mood and a role in the story, not just a topic.\n\n> **In the AI history prompt:** \"Hype and the First Winter\", \"Quiet Builders\", \"The Deep Learning Explosion\"."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 01",
+            "fields": {
+                "Front": "**List the key items per part**\n\n*What is it, and why does it work?*",
+                "Back": "Naming what must appear in each section stops the model from guessing what matters, and keeps it on your sources.\n\n> **In the AI history prompt:** Chapter 4 lists LeNet, TD-Gammon, SVMs, LSTM, Deep Blue, deep belief networks, ImageNet."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 01",
+            "fields": {
+                "Front": "**Pin down the voice with adjectives**\n\n*What is it, and why does it work?*",
+                "Back": "Two or three precise adjectives describe a whole style more compactly than a paragraph of rules.\n\n> **In the AI history prompt:** \"A dramatic, cinematic narrator.\""
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 01",
+            "fields": {
+                "Front": "**Give the story an emotional shape**\n\n*What is it, and why does it work?*",
+                "Back": "Tell the model where the highs and lows are; a narrative needs tension and release, not equal weight on everything.\n\n> **In the AI history prompt:** \"Treat the winters as low points and the comebacks as turning points.\""
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 01",
+            "fields": {
+                "Front": "**Set an accuracy guardrail**\n\n*What is it, and why does it work?*",
+                "Back": "When style is dramatic, say explicitly that facts must not bend to it.\n\n> **In the AI history prompt:** \"Keep every date and name accurate to the sources.\""
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 01",
+            "fields": {
+                "Front": "**Set a length budget per part**\n\n*What is it, and why does it work?*",
+                "Back": "A concrete limit per section keeps the parts balanced and the whole a predictable length.\n\n> **In the AI history prompt:** \"Keep each chapter to about 2 minutes.\""
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 02",
+            "fields": {
+                "Front": "**Say how to handle jargon**\n\n*What is it, and why does it work?*",
+                "Back": "Name the audience's level by saying what to do with hard words, not by describing the audience.\n\n> **In the AI history prompt:** \"Explain jargon in one plain sentence.\""
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 02",
+            "fields": {
+                "Front": "**Ask for a specific ending**\n\n*What is it, and why does it work?*",
+                "Back": "Endings drift into vague summaries unless you say what the last part should do.\n\n> **In the AI history prompt:** \"End with a reflection on what the pattern of hype, disappointment and breakthrough suggests about what comes next.\""
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 02",
+            "fields": {
+                "Front": "**Separate content from visuals**\n\n*What is it, and why does it work?*",
+                "Back": "Put look-and-feel in its own paragraph so it can be reused or dropped for outputs that have no visuals.\n\n> **In the AI history prompt:** The last paragraph starts \"Visual style (for slides, video or infographic output):\"."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 02",
+            "fields": {
+                "Front": "**Use exact values for colours**\n\n*What is it, and why does it work?*",
+                "Back": "A hex code removes all doubt; \"dark blue\" can mean a hundred things.\n\n> **In the AI history prompt:** \"near-black navy or charcoal (#0B0F1A)\"."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 02",
+            "fields": {
+                "Front": "**Tie visuals to meaning**\n\n*What is it, and why does it work?*",
+                "Back": "Map each visual choice to a part of the story so the design carries the narrative.\n\n> **In the AI history prompt:** \"Icy blue tones for AI winter chapters and warm amber for breakthroughs.\""
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 02",
+            "fields": {
+                "Front": "**Add one recurring visual anchor**\n\n*What is it, and why does it work?*",
+                "Back": "A single element that stays across sections makes many slides feel like one piece and shows progress.\n\n> **In the AI history prompt:** \"A thin horizontal timeline that stays visible across chapters.\""
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 02",
+            "fields": {
+                "Front": "**End with a hard rule**\n\n*What is it, and why does it work?*",
+                "Back": "A short, absolute rule at the end is easy to obey and easy to check.\n\n> **In the AI history prompt:** \"No white backgrounds.\""
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 02",
+            "fields": {
+                "Front": "**Keep the source separate from the prompt**\n\n*What is it, and why does it work?*",
+                "Back": "Facts go in a source file, instructions in the prompt: the facts can be checked and reused, and the prompt stays short.\n\n> **In the AI history prompt:** ai_history_source.md holds \"Event · Year · What happened\" rows; the prompt only says what to do with them."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 02",
+            "fields": {
+                "Front": "**Give the source a clear format line**\n\n*What is it, and why does it work?*",
+                "Back": "A header such as \"Format: Event · Year · What happened\" tells the model (and you) how to read every row.\n\n> **In the AI history prompt:** The source file starts with its format, then one event per line."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        },
+        {
+            "deck": "12. Writing prompts::Prompts 02",
+            "fields": {
+                "Front": "**Write each fact as what plus why**\n\n*What is it, and why does it work?*",
+                "Back": "A fact with its consequence gives the narrator something to dramatise, not just a date to read out.\n\n> **In the AI history prompt:** \"Funding for neural networks dried up for more than a decade\" after the \"Perceptrons\" book."
+            },
+            "tags": [
+                "ai-ml",
+                "prompting",
+                "ml-llmuse"
+            ]
+        }
+    ],
+    "media": [
+        {
+            "name": "mnemo-ai-transformer-block.webp",
+            "path": "media/ai/transformer-block.webp"
+        },
+        {
+            "name": "mnemo-ai-confusion-matrix.webp",
+            "path": "media/ai/confusion-matrix.webp"
+        },
+        {
+            "name": "mnemo-ai-neural-network.webp",
+            "path": "media/ai/neural-network.webp"
+        },
+        {
+            "name": "mnemo-ai-bias-variance.webp",
+            "path": "media/ai/bias-variance.webp"
+        },
+        {
+            "name": "mnemo-ai-roc-curve.webp",
+            "path": "media/ai/roc-curve.webp"
+        },
+        {
+            "name": "mnemo-ai-data-splits.webp",
+            "path": "media/ai/data-splits.webp"
+        },
+        {
+            "name": "mnemo-ai-cnn-pipeline.webp",
+            "path": "media/ai/cnn-pipeline.webp"
+        },
+        {
+            "name": "mnemo-ai-rag-pipeline.webp",
+            "path": "media/ai/rag-pipeline.webp"
+        },
+        {
+            "name": "mnemo-ai-ml-lifecycle.webp",
+            "path": "media/ai/ml-lifecycle.webp"
+        },
+        {
+            "name": "mnemo-ai-rlhf-pipeline.webp",
+            "path": "media/ai/rlhf-pipeline.webp"
+        },
+        {
+            "name": "mnemo-ai-agent-loop.webp",
+            "path": "media/ai/agent-loop.webp"
+        }
+    ],
+    "graph": {
+        "cardTag": "ai-ml",
+        "marker": "ai-topic:",
+        "topics": [
+            {
+                "code": "linalg",
+                "tag": "ml-linalg",
+                "name": "Linear algebra"
+            },
+            {
+                "code": "prob",
+                "tag": "ml-prob",
+                "name": "Probability & statistics"
+            },
+            {
+                "code": "calc",
+                "tag": "ml-calc",
+                "name": "Calculus & gradients"
+            },
+            {
+                "code": "data",
+                "tag": "ml-data",
+                "name": "Data & features"
+            },
+            {
+                "code": "classic",
+                "tag": "ml-classic",
+                "name": "Classic ML models"
+            },
+            {
+                "code": "eval",
+                "tag": "ml-eval",
+                "name": "Evaluation & metrics"
+            },
+            {
+                "code": "optim",
+                "tag": "ml-optim",
+                "name": "Optimisation & training"
+            },
+            {
+                "code": "regular",
+                "tag": "ml-regular",
+                "name": "Overfitting & regularisation"
+            },
+            {
+                "code": "nn",
+                "tag": "ml-nn",
+                "name": "Neural networks"
+            },
+            {
+                "code": "cnn",
+                "tag": "ml-cnn",
+                "name": "CNNs & vision"
+            },
+            {
+                "code": "seq",
+                "tag": "ml-seq",
+                "name": "Sequence models (RNN, LSTM)"
+            },
+            {
+                "code": "transformer",
+                "tag": "ml-transformer",
+                "name": "Attention & Transformers"
+            },
+            {
+                "code": "embed",
+                "tag": "ml-embed",
+                "name": "Embeddings & retrieval"
+            },
+            {
+                "code": "gen",
+                "tag": "ml-gen",
+                "name": "Generative models"
+            },
+            {
+                "code": "rl",
+                "tag": "ml-rl",
+                "name": "Reinforcement learning"
+            },
+            {
+                "code": "llmtrain",
+                "tag": "ml-llmtrain",
+                "name": "Training LLMs"
+            },
+            {
+                "code": "llmuse",
+                "tag": "ml-llmuse",
+                "name": "Using LLMs (prompting, RAG, agents)"
+            },
+            {
+                "code": "mlops",
+                "tag": "ml-mlops",
+                "name": "MLOps & deployment"
+            }
+        ],
+        "edges": [
+            {
+                "from": "linalg",
+                "to": "nn",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "calc",
+                "to": "optim",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "prob",
+                "to": "classic",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "prob",
+                "to": "eval",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "data",
+                "to": "classic",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "classic",
+                "to": "eval",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "classic",
+                "to": "regular",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "optim",
+                "to": "nn",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "nn",
+                "to": "cnn",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "nn",
+                "to": "seq",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "seq",
+                "to": "transformer",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "linalg",
+                "to": "embed",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "embed",
+                "to": "transformer",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "nn",
+                "to": "gen",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "prob",
+                "to": "gen",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "optim",
+                "to": "rl",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "transformer",
+                "to": "llmtrain",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "llmtrain",
+                "to": "llmuse",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "embed",
+                "to": "llmuse",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "eval",
+                "to": "mlops",
+                "relation": "prerequisite_of"
+            },
+            {
+                "from": "regular",
+                "to": "optim",
+                "relation": "related_to"
+            },
+            {
+                "from": "rl",
+                "to": "llmtrain",
+                "relation": "related_to"
+            },
+            {
+                "from": "cnn",
+                "to": "gen",
+                "relation": "related_to"
+            }
+        ]
+    }
+}

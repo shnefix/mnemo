@@ -1,4 +1,4 @@
-.PHONY: dev test lint android phone phone-test clean
+.PHONY: catalog dev test lint android phone phone-test clean
 
 ## Run the desktop app
 dev:
@@ -43,3 +43,7 @@ phone-test:
 
 clean:
 	./gradlew clean
+
+## Rebuild the downloadable deck catalog (catalog/) from src/seedDecks; push it and the phones see it
+catalog:
+	./gradlew :composeApp:desktopTest --tests app.mnemo.CatalogExportTest -PcatalogOut=catalog

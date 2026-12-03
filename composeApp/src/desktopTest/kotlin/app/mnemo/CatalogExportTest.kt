@@ -1,0 +1,171 @@
+package app.mnemo
+
+import app.mnemo.data.catalog.CatalogEntry
+import app.mnemo.data.catalog.CatalogIndex
+import app.mnemo.data.catalog.DeckCatalog
+import app.mnemo.data.catalog.DeckPack
+import app.mnemo.data.catalog.PackDeck
+import app.mnemo.data.catalog.PackEdge
+import app.mnemo.data.catalog.PackGraph
+import app.mnemo.data.catalog.PackMedia
+import app.mnemo.data.catalog.PackNote
+import app.mnemo.data.catalog.PackTopic
+import app.mnemo.data.db.DriverFactory
+import app.mnemo.data.seed.AiDeck
+import app.mnemo.data.seed.AiEngineeringBook
+import app.mnemo.data.seed.EnglishB2Deck
+import app.mnemo.data.seed.EnglishDeck
+import app.mnemo.data.seed.GermanA0Deck
+import app.mnemo.data.seed.GermanA1Deck
+import app.mnemo.data.seed.SeedMedia
+import app.mnemo.di.AppGraph
+import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/**
+ * Builds the downloadable deck catalog from the deck builders in `src/seedDecks`.
+ *
+ * `make catalog` runs this with `-PcatalogOut=…` and writes `catalog/index.json` and
+ * `catalog/decks/<id>.json`; a plain test run checks that the committed catalog is up to date and
+ * that every pack installs into an empty collection.
+ */
+class CatalogExportTest {
+    private class Source(
+        val id: String,
+        val root: String,
+        val version: Int,
+        val description: String,
+        val graph: PackGraph? = null,
+        val install: suspend (AppGraph) -> Unit,
+    )
+
+    private val sources =
+        listOf(
+            Source(
+                "english",
+                EnglishDeck.ROOT,
+                EnglishDeck.VERSION,
+                "Vocabulary, idioms, grammar, pronunciation and photo cards for B1–B2 English.",
+                PackGraph(
+                    parent = EnglishDeck.grammar.name,
+                    cardTag = "english",
+                    marker = "english-topic:",
+                    topics = EnglishDeck.topics.map { (tag, name) -> PackTopic(tag, tag, name) },
+                    edges = EnglishDeck.topicEdges.map { (a, b, r) -> PackEdge(a, b, r.code) },
+                ),
+            ) { EnglishDeck.install(it) },
+            Source(
+                "english-b2",
+                EnglishB2Deck.ROOT,
+                EnglishB2Deck.VERSION,
+                "Common mistakes, work English, phrasal verbs, word families and linking words.",
+            ) { EnglishB2Deck.install(it) },
+            Source("german-a0", GermanA0Deck.ROOT, GermanA0Deck.VERSION, "First German words, colours, articles and phrases.") {
+                GermanA0Deck.install(it)
+            },
+            Source("german-a1", GermanA1Deck.ROOT, GermanA1Deck.VERSION, "German A1 verbs, word order, questions and the du form.") {
+                GermanA1Deck.install(it)
+            },
+            Source(
+                "ai",
+                AiDeck.ROOT,
+                AiDeck.VERSION,
+                "AI & machine learning: history, people, papers, formulas, diagrams and debugging.",
+                PackGraph(
+                    cardTag = "ai-ml",
+                    marker = "ai-topic:",
+                    topics = AiDeck.topics.map { (code, name) -> PackTopic(code, "ml-$code", name) },
+                    edges = AiDeck.topicEdges.map { (a, b, r) -> PackEdge(a, b, r.code) },
+                ),
+            ) { AiDeck.install(it) },
+            Source(
+                "ai-engineering",
+                AiEngineeringBook.ROOT,
+                AiEngineeringBook.VERSION,
+                "Question cards on Chip Huyen's book AI Engineering, one sub-deck per chapter.",
+            ) { AiEngineeringBook.install(it) },
+        )
+
+    private val pretty =
+        Json {
+            prettyPrint = true
+            encodeDefaults = false
+        }
+
+    private suspend fun build(source: Source): DeckPack {
+        val g = AppGraph.create(DriverFactory(), dbPath = null, fuzz = null).also { it.seed() }
+        SeedMedia.used.clear()
+        source.install(g)
+        val decks = g.decks.all().filter { it.path == source.root || it.path.startsWith(source.root + "::") }.sortedBy { it.id }
+        val types = g.notes.noteTypes().associateBy { it.id }
+        fun rel(path: String) = path.removePrefix(source.root).removePrefix("::")
+        val notes =
+            decks.flatMap { d ->
+                g.notes.byDeck(d.id).sortedBy { it.id }.map { n ->
+                    PackNote(rel(d.path), types.getValue(n.noteTypeId).kind.code, n.fields, n.tags)
+                }
+            }
+        return DeckPack(
+            id = source.id,
+            version = source.version,
+            root = source.root,
+            decks = decks.map { PackDeck(rel(it.path), it.settings) },
+            notes = notes,
+            media = SeedMedia.used.map { (name, path) -> PackMedia(name, path) },
+            graph = source.graph,
+        )
+    }
+
+    @Test
+    fun catalogIsUpToDateAndInstalls() =
+        runBlocking {
+            val repo = File(System.getProperty("mnemo.repoDir"))
+            val out = System.getProperty("mnemo.catalogOut")?.let { File(repo, it).canonicalFile }
+            val catalog = File(repo, "catalog")
+            val entries = mutableListOf<CatalogEntry>()
+            sources.forEach { source ->
+                val pack = build(source)
+                val text = pretty.encodeToString(DeckPack.serializer(), pack) + "\n"
+                val file = "decks/${source.id}.json"
+                val mediaBytes = pack.media.sumOf { File(catalog, it.path).length() }
+                entries +=
+                    CatalogEntry(
+                        id = source.id,
+                        name = source.root,
+                        description = source.description,
+                        version = source.version,
+                        notes = pack.notes.size,
+                        sizeKb = ((text.length + mediaBytes) / 1024).toInt(),
+                        file = file,
+                        image = "covers/${source.id}.png".takeIf { File(catalog, it).exists() },
+                    )
+                if (out != null) {
+                    File(out, file).apply { parentFile.mkdirs() }.writeText(text)
+                } else {
+                    assertEquals(
+                        text,
+                        File(catalog, file).takeIf { it.exists() }?.readText(),
+                        "catalog/$file is out of date: run `make catalog`",
+                    )
+                }
+                pack.media.forEach { assertTrue(File(catalog, it.path).exists(), "missing catalog/${it.path}") }
+
+                // The pack installs into an empty collection, and a second install adds nothing.
+                val g = AppGraph.create(DriverFactory(), dbPath = null, fuzz = null).also { it.seed() }
+                val parsed = DeckCatalog.json.decodeFromString(DeckPack.serializer(), text)
+                assertEquals(pack.notes.size, DeckCatalog.install(g, parsed), source.id)
+                assertEquals(pack.notes.size.toLong(), g.notes.countAll(), source.id)
+                assertEquals(0, DeckCatalog.install(g, parsed), "${source.id} again")
+            }
+            val index = pretty.encodeToString(CatalogIndex.serializer(), CatalogIndex(entries)) + "\n"
+            if (out != null) {
+                File(out, "index.json").writeText(index)
+            } else {
+                assertEquals(index, File(catalog, "index.json").takeIf { it.exists() }?.readText(), "catalog/index.json is out of date: run `make catalog`")
+            }
+        }
+}

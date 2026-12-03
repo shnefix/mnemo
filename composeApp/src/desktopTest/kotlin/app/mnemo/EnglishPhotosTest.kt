@@ -24,7 +24,7 @@ class EnglishPhotosTest {
             EnglishPhotoContent.CLOTHES,
         ).flatMap { EnglishDeck.rows(it) }
 
-    private val resources = File("src/commonMain/composeResources/files/seed/en")
+    private val resources = File("../catalog/media/en")
 
     @Test
     fun everyRowIsWellFormedAndEveryPhotoIsCredited() {

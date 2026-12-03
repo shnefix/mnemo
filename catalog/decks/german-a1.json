@@ -1,0 +1,1968 @@
+{
+    "id": "german-a1",
+    "version": 1,
+    "root": "German (A1)",
+    "decks": [
+        {
+            "path": "",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Verbs",
+            "settings": {
+                "newPerDay": 4,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Verbs::Verbs 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Verbs::Verbs 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Verbs::Verbs 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Verbs::Verbs 04",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "1. Verbs::Verbs 05",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. Word order",
+            "settings": {
+                "newPerDay": 3,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. Word order::Word order 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. Word order::Word order 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. Word order::Word order 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "2. Word order::Word order 04",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Questions",
+            "settings": {
+                "newPerDay": 3,
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Questions::Questions 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Questions::Questions 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "3. Questions::Questions 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "de"
+            }
+        },
+        {
+            "path": "4. Type it (du-form)",
+            "settings": {
+                "newPerDay": 3,
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "4. Type it (du-form)::du-form 01",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "4. Type it (du-form)::du-form 02",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        },
+        {
+            "path": "4. Type it (du-form)::du-form 03",
+            "settings": {
+                "mode": "Type",
+                "language": "de"
+            }
+        }
+    ],
+    "notes": [
+        {
+            "deck": "1. Verbs::Verbs 01",
+            "fields": {
+                "Front": "**sein** — to be\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **bin**\n\ndu **bist**\n\ner/sie **ist**\n\n> Ich bin müde.  \n> *I am tired.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 01",
+            "fields": {
+                "Front": "**haben** — to have\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **habe**\n\ndu **hast**\n\ner/sie **hat**\n\n> Er hat einen Hund.  \n> *He has a dog.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 01",
+            "fields": {
+                "Front": "**werden** — to become\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **werde**\n\ndu **wirst**\n\ner/sie **wird**\n\n> Es wird kalt.  \n> *It's getting cold.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 01",
+            "fields": {
+                "Front": "**wohnen** — to live\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **wohne**\n\ndu **wohnst**\n\ner/sie **wohnt**\n\n> Sie wohnt in Berlin.  \n> *She lives in Berlin.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 01",
+            "fields": {
+                "Front": "**heißen** — to be called\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **heiße**\n\ndu **heißt**\n\ner/sie **heißt**\n\n> Er heißt Tom.  \n> *His name is Tom.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 01",
+            "fields": {
+                "Front": "**kommen** — to come\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **komme**\n\ndu **kommst**\n\ner/sie **kommt**\n\n> Woher kommst du?  \n> *Where do you come from?*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 01",
+            "fields": {
+                "Front": "**machen** — to do, to make\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **mache**\n\ndu **machst**\n\ner/sie **macht**\n\n> Was machst du?  \n> *What are you doing?*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 01",
+            "fields": {
+                "Front": "**lernen** — to learn\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **lerne**\n\ndu **lernst**\n\ner/sie **lernt**\n\n> Ich lerne Deutsch.  \n> *I am learning German.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 01",
+            "fields": {
+                "Front": "**arbeiten** — to work\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **arbeite**\n\ndu **arbeitest**\n\ner/sie **arbeitet**\n\n> Er arbeitet heute.  \n> *He works today.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 01",
+            "fields": {
+                "Front": "**spielen** — to play\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **spiele**\n\ndu **spielst**\n\ner/sie **spielt**\n\n> Er spielt Gitarre.  \n> *He plays the guitar.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 02",
+            "fields": {
+                "Front": "**trinken** — to drink\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **trinke**\n\ndu **trinkst**\n\ner/sie **trinkt**\n\n> Ich trinke Wasser.  \n> *I drink water.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 02",
+            "fields": {
+                "Front": "**kaufen** — to buy\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **kaufe**\n\ndu **kaufst**\n\ner/sie **kauft**\n\n> Sie kauft Brot.  \n> *She buys bread.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 02",
+            "fields": {
+                "Front": "**gehen** — to go\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **gehe**\n\ndu **gehst**\n\ner/sie **geht**\n\n> Ich gehe nach Hause.  \n> *I am going home.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 02",
+            "fields": {
+                "Front": "**fahren** — to drive, to travel\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **fahre**\n\ndu **fährst**\n\ner/sie **fährt**\n\n> Er fährt mit dem Bus.  \n> *He takes the bus.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 02",
+            "fields": {
+                "Front": "**essen** — to eat\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **esse**\n\ndu **isst**\n\ner/sie **isst**\n\n> Sie isst einen Apfel.  \n> *She eats an apple.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 02",
+            "fields": {
+                "Front": "**sehen** — to see\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **sehe**\n\ndu **siehst**\n\ner/sie **sieht**\n\n> Ich sehe den Bus.  \n> *I see the bus.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 02",
+            "fields": {
+                "Front": "**lesen** — to read\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **lese**\n\ndu **liest**\n\ner/sie **liest**\n\n> Du liest ein Buch.  \n> *You read a book.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 02",
+            "fields": {
+                "Front": "**sprechen** — to speak\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **spreche**\n\ndu **sprichst**\n\ner/sie **spricht**\n\n> Er spricht Englisch.  \n> *He speaks English.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 02",
+            "fields": {
+                "Front": "**schlafen** — to sleep\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **schlafe**\n\ndu **schläfst**\n\ner/sie **schläft**\n\n> Das Baby schläft.  \n> *The baby is sleeping.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 02",
+            "fields": {
+                "Front": "**nehmen** — to take\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **nehme**\n\ndu **nimmst**\n\ner/sie **nimmt**\n\n> Ich nehme einen Kaffee.  \n> *I'll have a coffee.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 03",
+            "fields": {
+                "Front": "**geben** — to give\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **gebe**\n\ndu **gibst**\n\ner/sie **gibt**\n\n> Sie gibt mir das Buch.  \n> *She gives me the book.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 03",
+            "fields": {
+                "Front": "**laufen** — to run, to walk\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **laufe**\n\ndu **läufst**\n\ner/sie **läuft**\n\n> Er läuft schnell.  \n> *He runs fast.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 03",
+            "fields": {
+                "Front": "**helfen** — to help\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **helfe**\n\ndu **hilfst**\n\ner/sie **hilft**\n\n> Er hilft mir.  \n> *He helps me.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 03",
+            "fields": {
+                "Front": "**wissen** — to know (a fact)\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **weiß**\n\ndu **weißt**\n\ner/sie **weiß**\n\n> Ich weiß es nicht.  \n> *I don't know.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 03",
+            "fields": {
+                "Front": "**kennen** — to know (a person)\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **kenne**\n\ndu **kennst**\n\ner/sie **kennt**\n\n> Ich kenne ihn.  \n> *I know him.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 03",
+            "fields": {
+                "Front": "**können** — can, to be able to\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **kann**\n\ndu **kannst**\n\ner/sie **kann**\n\n> Ich kann schwimmen.  \n> *I can swim.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 03",
+            "fields": {
+                "Front": "**müssen** — must, to have to\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **muss**\n\ndu **musst**\n\ner/sie **muss**\n\n> Ich muss arbeiten.  \n> *I have to work.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 03",
+            "fields": {
+                "Front": "**wollen** — to want\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **will**\n\ndu **willst**\n\ner/sie **will**\n\n> Er will schlafen.  \n> *He wants to sleep.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 03",
+            "fields": {
+                "Front": "**möchten** — would like\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **möchte**\n\ndu **möchtest**\n\ner/sie **möchte**\n\n> Ich möchte einen Tee.  \n> *I would like a tea.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 03",
+            "fields": {
+                "Front": "**mögen** — to like\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **mag**\n\ndu **magst**\n\ner/sie **mag**\n\n> Ich mag Kaffee.  \n> *I like coffee.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 04",
+            "fields": {
+                "Front": "**dürfen** — may, to be allowed to\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **darf**\n\ndu **darfst**\n\ner/sie **darf**\n\n> Ich darf nicht essen.  \n> *I am not allowed to eat.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 04",
+            "fields": {
+                "Front": "**tanzen** — to dance\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **tanze**\n\ndu **tanzt**\n\ner/sie **tanzt**\n\n> Sie tanzt gern.  \n> *She likes dancing.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 04",
+            "fields": {
+                "Front": "**singen** — to sing\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **singe**\n\ndu **singst**\n\ner/sie **singt**\n\n> Er singt laut.  \n> *He sings loudly.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 04",
+            "fields": {
+                "Front": "**schreiben** — to write\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **schreibe**\n\ndu **schreibst**\n\ner/sie **schreibt**\n\n> Ich schreibe eine E-Mail.  \n> *I am writing an email.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 04",
+            "fields": {
+                "Front": "**kochen** — to cook\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **koche**\n\ndu **kochst**\n\ner/sie **kocht**\n\n> Er kocht Suppe.  \n> *He is cooking soup.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 04",
+            "fields": {
+                "Front": "**warten** — to wait\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **warte**\n\ndu **wartest**\n\ner/sie **wartet**\n\n> Ich warte auf den Bus.  \n> *I am waiting for the bus.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 04",
+            "fields": {
+                "Front": "**brauchen** — to need\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **brauche**\n\ndu **brauchst**\n\ner/sie **braucht**\n\n> Ich brauche Hilfe.  \n> *I need help.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 04",
+            "fields": {
+                "Front": "**finden** — to find, to think\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **finde**\n\ndu **findest**\n\ner/sie **findet**\n\n> Ich finde das gut.  \n> *I think that's good.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 04",
+            "fields": {
+                "Front": "**fragen** — to ask\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **frage**\n\ndu **fragst**\n\ner/sie **fragt**\n\n> Er fragt den Lehrer.  \n> *He asks the teacher.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 04",
+            "fields": {
+                "Front": "**verstehen** — to understand\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **verstehe**\n\ndu **verstehst**\n\ner/sie **versteht**\n\n> Ich verstehe das nicht.  \n> *I don't understand that.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 05",
+            "fields": {
+                "Front": "**hören** — to hear, to listen to\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **höre**\n\ndu **hörst**\n\ner/sie **hört**\n\n> Sie hört Musik.  \n> *She is listening to music.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 05",
+            "fields": {
+                "Front": "**öffnen** — to open\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **öffne**\n\ndu **öffnest**\n\ner/sie **öffnet**\n\n> Er öffnet die Tür.  \n> *He opens the door.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 05",
+            "fields": {
+                "Front": "**aufstehen** — to get up\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **stehe … auf**\n\ndu **stehst … auf**\n\ner/sie **steht … auf**\n\n> Ich stehe um sieben auf.  \n> *I get up at seven.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 05",
+            "fields": {
+                "Front": "**anrufen** — to call\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **rufe … an**\n\ndu **rufst … an**\n\ner/sie **ruft … an**\n\n> Sie ruft ihre Mutter an.  \n> *She calls her mother.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "1. Verbs::Verbs 05",
+            "fields": {
+                "Front": "**einkaufen** — to shop\n\nich …… · du …… · er/sie ……",
+                "Back": "ich **kaufe … ein**\n\ndu **kaufst … ein**\n\ner/sie **kauft … ein**\n\n> Wir kaufen heute ein.  \n> *We are shopping today.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "verb"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 01",
+            "fields": {
+                "Front": "**Heute** / ich / lerne / Deutsch\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Heute lerne ich Deutsch.**\n\n*Today I learn German.*\n\nThe verb is always in second place, even when something else comes first."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 01",
+            "fields": {
+                "Front": "**Ich** / Deutsch / lerne\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich lerne Deutsch.**\n\n*I learn German.*\n\nNormal order: subject, verb, then the rest."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 01",
+            "fields": {
+                "Front": "**Morgen** / wir / fahren / nach Berlin\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Morgen fahren wir nach Berlin.**\n\n*Tomorrow we are going to Berlin.*\n\nThe verb stays in second place, so the subject moves behind it."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 01",
+            "fields": {
+                "Front": "**Am Montag** / ich / habe / frei\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Am Montag habe ich frei.**\n\n*On Monday I have the day off.*\n\nTime first? Then the verb, then the subject."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 01",
+            "fields": {
+                "Front": "**Im Sommer** / wir / fahren / ans Meer\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Im Sommer fahren wir ans Meer.**\n\n*In summer we go to the sea.*\n\nTime first? Then the verb, then the subject."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 01",
+            "fields": {
+                "Front": "**Nach dem Essen** / ich / gehe / spazieren\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Nach dem Essen gehe ich spazieren.**\n\n*After the meal I go for a walk.*\n\nThe verb is in second place after the whole time phrase."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 01",
+            "fields": {
+                "Front": "**Wir** / gern / spielen / Fußball\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Wir spielen gern Fußball.**\n\n*We like playing football.*\n\n\"gern\" comes after the verb, before the thing you like."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 01",
+            "fields": {
+                "Front": "**Ich** / nicht / verstehe / das\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich verstehe das nicht.**\n\n*I don't understand that.*\n\n\"nicht\" usually goes at the end when it negates the whole sentence."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 01",
+            "fields": {
+                "Front": "**Er** / kein Auto / hat\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Er hat kein Auto.**\n\n*He doesn't have a car.*\n\n\"kein\" replaces \"ein\" and goes in front of the noun."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 01",
+            "fields": {
+                "Front": "**Ich** / um sieben / stehe / auf\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich stehe um sieben auf.**\n\n*I get up at seven.*\n\nThe separable prefix (auf) goes to the end of the sentence."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 02",
+            "fields": {
+                "Front": "**Sie** / ihre Mutter / ruft / an\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Sie ruft ihre Mutter an.**\n\n*She calls her mother.*\n\nThe separable prefix (an) goes to the end of the sentence."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 02",
+            "fields": {
+                "Front": "**Ich** / Kaffee / möchte / trinken\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich möchte Kaffee trinken.**\n\n*I would like to drink coffee.*\n\nWith a modal verb: the modal is in second place, the other verb goes to the end."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 02",
+            "fields": {
+                "Front": "**Du** / schwimmen / kannst\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Du kannst schwimmen.**\n\n*You can swim.*\n\nWith a modal verb: the modal is in second place, the other verb goes to the end."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 02",
+            "fields": {
+                "Front": "**Wir** / heute / müssen / arbeiten\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Wir müssen heute arbeiten.**\n\n*We have to work today.*\n\nWith a modal verb: the modal is in second place, the other verb goes to the end."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 02",
+            "fields": {
+                "Front": "**Heute** / ich / muss / arbeiten\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Heute muss ich arbeiten.**\n\n*Today I have to work.*\n\nModal verb in second place, even after \"heute\"."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 02",
+            "fields": {
+                "Front": "**Ich** / jeden Tag / Deutsch / lerne\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich lerne jeden Tag Deutsch.**\n\n*I learn German every day.*\n\nTime usually comes before the thing (the object)."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 02",
+            "fields": {
+                "Front": "**Sie** / heute / zu Hause / bleibt\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Sie bleibt heute zu Hause.**\n\n*She is staying at home today.*\n\nTime usually comes before the place."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 02",
+            "fields": {
+                "Front": "**Ich** / dir / das Buch / gebe\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich gebe dir das Buch.**\n\n*I give you the book.*\n\nWho gets it (dir) usually comes before what you give (das Buch)."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 02",
+            "fields": {
+                "Front": "**Kannst** / du / mir / helfen\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Kannst du mir helfen?**\n\n*Can you help me?*\n\nA yes/no question starts with the verb."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 02",
+            "fields": {
+                "Front": "**Hast** / du / Hunger\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Hast du Hunger?**\n\n*Are you hungry?*\n\nA yes/no question starts with the verb."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 03",
+            "fields": {
+                "Front": "**Möchtest** / du / Tee / oder Kaffee\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Möchtest du Tee oder Kaffee?**\n\n*Would you like tea or coffee?*\n\nA yes/no question starts with the verb."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 03",
+            "fields": {
+                "Front": "**Wo** / du / wohnst\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Wo wohnst du?**\n\n*Where do you live?*\n\nQuestion word first, verb second."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 03",
+            "fields": {
+                "Front": "**Was** / du / machst / heute\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Was machst du heute?**\n\n*What are you doing today?*\n\nQuestion word first, verb second."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 03",
+            "fields": {
+                "Front": "**Wann** / der Bus / kommt\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Wann kommt der Bus?**\n\n*When does the bus come?*\n\nQuestion word first, verb second."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 03",
+            "fields": {
+                "Front": "**Woher** / Sie / kommen\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Woher kommen Sie?**\n\n*Where are you from?*\n\nQuestion word first, verb second."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 03",
+            "fields": {
+                "Front": "**Warum** / du / lernst / Deutsch\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Warum lernst du Deutsch?**\n\n*Why do you learn German?*\n\nQuestion word first, verb second."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 03",
+            "fields": {
+                "Front": "**Ich bleibe zu Hause** / weil / müde / ich / bin\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich bleibe zu Hause, weil ich müde bin.**\n\n*I'm staying at home because I'm tired.*\n\nAfter \"weil\" the verb goes to the end."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 03",
+            "fields": {
+                "Front": "**Ich lerne Deutsch** / weil / arbeite / ich / in Berlin\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich lerne Deutsch, weil ich in Berlin arbeite.**\n\n*I learn German because I work in Berlin.*\n\nAfter \"weil\" the verb goes to the end."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 03",
+            "fields": {
+                "Front": "**Ich weiß** / dass / kommt / er\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich weiß, dass er kommt.**\n\n*I know that he is coming.*\n\nAfter \"dass\" the verb goes to the end."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 03",
+            "fields": {
+                "Front": "**Ich bin müde** / aber / arbeite / ich\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich bin müde, aber ich arbeite.**\n\n*I am tired, but I'm working.*\n\n\"und\", \"aber\", \"oder\" and \"denn\" do not change the word order."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "2. Word order::Word order 04",
+            "fields": {
+                "Front": "**Ich esse Brot** / und / trinkt / er / Tee\n\n*Start with the bold part and put the rest in order.*",
+                "Back": "**Ich esse Brot und er trinkt Tee.**\n\n*I eat bread and he drinks tea.*\n\n\"und\", \"aber\", \"oder\" and \"denn\" do not change the word order."
+            },
+            "tags": [
+                "german",
+                "a1",
+                "word-order"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 01",
+            "fields": {
+                "Front": "You ask someone's name (informal).\n\n*How do you ask?*",
+                "Back": "**Wie heißt du?**\n\n\"du\" is for friends, family and children.\n\n> Ich heiße Anna.  \n> *My name is Anna.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 01",
+            "fields": {
+                "Front": "You ask someone's name (formal).\n\n*How do you ask?*",
+                "Back": "**Wie heißen Sie?**\n\n\"Sie\" is formal \"you\". The verb ends in -en.\n\n> Ich heiße Müller.  \n> *My name is Müller.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 01",
+            "fields": {
+                "Front": "You ask where someone is from.\n\n*How do you ask?*",
+                "Back": "**Woher kommst du?**\n\n\"woher\" means where from.\n\n> Ich komme aus Spanien.  \n> *I come from Spain.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 01",
+            "fields": {
+                "Front": "You ask where someone lives.\n\n*How do you ask?*",
+                "Back": "**Wo wohnst du?**\n\n\"wo\" means where, in one place.\n\n> Ich wohne in Hamburg.  \n> *I live in Hamburg.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 01",
+            "fields": {
+                "Front": "You ask where someone is going.\n\n*How do you ask?*",
+                "Back": "**Wohin gehst du?**\n\n\"wohin\" means where to.\n\n> Ich gehe nach Hause.  \n> *I'm going home.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 01",
+            "fields": {
+                "Front": "You ask how someone is.\n\n*How do you ask?*",
+                "Back": "**Wie geht es dir?**\n\n\"dir\" means \"to you\".\n\n> Mir geht es gut, danke.  \n> *I'm fine, thank you.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 01",
+            "fields": {
+                "Front": "You ask how old someone is.\n\n*How do you ask?*",
+                "Back": "**Wie alt bist du?**\n\nGerman uses \"sein\" (to be), not \"haben\".\n\n> Ich bin 25 Jahre alt.  \n> *I'm 25 years old.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 01",
+            "fields": {
+                "Front": "You ask what someone does for work.\n\n*How do you ask?*",
+                "Back": "**Was machst du beruflich?**\n\nYou can also ask \"Was bist du von Beruf?\".\n\n> Ich bin Lehrerin.  \n> *I'm a teacher.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 01",
+            "fields": {
+                "Front": "You ask what something is.\n\n*How do you ask?*",
+                "Back": "**Was ist das?**\n\n\"was\" means what.\n\n> Das ist ein Hund.  \n> *That's a dog.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 01",
+            "fields": {
+                "Front": "You ask who someone is.\n\n*How do you ask?*",
+                "Back": "**Wer ist das?**\n\n\"wer\" means who.\n\n> Das ist mein Bruder.  \n> *That's my brother.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 02",
+            "fields": {
+                "Front": "You ask what time it is.\n\n*How do you ask?*",
+                "Back": "**Wie spät ist es?**\n\n\"halb drei\" means half past two.\n\n> Es ist halb drei.  \n> *It's half past two.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 02",
+            "fields": {
+                "Front": "You ask when something starts.\n\n*How do you ask?*",
+                "Back": "**Wann beginnt der Film?**\n\n\"wann\" means when.\n\n> Der Film beginnt um acht.  \n> *The film starts at eight.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 02",
+            "fields": {
+                "Front": "You ask how much something costs.\n\n*How do you ask?*",
+                "Back": "**Wie viel kostet das?**\n\n\"wie viel\" for amounts, \"wie viele\" for things you can count.\n\n> Das kostet fünf Euro.  \n> *That costs five euros.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 02",
+            "fields": {
+                "Front": "You ask how many.\n\n*How do you ask?*",
+                "Back": "**Wie viele Brüder hast du?**\n\n\"viele\" goes with plural nouns.\n\n> Ich habe zwei Brüder.  \n> *I have two brothers.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 02",
+            "fields": {
+                "Front": "You ask why.\n\n*How do you ask?*",
+                "Back": "**Warum lernst du Deutsch?**\n\nYou answer with \"weil\", and the verb goes to the end.\n\n> Weil ich in Deutschland arbeite.  \n> *Because I work in Germany.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 02",
+            "fields": {
+                "Front": "You ask which book someone wants.\n\n*How do you ask?*",
+                "Back": "**Welches Buch möchtest du?**\n\n\"welches\" because Buch is \"das\". It changes with the noun.\n\n> Das rote.  \n> *The red one.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 02",
+            "fields": {
+                "Front": "You ask how to say something in German.\n\n*How do you ask?*",
+                "Back": "**Wie sagt man \"thank you\" auf Deutsch?**\n\n\"man\" means one, people in general.\n\n> Man sagt \"Danke\".  \n> *You say \"Danke\".*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 02",
+            "fields": {
+                "Front": "You did not hear what was said.\n\n*How do you ask?*",
+                "Back": "**Wie bitte?**\n\nA polite way to say \"pardon?\".\n\n> Ich sage: Guten Morgen.  \n> *I say: Good morning.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 02",
+            "fields": {
+                "Front": "You ask someone to say it again.\n\n*How do you ask?*",
+                "Back": "**Können Sie das bitte wiederholen?**\n\n\"können\" is in second place, \"wiederholen\" goes to the end.\n\n> Ja, gern.  \n> *Yes, gladly.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 02",
+            "fields": {
+                "Front": "You ask if someone speaks English.\n\n*How do you ask?*",
+                "Back": "**Sprechen Sie Englisch?**\n\nA yes/no question starts with the verb.\n\n> Ja, ein bisschen.  \n> *Yes, a little.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 03",
+            "fields": {
+                "Front": "You ask if someone has a pen.\n\n*How do you ask?*",
+                "Back": "**Hast du einen Stift?**\n\n\"einen\" because Stift is \"der\" (accusative).\n\n> Ja, hier bitte.  \n> *Yes, here you go.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 03",
+            "fields": {
+                "Front": "You ask if a seat is free.\n\n*How do you ask?*",
+                "Back": "**Ist hier noch frei?**\n\nA short way to ask if a seat is free.\n\n> Ja, bitte.  \n> *Yes, please.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 03",
+            "fields": {
+                "Front": "You ask whether you may sit down.\n\n*How do you ask?*",
+                "Back": "**Darf ich mich setzen?**\n\n\"dürfen\" is for asking permission.\n\n> Ja, natürlich.  \n> *Yes, of course.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 03",
+            "fields": {
+                "Front": "You ask where the station is.\n\n*How do you ask?*",
+                "Back": "**Wo ist der Bahnhof?**\n\n\"der Bahnhof\" is masculine.\n\n> Der Bahnhof ist dort.  \n> *The station is over there.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 03",
+            "fields": {
+                "Front": "You ask where the toilet is.\n\n*How do you ask?*",
+                "Back": "**Wo ist die Toilette?**\n\n\"die Toilette\" is feminine.\n\n> Die Toilette ist links.  \n> *The toilet is on the left.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 03",
+            "fields": {
+                "Front": "You ask what someone would like to drink.\n\n*How do you ask?*",
+                "Back": "**Was möchten Sie trinken?**\n\n\"möchten\" is polite. The second verb goes to the end.\n\n> Ich möchte einen Tee, bitte.  \n> *I would like a tea, please.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 03",
+            "fields": {
+                "Front": "You ask whether the food is good.\n\n*How do you ask?*",
+                "Back": "**Schmeckt es dir?**\n\n\"schmecken\" means to taste (good).\n\n> Ja, sehr gut!  \n> *Yes, very good!*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 03",
+            "fields": {
+                "Front": "You ask what day it is.\n\n*How do you ask?*",
+                "Back": "**Welcher Tag ist heute?**\n\n\"welcher\" because Tag is \"der\".\n\n> Heute ist Montag.  \n> *Today is Monday.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 03",
+            "fields": {
+                "Front": "You ask what someone is doing at the weekend.\n\n*How do you ask?*",
+                "Back": "**Was machst du am Wochenende?**\n\n\"am\" + a day or weekend: \"am Montag\", \"am Wochenende\".\n\n> Ich besuche meine Eltern.  \n> *I'm visiting my parents.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "3. Questions::Questions 03",
+            "fields": {
+                "Front": "You ask where someone works.\n\n*How do you ask?*",
+                "Back": "**Wo arbeitest du?**\n\n\"arbeiten\" adds an e: du arbeitest.\n\n> Ich arbeite in einem Büro.  \n> *I work in an office.*"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "question"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**sein** — to be\n\ndu ……",
+                "Back": "bist"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**haben** — to have\n\ndu ……",
+                "Back": "hast"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**werden** — to become\n\ndu ……",
+                "Back": "wirst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**wohnen** — to live\n\ndu ……",
+                "Back": "wohnst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**heißen** — to be called\n\ndu ……",
+                "Back": "heißt"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**kommen** — to come\n\ndu ……",
+                "Back": "kommst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**machen** — to do, to make\n\ndu ……",
+                "Back": "machst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**lernen** — to learn\n\ndu ……",
+                "Back": "lernst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**arbeiten** — to work\n\ndu ……",
+                "Back": "arbeitest"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**spielen** — to play\n\ndu ……",
+                "Back": "spielst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**trinken** — to drink\n\ndu ……",
+                "Back": "trinkst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**kaufen** — to buy\n\ndu ……",
+                "Back": "kaufst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**gehen** — to go\n\ndu ……",
+                "Back": "gehst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**fahren** — to drive, to travel\n\ndu ……",
+                "Back": "fährst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**essen** — to eat\n\ndu ……",
+                "Back": "isst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**sehen** — to see\n\ndu ……",
+                "Back": "siehst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**lesen** — to read\n\ndu ……",
+                "Back": "liest"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**sprechen** — to speak\n\ndu ……",
+                "Back": "sprichst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**schlafen** — to sleep\n\ndu ……",
+                "Back": "schläfst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 01",
+            "kind": "type",
+            "fields": {
+                "Front": "**nehmen** — to take\n\ndu ……",
+                "Back": "nimmst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**geben** — to give\n\ndu ……",
+                "Back": "gibst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**laufen** — to run, to walk\n\ndu ……",
+                "Back": "läufst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**helfen** — to help\n\ndu ……",
+                "Back": "hilfst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**wissen** — to know (a fact)\n\ndu ……",
+                "Back": "weißt"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**kennen** — to know (a person)\n\ndu ……",
+                "Back": "kennst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**können** — can, to be able to\n\ndu ……",
+                "Back": "kannst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**müssen** — must, to have to\n\ndu ……",
+                "Back": "musst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**wollen** — to want\n\ndu ……",
+                "Back": "willst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**möchten** — would like\n\ndu ……",
+                "Back": "möchtest"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**mögen** — to like\n\ndu ……",
+                "Back": "magst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**dürfen** — may, to be allowed to\n\ndu ……",
+                "Back": "darfst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**tanzen** — to dance\n\ndu ……",
+                "Back": "tanzt"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**singen** — to sing\n\ndu ……",
+                "Back": "singst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**schreiben** — to write\n\ndu ……",
+                "Back": "schreibst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**kochen** — to cook\n\ndu ……",
+                "Back": "kochst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**warten** — to wait\n\ndu ……",
+                "Back": "wartest"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**brauchen** — to need\n\ndu ……",
+                "Back": "brauchst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**finden** — to find, to think\n\ndu ……",
+                "Back": "findest"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**fragen** — to ask\n\ndu ……",
+                "Back": "fragst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 02",
+            "kind": "type",
+            "fields": {
+                "Front": "**verstehen** — to understand\n\ndu ……",
+                "Back": "verstehst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 03",
+            "kind": "type",
+            "fields": {
+                "Front": "**hören** — to hear, to listen to\n\ndu ……",
+                "Back": "hörst"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        },
+        {
+            "deck": "4. Type it (du-form)::du-form 03",
+            "kind": "type",
+            "fields": {
+                "Front": "**öffnen** — to open\n\ndu ……",
+                "Back": "öffnest"
+            },
+            "tags": [
+                "german",
+                "a1",
+                "du-form"
+            ]
+        }
+    ]
+}

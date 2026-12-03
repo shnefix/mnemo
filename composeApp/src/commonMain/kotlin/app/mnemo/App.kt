@@ -19,12 +19,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import app.mnemo.data.io.AutoBackup
-import app.mnemo.data.seed.AiDeck
-import app.mnemo.data.seed.AiEngineeringBook
-import app.mnemo.data.seed.EnglishB2Deck
-import app.mnemo.data.seed.EnglishDeck
-import app.mnemo.data.seed.GermanA0Deck
-import app.mnemo.data.seed.GermanA1Deck
+import app.mnemo.data.catalog.DeckCatalog
 import app.mnemo.di.AppGraph
 import app.mnemo.domain.graph.DeckGraph
 import app.mnemo.domain.sync.CloudSync
@@ -81,17 +76,9 @@ fun App(
                 if (!onboarded) return@LaunchedEffect
                 delay(HOUSEKEEPING_DELAY_MS)
                 withContext(Dispatchers.Default) {
-                    // Everyone gets the built-in English decks once.
-                    runCatching { EnglishDeck.installOnce(graph) }
-                    runCatching { EnglishB2Deck.installOnce(graph) }
-                    runCatching { GermanA0Deck.installOnce(graph) }
-                    runCatching { GermanA1Deck.installOnce(graph) }
-                    runCatching { AiDeck.installOnce(graph) }
-                    runCatching { AiEngineeringBook.installOnce(graph) }
-                    // Every deck on the knowledge graph, plus the English grammar topics.
+                    // Every deck on the knowledge graph, plus the topics of downloaded decks.
                     runCatching { DeckGraph.sync(graph) }
-                    runCatching { EnglishDeck.syncGraph(graph) }
-                    runCatching { AiDeck.syncGraph(graph) }
+                    runCatching { DeckCatalog.onLaunch(graph) }
                     // Same decks and progress as the other phones on this account.
                     runCatching { CloudSync.sync(graph) }
                     // Daily safety net; never fails the launch.

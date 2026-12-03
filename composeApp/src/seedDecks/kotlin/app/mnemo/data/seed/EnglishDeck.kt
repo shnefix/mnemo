@@ -116,7 +116,7 @@ object EnglishDeck {
         )
 
     /** Learn the first topic before the second ([Relation.PrerequisiteOf]), or related topics. */
-    private val topicEdges =
+    internal val topicEdges =
         listOf(
             Triple("past-tenses", "present-perfect", Relation.PrerequisiteOf),
             Triple("present-perfect", "past-perfect", Relation.PrerequisiteOf),
