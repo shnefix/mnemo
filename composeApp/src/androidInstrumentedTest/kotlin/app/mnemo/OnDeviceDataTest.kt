@@ -115,8 +115,10 @@ class OnDeviceDataTest {
             // 5 basic + 2 cloze + 2 vocab directions
             assertEquals(9L, g.cards.countAll())
 
+            // Siblings are buried (on by default): one card per note a day, so the cloze and the
+            // vocab note show one card each today: 5 + 1 + 1.
             val session = ReviewSession(g, deckId)
-            assertEquals(9, session.load())
+            assertEquals(7, session.load())
             val first = assertNotNull(session.current())
             val result = assertNotNull(session.answer(Rating.Good, responseMs = 1200))
             assertEquals(first.card.id, result.card.id)
