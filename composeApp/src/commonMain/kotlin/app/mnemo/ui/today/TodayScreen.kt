@@ -48,7 +48,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mnemo.LocalAppGraph
 import app.mnemo.ui.components.EmptyState
@@ -87,15 +86,10 @@ fun TodayScreen(
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = pad, vertical = 28.dp)) {
         Column(Modifier.widthIn(max = 1120.dp).fillMaxWidth()) {
-            // On the phone the page starts with just the app's name in the top right corner.
+            // On the phone the page starts with the app's name as its heading, top left.
             if (compact) {
-                Text(
-                    "Mnemo",
-                    style = MaterialTheme.typography.headlineSmall.copy(fontSize = 22.sp, lineHeight = 28.sp),
-                    color = MnemoColors.text,
-                    modifier = Modifier.align(Alignment.End),
-                )
-                Spacer(Modifier.height(14.dp))
+                Text("Mnemo", style = MaterialTheme.typography.displaySmall, color = MnemoColors.text)
+                Spacer(Modifier.height(20.dp))
             } else {
                 Row(verticalAlignment = Alignment.Bottom) {
                     Column(Modifier.weight(1f)) {
