@@ -54,8 +54,14 @@ actual object Updater {
                         .jsonArray
                         .map { it.jsonObject }
                         .filter { it["draft"]?.jsonPrimitive?.content != "true" && it["prerelease"]?.jsonPrimitive?.content != "true" }
-                        .mapNotNull { r -> r["tag_name"]?.jsonPrimitive?.content?.removePrefix("v")?.toLongOrNull()?.let { it to r } }
-                        .filter { it.first > current }
+                        .mapNotNull { r ->
+                            r["tag_name"]
+                                ?.jsonPrimitive
+                                ?.content
+                                ?.removePrefix("v")
+                                ?.toLongOrNull()
+                                ?.let { it to r }
+                        }.filter { it.first > current }
                         .sortedByDescending { it.first }
                 val (code, root) = newer.firstOrNull() ?: return@runCatching null
                 val apk =
@@ -72,7 +78,12 @@ actual object Updater {
                         newer
                             .flatMap { (_, r) -> releaseChanges(r["body"]?.jsonPrimitive?.content.orEmpty()) }
                             .distinct(),
-                    publishedOn = root["published_at"]?.jsonPrimitive?.content?.take(10).orEmpty(),
+                    publishedOn =
+                        root["published_at"]
+                            ?.jsonPrimitive
+                            ?.content
+                            ?.take(10)
+                            .orEmpty(),
                     fromVersion = "v$current",
                 )
             }.getOrNull()

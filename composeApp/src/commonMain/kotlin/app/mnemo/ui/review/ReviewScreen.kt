@@ -18,7 +18,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -133,7 +133,8 @@ fun ReviewScreen(
     onSearch: () -> Unit = {},
 ) {
     val graph = LocalAppGraph.current
-    val vm: ReviewViewModel = viewModel(key = "review-$deckId-$weak-$layer-$custom-$studyMode") {
+    val vm: ReviewViewModel =
+        viewModel(key = "review-$deckId-$weak-$layer-$custom-$studyMode") {
             ReviewViewModel(graph, deckId, weak, layer, custom, studyMode)
         }
     var infoCard by remember { mutableStateOf<Long?>(null) }
@@ -325,7 +326,7 @@ fun ReviewScreen(
                                         if (isMobilePlatform) {
                                             Spacer(Modifier.height(10.dp))
                                             Text(
-                                                "Or swipe the card: left for Again, right for Good",
+                                                "Or swipe: ← Again · ↓ Hard · → Good · ↑ Easy",
                                                 style = MaterialTheme.typography.labelMedium,
                                                 color = MnemoColors.text2,
                                                 modifier = Modifier.align(Alignment.CenterHorizontally).then(rise(4)),
@@ -567,7 +568,7 @@ private fun ShowAnswerButton(
 /**
  * The one card, filling the screen. Before the reveal the question sits big in the middle;
  * after it, the question shrinks to a reminder and the answer gets the room.
- * Once revealed, swipe right for Good and left for Again.
+ * Once revealed, swipe right for Good, left for Again, up for Easy and down for Hard.
  */
 @Composable
 private fun FocusCard(
@@ -583,6 +584,8 @@ private fun FocusCard(
 ) {
     val scope = rememberCoroutineScope()
     val offsetX = remember { Animatable(0f) }
+    val offsetY = remember { Animatable(0f) }
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     val view = state.view ?: return
     val tapToReveal = !state.revealed && !state.typing
     val pad = if (compact) 22.dp else 32.dp
@@ -590,36 +593,91 @@ private fun FocusCard(
     Column(
         modifier
             .fillMaxWidth()
-            .offset { IntOffset(offsetX.value.roundToInt(), 0) }
+            .offset { IntOffset(offsetX.value.roundToInt(), offsetY.value.roundToInt()) }
             .pointerInput(view.card.id, state.revealed) {
                 if (!state.revealed) return@pointerInput
-                detectHorizontalDragGestures(
+                var lastHint: Rating? = null
+                detectDragGestures(
                     onDragEnd = {
-                        val x = offsetX.value
+                        val picked = swipeRating(offsetX.value, offsetY.value)
+                        lastHint = null
                         scope.launch {
-                            when {
-                                x > 140 -> {
-                                    offsetX.animateTo(900f, tween(180))
-                                    onSwipe(Rating.Good)
-                                    offsetX.snapTo(0f)
-                                }
-                                x < -140 -> {
-                                    offsetX.animateTo(-900f, tween(180))
-                                    onSwipe(Rating.Again)
-                                    offsetX.snapTo(0f)
-                                }
-                                else -> offsetX.animateTo(0f)
+                            if (picked == null) {
+                                launch { offsetX.animateTo(0f) }
+                                offsetY.animateTo(0f)
+                                return@launch
                             }
+                            haptic.performHapticFeedback(
+                                if (picked == Rating.Again) {
+                                    androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress
+                                } else {
+                                    androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove
+                                },
+                            )
+                            val (tx, ty) =
+                                when (picked) {
+                                    Rating.Good -> 900f to 0f
+                                    Rating.Again -> -900f to 0f
+                                    Rating.Easy -> 0f to -1600f
+                                    Rating.Hard -> 0f to 1600f
+                                }
+                            launch { offsetX.animateTo(tx, tween(180)) }
+                            offsetY.animateTo(ty, tween(180))
+                            onSwipe(picked)
+                            offsetX.snapTo(0f)
+                            offsetY.snapTo(0f)
                         }
                     },
-                    onHorizontalDrag = { _, dragAmount -> scope.launch { offsetX.snapTo(offsetX.value + dragAmount) } },
+                    onDragCancel = {
+                        scope.launch {
+                            launch { offsetX.animateTo(0f) }
+                            offsetY.animateTo(0f)
+                        }
+                    },
+                    onDrag = { change, drag ->
+                        change.consume()
+                        scope.launch {
+                            offsetX.snapTo(offsetX.value + drag.x)
+                            offsetY.snapTo(offsetY.value + drag.y)
+                        }
+                        // A light tick each time the swipe crosses into a grade.
+                        val hint = swipeRating(offsetX.value, offsetY.value)
+                        if (hint != null && hint != lastHint) {
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                        }
+                        lastHint = hint
+                    },
                 )
             }.clip(RoundedCornerShape(32.dp))
             .background(MnemoColors.surface)
             .clickable(enabled = tapToReveal, role = Role.Button, onClick = onReveal),
     ) {
         // The card's kind stays put while its two sides change underneath.
-        Box(Modifier.padding(start = pad, end = pad, top = if (compact) 20.dp else 28.dp)) { CardMeta(state) }
+        Box(Modifier.padding(start = pad, end = pad, top = if (compact) 20.dp else 28.dp)) {
+            CardMeta(state)
+            // While swiping: which grade letting go gives.
+            swipeRating(offsetX.value, offsetY.value)?.let { r ->
+                val (fg, bg) =
+                    when (r) {
+                        Rating.Again -> MnemoColors.gradeAgain to MnemoColors.gradeAgainBg
+                        Rating.Hard -> MnemoColors.gradeHard to MnemoColors.gradeHardBg
+                        Rating.Good -> MnemoColors.gradeGood to MnemoColors.gradeGoodBg
+                        Rating.Easy -> MnemoColors.gradeEasy to MnemoColors.gradeEasyBg
+                    }
+                Text(
+                    r.label,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = fg,
+                    modifier =
+                        Modifier
+                            .align(
+                                Alignment.TopEnd,
+                            ).clip(RoundedCornerShape(999.dp))
+                            .background(bg)
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
+                )
+            }
+        }
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
             val viewport = maxHeight
             AnimatedContent(
@@ -663,10 +721,12 @@ private fun CardFace(
     val rendered = state.rendered
     val tapToReveal = !state.revealed && !state.typing
     val pad = if (compact) 22.dp else 32.dp
+    val scroll = rememberScrollState()
     Column(
         Modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            // Only a long side scrolls; otherwise up and down swipes grade the card (Easy / Hard).
+            .verticalScroll(scroll, enabled = scroll.maxValue > 0)
             .heightIn(min = viewport)
             .padding(start = pad, end = pad, top = 4.dp, bottom = if (compact) 20.dp else 28.dp),
         verticalArrangement = if (state.revealed) Arrangement.Top else Arrangement.SpaceBetween,
@@ -1330,22 +1390,51 @@ private fun FinishedView(
             color = MnemoColors.text,
         )
         Spacer(Modifier.height(8.dp))
-        Text(
-            if (state.total ==
-                0
-            ) {
-                "Come back later, or add new cards to ${state.deckName}."
-            } else {
-                "${state.done} reviews · ${state.sessionCorrect} remembered · ${state.sessionAgain} again"
-            },
-            style = MaterialTheme.typography.bodyLarge,
-            color = MnemoColors.text2,
-        )
+        if (state.total == 0) {
+            Text(
+                "Come back later, or add new cards to ${state.deckName}.",
+                style = MaterialTheme.typography.bodyLarge,
+                color = MnemoColors.text2,
+            )
+        } else {
+            // The session in four numbers.
+            val answered = state.sessionCorrect + state.sessionAgain
+            val minutes = ((state.sessionMs + 30_000) / 60_000).toInt()
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.widthIn(max = 480.dp)) {
+                SummaryTile(if (answered == 1) "card" else "cards", "$answered", Modifier.weight(1f))
+                SummaryTile("min", if (minutes < 1) "<1" else "$minutes", Modifier.weight(1f))
+                SummaryTile("right", if (answered == 0) "—" else "${state.sessionCorrect * 100 / answered}%", Modifier.weight(1f))
+                SummaryTile("streak", "${state.streak}", Modifier.weight(1f))
+            }
+            if (state.sessionAgain > 0) {
+                Spacer(Modifier.height(12.dp))
+                Text(
+                    "${state.sessionAgain} to see again soon",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MnemoColors.text2,
+                )
+            }
+        }
         Spacer(Modifier.height(24.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             MnemoButton("Back", onClick = onExit, primary = true, height = 48.dp)
             if (state.canUndo) MnemoButton("Undo last", onClick = onUndo, icon = MnemoIcons.Undo, height = 48.dp)
         }
+    }
+}
+
+@Composable
+private fun SummaryTile(
+    label: String,
+    value: String,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier.clip(RoundedCornerShape(18.dp)).background(MnemoColors.surface).padding(vertical = 14.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(value, style = MaterialTheme.typography.headlineMedium, color = MnemoColors.text, maxLines = 1)
+        Text(label, style = MaterialTheme.typography.labelSmall, color = MnemoColors.text2, maxLines = 1)
     }
 }
 
@@ -1425,3 +1514,19 @@ internal fun spokenText(text: String?): String =
         .replace("……", " ")
         .replace(Regex("""\s+"""), " ")
         .trim()
+
+/** The grade a swipe of ([x], [y]) pixels gives, or null while it is still too short. */
+private fun swipeRating(
+    x: Float,
+    y: Float,
+): Rating? {
+    val ax = kotlin.math.abs(x)
+    val ay = kotlin.math.abs(y)
+    return when {
+        maxOf(ax, ay) < SWIPE_PX -> null
+        ax >= ay -> if (x > 0) Rating.Good else Rating.Again
+        else -> if (y < 0) Rating.Easy else Rating.Hard
+    }
+}
+
+private const val SWIPE_PX = 140f

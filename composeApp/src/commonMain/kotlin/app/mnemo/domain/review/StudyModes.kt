@@ -34,8 +34,11 @@ object StudyModes {
     @OptIn(kotlin.time.ExperimentalTime::class)
     private fun today(): String =
         app.mnemo.domain.stats
-            .localDate(kotlin.time.Clock.System.now().toEpochMilliseconds())
-            .toString()
+            .localDate(
+                kotlin.time.Clock.System
+                    .now()
+                    .toEpochMilliseconds(),
+            ).toString()
 
     private fun quick(): StudyMode? =
         if (Prefs.get(Prefs.STUDY_MODE_QUICK_DAY) == today()) {
@@ -64,7 +67,10 @@ object StudyModes {
     fun select(id: Long?) {
         Prefs.set(Prefs.STUDY_MODE_CURRENT, id?.toString() ?: "")
         // The current mode's own reminder comes and goes with it.
-        runCatching { app.mnemo.domain.reminder.Reminder.resync() }
+        runCatching {
+            app.mnemo.domain.reminder.Reminder
+                .resync()
+        }
     }
 
     /** Adds or replaces [mode] (a new one gets a fresh id when its id is 0). Returns the saved mode. */
@@ -72,7 +78,10 @@ object StudyModes {
         val modes = all()
         val saved = if (mode.id == 0L) mode.copy(id = (modes.maxOfOrNull { it.id } ?: 0L) + 1) else mode
         save(modes.filter { it.id != saved.id } + saved)
-        runCatching { app.mnemo.domain.reminder.Reminder.resync() }
+        runCatching {
+            app.mnemo.domain.reminder.Reminder
+                .resync()
+        }
         return saved
     }
 

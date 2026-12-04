@@ -33,7 +33,13 @@ object Reminder {
 
     /** Every hour a reminder is due at: the daily one and the current study mode's own. */
     fun hours(): List<Int> =
-        listOfNotNull(hour, app.mnemo.domain.review.StudyModes.current()?.reminderHour?.takeIf { it in 0..23 }).distinct()
+        listOfNotNull(
+            hour,
+            app.mnemo.domain.review.StudyModes
+                .current()
+                ?.reminderHour
+                ?.takeIf { it in 0..23 },
+        ).distinct()
 
     fun resync() = ReminderScheduler.sync(hours())
 
@@ -89,8 +95,19 @@ object Reminder {
         val snap =
             app.mnemo.domain.review.DailyQueue
                 .snapshot(graph, graph.clock.now(), decks)
-        val mode = app.mnemo.domain.review.StudyModes.current()
-        return (if (mode != null) snap.counts(app.mnemo.domain.review.StudyModes.roots(mode, decks)) else snap.counts(null)).total
+        val mode =
+            app.mnemo.domain.review.StudyModes
+                .current()
+        return (
+            if (mode != null) {
+                snap.counts(
+                    app.mnemo.domain.review.StudyModes
+                        .roots(mode, decks),
+                )
+            } else {
+                snap.counts(null)
+            }
+        ).total
     }
 
     /** [message] with the study mode's name in front when one is on. */
@@ -100,7 +117,9 @@ object Reminder {
         reviewedToday: Boolean,
     ): String {
         val base = message(due, streak, reviewedToday)
-        return app.mnemo.domain.review.StudyModes.current()?.let { "${it.name}: $base" } ?: base
+        return app.mnemo.domain.review.StudyModes
+            .current()
+            ?.let { "${it.name}: $base" } ?: base
     }
 }
 

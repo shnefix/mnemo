@@ -2,18 +2,18 @@ package app.mnemo.ui.decks
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
@@ -39,7 +39,6 @@ import app.mnemo.data.catalog.CatalogEntry
 import app.mnemo.data.catalog.DeckCatalog
 import app.mnemo.di.AppGraph
 import app.mnemo.platform.decodeImage
-import app.mnemo.ui.components.MnemoButton
 import app.mnemo.ui.theme.MnemoColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -79,10 +78,18 @@ fun GetDecksDialog(
                     error != null -> Text(error!!, style = MaterialTheme.typography.bodyMedium, color = MnemoColors.text2)
                     entries == null -> Text("Loading…", style = MaterialTheme.typography.bodyMedium, color = MnemoColors.text2)
                     else ->
-                        LazyColumn(Modifier.heightIn(max = 460.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        // Three across, three rows tall; more decks scroll.
+                        androidx.compose.foundation.lazy.grid.LazyVerticalGrid(
+                            columns =
+                                androidx.compose.foundation.lazy.grid.GridCells
+                                    .Fixed(3),
+                            modifier = Modifier.heightIn(max = TILE_HEIGHT * 3 + 20.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
                             items(entries!!, key = { it.id }) { entry ->
                                 val have = remember(installs, entry.id) { DeckCatalog.installedVersion(entry.id) }
-                                CatalogRow(
+                                CatalogTile(
                                     entry = entry,
                                     action =
                                         when {
@@ -124,44 +131,73 @@ fun GetDecksDialog(
     )
 }
 
+private val TILE_HEIGHT = 168.dp
+
+/** One deck in the 3×3 grid: cover, name, size, and Download / Update / Installed. */
 @Composable
-private fun CatalogRow(
+private fun CatalogTile(
     entry: CatalogEntry,
     action: String?,
     enabled: Boolean,
     onAction: () -> Unit,
 ) {
-    Row(
+    Column(
         Modifier
             .fillMaxWidth()
+            .height(TILE_HEIGHT)
             .clip(RoundedCornerShape(16.dp))
             .background(MnemoColors.surface)
-            .padding(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .clickable(enabled = enabled && action != null && action != "Working…", onClick = onAction)
+            .padding(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         val cover by produceState<ImageBitmap?>(null, entry.id, entry.image) {
             value = withContext(Dispatchers.Default) { DeckCatalog.fetchImage(entry)?.let { decodeImage(it) } }
         }
-        Box(Modifier.size(56.dp).clip(RoundedCornerShape(14.dp)).background(MnemoColors.surface2)) {
-            cover?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.size(56.dp)) }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .aspectRatio(1.6f)
+                .clip(RoundedCornerShape(12.dp))
+                .background(MnemoColors.surface2),
+        ) {
+            cover?.let { Image(it, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize()) }
         }
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(entry.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = MnemoColors.text)
-            if (entry.description.isNotBlank()) {
-                Text(entry.description, style = MaterialTheme.typography.bodySmall, color = MnemoColors.text2)
+        Spacer(Modifier.height(6.dp))
+        Text(
+            entry.name,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.Bold,
+            color = MnemoColors.text,
+            maxLines = 2,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            modifier = Modifier.weight(1f),
+        )
+        Text(
+            if (entry.sizeKb >= 1024) "${entry.sizeKb / 1024} MB" else "${entry.sizeKb} kB",
+            style = MaterialTheme.typography.labelSmall,
+            color = MnemoColors.text3,
+        )
+        Spacer(Modifier.height(4.dp))
+        val (label, bg, fg) =
+            when (action) {
+                null -> Triple("Installed", MnemoColors.surface2, MnemoColors.success)
+                "Working…" -> Triple("…", MnemoColors.surface2, MnemoColors.text2)
+                else -> Triple(action, MnemoColors.coral, MnemoColors.onCoral)
             }
-            Text(
-                "${entry.notes} notes · " + if (entry.sizeKb >= 1024) "${entry.sizeKb / 1024} MB" else "${entry.sizeKb} kB",
-                style = MaterialTheme.typography.labelSmall,
-                color = MnemoColors.text3,
-            )
-        }
-        Spacer(Modifier.width(10.dp))
-        if (action == null) {
-            Text("Installed", style = MaterialTheme.typography.labelLarge, color = MnemoColors.success)
-        } else {
-            MnemoButton(action, onClick = onAction, primary = action != "Working…", enabled = enabled, height = 36.dp)
-        }
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            color = fg,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            maxLines = 1,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(bg)
+                    .padding(vertical = 5.dp),
+        )
     }
 }

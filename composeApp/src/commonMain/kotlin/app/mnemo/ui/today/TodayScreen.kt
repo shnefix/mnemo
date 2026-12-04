@@ -1,7 +1,7 @@
 package app.mnemo.ui.today
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -272,7 +272,17 @@ fun TodayScreen(
                                 color = MnemoColors.text,
                                 modifier = Modifier.weight(1f),
                             )
-                            Text(if (c.cards == 1) "1 card" else "${c.cards} cards", style = MaterialTheme.typography.bodySmall, color = MnemoColors.text2)
+                            Text(
+                                if (c.cards ==
+                                    1
+                                ) {
+                                    "1 card"
+                                } else {
+                                    "${c.cards} cards"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MnemoColors.text2,
+                            )
                         }
                         Spacer(Modifier.height(6.dp))
                         MasteryBar(c.mastery)
@@ -656,7 +666,12 @@ private fun GoalDialog(
                 Spacer(Modifier.height(8.dp))
                 (listOf<Int?>(null) + listOf(20, 50, 100, 150, 200)).forEach { g ->
                     Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { onPick(g) }.padding(vertical = 12.dp, horizontal = 4.dp),
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(
+                                RoundedCornerShape(8.dp),
+                            ).clickable { onPick(g) }
+                            .padding(vertical = 12.dp, horizontal = 4.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
@@ -665,7 +680,16 @@ private fun GoalDialog(
                             color = MnemoColors.text,
                             modifier = Modifier.weight(1f),
                         )
-                        if (g == current) Icon(MnemoIcons.Check, contentDescription = "Current", tint = MnemoColors.coral, modifier = Modifier.size(18.dp))
+                        if (g ==
+                            current
+                        ) {
+                            Icon(
+                                MnemoIcons.Check,
+                                contentDescription = "Current",
+                                tint = MnemoColors.coral,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
                     }
                 }
             }

@@ -19,8 +19,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
-import app.mnemo.data.io.AutoBackup
 import app.mnemo.data.catalog.DeckCatalog
+import app.mnemo.data.io.AutoBackup
 import app.mnemo.di.AppGraph
 import app.mnemo.domain.graph.DeckGraph
 import app.mnemo.domain.sync.CloudSync
@@ -45,7 +45,6 @@ import app.mnemo.ui.theme.ThemeState
 import app.mnemo.ui.today.TodayScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** How long launch housekeeping waits, so the first screen gets the database to itself. */
@@ -78,13 +77,30 @@ fun App(
                 delay(HOUSEKEEPING_DELAY_MS)
                 withContext(Dispatchers.Default) {
                     // Every deck on the knowledge graph, plus the topics of downloaded decks.
-                    runCatching { DeckGraph.sync(graph) }.onFailure { app.mnemo.platform.ErrorLog.record("DeckGraph.sync", it) }
-                    runCatching { DeckCatalog.onLaunch(graph) }.onFailure { app.mnemo.platform.ErrorLog.record("DeckCatalog.onLaunch", it) }
+                    runCatching { DeckGraph.sync(graph) }.onFailure {
+                        app.mnemo.platform.ErrorLog
+                            .record("DeckGraph.sync", it)
+                    }
+                    runCatching { DeckCatalog.onLaunch(graph) }.onFailure {
+                        app.mnemo.platform.ErrorLog
+                            .record("DeckCatalog.onLaunch", it)
+                    }
                     // Same decks and progress as the other phones on this account.
-                    runCatching { CloudSync.sync(graph) }.onFailure { app.mnemo.platform.ErrorLog.record("CloudSync.sync", it) }
+                    runCatching { CloudSync.sync(graph) }.onFailure {
+                        app.mnemo.platform.ErrorLog
+                            .record("CloudSync.sync", it)
+                    }
                     // Daily safety net; never fails the launch.
-                    runCatching { AutoBackup.runIfDue(graph) }.onFailure { app.mnemo.platform.ErrorLog.record("AutoBackup.runIfDue", it) }
-                    runCatching { graph.notes.pruneTombstones() }.onFailure { app.mnemo.platform.ErrorLog.record("graph.notes.pruneTombstones", it) }
+                    runCatching { AutoBackup.runIfDue(graph) }.onFailure {
+                        app.mnemo.platform.ErrorLog
+                            .record("AutoBackup.runIfDue", it)
+                    }
+                    runCatching { graph.notes.pruneTombstones() }.onFailure {
+                        app.mnemo.platform.ErrorLog.record(
+                            "graph.notes.pruneTombstones",
+                            it,
+                        )
+                    }
                 }
                 runCatching { Speech.warmUp() }
             }
@@ -94,10 +110,14 @@ fun App(
                     delay(HOUSEKEEPING_DELAY_MS)
                     app.mnemo.platform.Updater
                         .check()
-                        ?.let { app.mnemo.ui.update.UpdateCenter.show(it, manual = false) }
+                        ?.let {
+                            app.mnemo.ui.update.UpdateCenter
+                                .show(it, manual = false)
+                        }
                 }
             }
-            app.mnemo.ui.update.UpdateSheetHost()
+            app.mnemo.ui.update
+                .UpdateSheetHost()
             if (!checked) return@MnemoTheme
             if (!onboarded) {
                 OnboardingScreen(onDone = { onboarded = true })
@@ -143,93 +163,94 @@ fun App(
                     onSettings = { nav.navigate(Route.Settings) },
                 ) { padding ->
                     androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
-                    NavHost(
-                        navController = nav,
-                        startDestination = Route.Today,
-                        modifier = Modifier.padding(padding),
-                        // The default 700ms crossfade made every screen switch feel sluggish.
-                        enterTransition = { fadeIn(tween(120)) },
-                        exitTransition = { fadeOut(tween(90)) },
-                        popEnterTransition = { fadeIn(tween(120)) },
-                        popExitTransition = { fadeOut(tween(90)) },
-                    ) {
-                        composable<Route.Today> {
-                            TodayScreen(
-                                onReview = { nav.navigate(Route.Review(it)) },
-                                onReviewLayer = { nav.navigate(Route.Review(layer = it)) },
-                                onReviewMode = { id, layer -> nav.navigate(Route.Review(layer = layer, studyMode = id)) },
-                                onAddCards = { nav.navigate(Route.Editor()) },
-                                onDecks = { nav.navigate(Route.Decks) { launchSingleTop = true } },
-                                onWeakSpots = { nav.navigate(Route.Review(weak = true)) },
-                                onQuiz = { nav.navigate(Route.Quiz) },
-                            )
+                        NavHost(
+                            navController = nav,
+                            startDestination = Route.Today,
+                            modifier = Modifier.padding(padding),
+                            // The default 700ms crossfade made every screen switch feel sluggish.
+                            enterTransition = { fadeIn(tween(120)) },
+                            exitTransition = { fadeOut(tween(90)) },
+                            popEnterTransition = { fadeIn(tween(120)) },
+                            popExitTransition = { fadeOut(tween(90)) },
+                        ) {
+                            composable<Route.Today> {
+                                TodayScreen(
+                                    onReview = { nav.navigate(Route.Review(it)) },
+                                    onReviewLayer = { nav.navigate(Route.Review(layer = it)) },
+                                    onReviewMode = { id, layer -> nav.navigate(Route.Review(layer = layer, studyMode = id)) },
+                                    onAddCards = { nav.navigate(Route.Editor()) },
+                                    onDecks = { nav.navigate(Route.Decks) { launchSingleTop = true } },
+                                    onWeakSpots = { nav.navigate(Route.Review(weak = true)) },
+                                    onQuiz = { nav.navigate(Route.Quiz) },
+                                )
+                            }
+                            composable<Route.Quiz> {
+                                app.mnemo.ui.quiz
+                                    .QuizScreen(onExit = { if (!nav.popBackStack()) goHome() })
+                            }
+                            composable<Route.Decks> {
+                                DeckListScreen(
+                                    onReview = { nav.navigate(Route.Review(it)) },
+                                    onAddCards = { nav.navigate(Route.Editor(deckId = it)) },
+                                    onSettings = { nav.navigate(Route.DeckSettings(it)) },
+                                    onBrowse = { nav.navigate(Route.Browse()) },
+                                    onOpen = { nav.navigate(Route.Deck(it)) },
+                                    onAppSettings = { nav.navigate(Route.Settings) },
+                                )
+                            }
+                            composable<Route.Deck> { entry ->
+                                val route = entry.toRoute<Route.Deck>()
+                                DeckScreen(
+                                    deckId = route.deckId,
+                                    onBack = { if (!nav.popBackStack()) goHome() },
+                                    onReview = { id, layer -> nav.navigate(Route.Review(id, layer = layer)) },
+                                    onAddCards = { nav.navigate(Route.Editor(deckId = it)) },
+                                    onBrowse = { nav.navigate(Route.Browse(it)) },
+                                    onSettings = { nav.navigate(Route.DeckSettings(it)) },
+                                    onOpen = { nav.navigate(Route.Deck(it)) },
+                                    onCustomStudy = { id, spec -> nav.navigate(Route.Review(id, custom = spec)) },
+                                )
+                            }
+                            composable<Route.Browse> { entry ->
+                                val browseRoute = entry.toRoute<Route.Browse>()
+                                BrowseScreen(
+                                    onEdit = { nav.navigate(Route.Editor(noteId = it)) },
+                                    onAdd = { nav.navigate(Route.Editor()) },
+                                    initialQuery = browseRoute.query,
+                                )
+                            }
+                            composable<Route.Stats> { StatsScreen(onEdit = { nav.navigate(Route.Editor(noteId = it)) }) }
+                            composable<Route.Settings> { SettingsScreen(onNoteTypes = { nav.navigate(Route.NoteTypes) }) }
+                            composable<Route.NoteTypes> { NoteTypesScreen(onBack = { if (!nav.popBackStack()) goHome() }) }
+                            composable<Route.Review> { entry ->
+                                val route = entry.toRoute<Route.Review>()
+                                ReviewScreen(
+                                    deckId = route.deckId,
+                                    weak = route.weak,
+                                    layer = route.layer,
+                                    custom = route.custom,
+                                    studyMode = route.studyMode,
+                                    onExit = { if (!nav.popBackStack()) goHome() },
+                                    onEdit = { nav.navigate(Route.Editor(noteId = it)) },
+                                    onSearch = { nav.navigate(Route.Browse()) },
+                                )
+                            }
+                            composable<Route.Editor> { entry ->
+                                val route = entry.toRoute<Route.Editor>()
+                                NoteEditorScreen(
+                                    noteId = route.noteId,
+                                    deckId = route.deckId,
+                                    onClose = { if (!nav.popBackStack()) goHome() },
+                                )
+                            }
+                            composable<Route.DeckSettings> { entry ->
+                                val route = entry.toRoute<Route.DeckSettings>()
+                                DeckSettingsScreen(deckId = route.deckId, onBack = { if (!nav.popBackStack()) goHome() })
+                            }
                         }
-                        composable<Route.Quiz> {
-                            app.mnemo.ui.quiz
-                                .QuizScreen(onExit = { if (!nav.popBackStack()) goHome() })
-                        }
-                        composable<Route.Decks> {
-                            DeckListScreen(
-                                onReview = { nav.navigate(Route.Review(it)) },
-                                onAddCards = { nav.navigate(Route.Editor(deckId = it)) },
-                                onSettings = { nav.navigate(Route.DeckSettings(it)) },
-                                onBrowse = { nav.navigate(Route.Browse()) },
-                                onOpen = { nav.navigate(Route.Deck(it)) },
-                                onAppSettings = { nav.navigate(Route.Settings) },
-                            )
-                        }
-                        composable<Route.Deck> { entry ->
-                            val route = entry.toRoute<Route.Deck>()
-                            DeckScreen(
-                                deckId = route.deckId,
-                                onBack = { if (!nav.popBackStack()) goHome() },
-                                onReview = { id, layer -> nav.navigate(Route.Review(id, layer = layer)) },
-                                onAddCards = { nav.navigate(Route.Editor(deckId = it)) },
-                                onBrowse = { nav.navigate(Route.Browse(it)) },
-                                onSettings = { nav.navigate(Route.DeckSettings(it)) },
-                                onOpen = { nav.navigate(Route.Deck(it)) },
-                                onCustomStudy = { id, spec -> nav.navigate(Route.Review(id, custom = spec)) },
-                            )
-                        }
-                        composable<Route.Browse> { entry ->
-                            val browseRoute = entry.toRoute<Route.Browse>()
-                            BrowseScreen(
-                                onEdit = { nav.navigate(Route.Editor(noteId = it)) },
-                                onAdd = { nav.navigate(Route.Editor()) },
-                                initialQuery = browseRoute.query,
-                            )
-                        }
-                        composable<Route.Stats> { StatsScreen(onEdit = { nav.navigate(Route.Editor(noteId = it)) }) }
-                        composable<Route.Settings> { SettingsScreen(onNoteTypes = { nav.navigate(Route.NoteTypes) }) }
-                        composable<Route.NoteTypes> { NoteTypesScreen(onBack = { if (!nav.popBackStack()) goHome() }) }
-                        composable<Route.Review> { entry ->
-                            val route = entry.toRoute<Route.Review>()
-                            ReviewScreen(
-                                deckId = route.deckId,
-                                weak = route.weak,
-                                layer = route.layer,
-                                custom = route.custom,
-                                studyMode = route.studyMode,
-                                onExit = { if (!nav.popBackStack()) goHome() },
-                                onEdit = { nav.navigate(Route.Editor(noteId = it)) },
-                                onSearch = { nav.navigate(Route.Browse()) },
-                            )
-                        }
-                        composable<Route.Editor> { entry ->
-                            val route = entry.toRoute<Route.Editor>()
-                            NoteEditorScreen(
-                                noteId = route.noteId,
-                                deckId = route.deckId,
-                                onClose = { if (!nav.popBackStack()) goHome() },
-                            )
-                        }
-                        composable<Route.DeckSettings> { entry ->
-                            val route = entry.toRoute<Route.DeckSettings>()
-                            DeckSettingsScreen(deckId = route.deckId, onBack = { if (!nav.popBackStack()) goHome() })
-                        }
-                    }
-                    // "Undo" after deleting a deck, resetting cards or deleting a mode, on any screen.
-                    app.mnemo.ui.components.UndoHost(Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(padding))
+                        // "Undo" after deleting a deck, resetting cards or deleting a mode, on any screen.
+                        app.mnemo.ui.components
+                            .UndoHost(Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(padding))
                     }
                 }
             }

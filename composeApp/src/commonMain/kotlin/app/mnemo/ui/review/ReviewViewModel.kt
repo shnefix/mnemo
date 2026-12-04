@@ -47,6 +47,10 @@ data class ReviewUiState(
     val retrievability: Double = 0.0,
     val sessionCorrect: Int = 0,
     val sessionAgain: Int = 0,
+    /** Time spent answering this session (sum of response times). */
+    val sessionMs: Long = 0,
+    /** Day streak including today, for the summary at the end. */
+    val streak: Int = 0,
     /** The current card's deck leech threshold, for the Leech pill. */
     val leechThreshold: Int = 8,
     /** A preview (custom study without rescheduling): grades change nothing. */
@@ -102,7 +106,9 @@ class ReviewViewModel(
             types = graph.notes.noteTypes().associateBy { it.id }
             val deck = deckId?.let { graph.decks.byId(it) }
             val study = custom?.let { CustomStudy.decode(it) }
-            val mode = app.mnemo.domain.review.StudyModes.byId(studyMode)
+            val mode =
+                app.mnemo.domain.review.StudyModes
+                    .byId(studyMode)
             session =
                 when {
                     study != null -> ReviewSession(graph, deckId, CustomStudy.cardIds(graph, deckId, study), reschedule = study.reschedules)
@@ -112,7 +118,9 @@ class ReviewViewModel(
                             graph,
                             null,
                             states = layerStates(layer),
-                            deckIds = app.mnemo.domain.review.StudyModes.roots(mode, graph.decks.all()),
+                            deckIds =
+                                app.mnemo.domain.review.StudyModes
+                                    .roots(mode, graph.decks.all()),
                         )
                     else -> ReviewSession(graph, deckId, states = layerStates(layer))
                 }
@@ -288,9 +296,19 @@ class ReviewViewModel(
                         },
                     sessionCorrect = it.sessionCorrect + if (rating != Rating.Again) 1 else 0,
                     sessionAgain = it.sessionAgain + if (rating == Rating.Again) 1 else 0,
+                    sessionMs = it.sessionMs + responseMs.coerceIn(0, 120_000),
                 )
             }
             showNext()
+            if (_state.value.finished) {
+                val streak =
+                    runCatching {
+                        app.mnemo.domain.reminder.Reminder
+                            .streakInfo(graph)
+                            .first
+                    }.getOrDefault(0)
+                _state.update { it.copy(streak = streak) }
+            }
         }
     }
 

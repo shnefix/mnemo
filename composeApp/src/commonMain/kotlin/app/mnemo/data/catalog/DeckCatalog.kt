@@ -211,7 +211,12 @@ object DeckCatalog {
         }
     }
 
-    private fun installedIds(): List<String> = Prefs.get(INSTALLED)?.split(",")?.filter { it.isNotBlank() }.orEmpty()
+    private fun installedIds(): List<String> =
+        Prefs
+            .get(INSTALLED)
+            ?.split(",")
+            ?.filter { it.isNotBlank() }
+            .orEmpty()
 
     private fun savePack(pack: DeckPack) {
         writeAppFile(packFile(pack.id), json.encodeToString(DeckPack.serializer(), pack))
@@ -237,7 +242,8 @@ object DeckCatalog {
         graph: AppGraph,
         id: String,
     ) {
-        val file = runCatching { readAppFile(graphFile(id))?.let { json.decodeFromString(GraphFile.serializer(), it) } }.getOrNull() ?: return
+        val file =
+            runCatching { readAppFile(graphFile(id))?.let { json.decodeFromString(GraphFile.serializer(), it) } }.getOrNull() ?: return
         DeckGraph.lock.withLock { syncGraphLocked(graph, file.root, file.graph) }
     }
 

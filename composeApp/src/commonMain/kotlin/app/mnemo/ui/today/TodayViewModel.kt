@@ -96,22 +96,27 @@ class TodayViewModel(
     }
 
     fun selectMode(id: Long?) {
-        app.mnemo.domain.review.StudyModes.select(id)
+        app.mnemo.domain.review.StudyModes
+            .select(id)
         refresh()
     }
 
     fun saveMode(mode: app.mnemo.domain.review.StudyMode) {
-        val saved = app.mnemo.domain.review.StudyModes.put(mode)
+        val saved =
+            app.mnemo.domain.review.StudyModes
+                .put(mode)
         selectMode(saved.id)
     }
 
     fun focusDeck(deck: Deck) {
-        app.mnemo.domain.review.StudyModes.focus(deck)
+        app.mnemo.domain.review.StudyModes
+            .focus(deck)
         refresh()
     }
 
     fun setDailyGoal(goal: Int?) {
-        app.mnemo.platform.Prefs.set(app.mnemo.platform.Prefs.DAILY_GOAL, goal?.toString() ?: "")
+        app.mnemo.platform.Prefs
+            .set(app.mnemo.platform.Prefs.DAILY_GOAL, goal?.toString() ?: "")
         _state.value = _state.value.copy(dailyGoal = goal)
     }
 
@@ -137,8 +142,14 @@ class TodayViewModel(
                 val now = graph.clock.now()
                 val today = localDate(now)
                 val decks = graph.decks.all()
-                val mode = app.mnemo.domain.review.StudyModes.current()
-                val modeRoots = mode?.let { app.mnemo.domain.review.StudyModes.roots(it, decks) }
+                val mode =
+                    app.mnemo.domain.review.StudyModes
+                        .current()
+                val modeRoots =
+                    mode?.let {
+                        app.mnemo.domain.review.StudyModes
+                            .roots(it, decks)
+                    }
                 val tree = DailyQueue.Tree(decks)
                 val allIds = modeRoots?.flatMap { tree.subtree(it) } ?: decks.map { it.id }
                 // Same queue "Start review" builds, so the headline matches the session.
@@ -204,7 +215,9 @@ class TodayViewModel(
                                 .get(app.mnemo.platform.Prefs.DAILY_GOAL)
                                 ?.toIntOrNull()
                                 ?.takeIf { it > 0 },
-                        modes = app.mnemo.domain.review.StudyModes.all(),
+                        modes =
+                            app.mnemo.domain.review.StudyModes
+                                .all(),
                         allDecks = decks,
                     )
             }
@@ -221,7 +234,9 @@ class TodayViewModel(
         val byDeck = graph.reviewLogs.retentionByDeckSince(now - 30 * DAY_MS)
         if (byDeck.isEmpty()) return null
         val tree = DailyQueue.Tree(decks)
-        val paused = app.mnemo.domain.review.DeckPause.pausedIds(decks)
+        val paused =
+            app.mnemo.domain.review.DeckPause
+                .pausedIds(decks)
         return decks
             .filter { it.parentId == null && it.id !in paused }
             .mapNotNull { d ->

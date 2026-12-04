@@ -187,8 +187,14 @@ class DailyQueueTest {
             val now = g.clock.now()
 
             // Root already covers vocabulary, so a mode with both counts the root once.
-            val both = app.mnemo.domain.review.StudyMode(1, "English", listOf(root.id, vocab.id))
-            assertEquals(listOf(root.id), app.mnemo.domain.review.StudyModes.roots(both, decks))
+            val both =
+                app.mnemo.domain.review
+                    .StudyMode(1, "English", listOf(root.id, vocab.id))
+            assertEquals(
+                listOf(root.id),
+                app.mnemo.domain.review.StudyModes
+                    .roots(both, decks),
+            )
 
             // Two sibling sections: each keeps its own limit, nothing else comes in.
             val ids = listOf(vocab.id, idiom.id)
@@ -196,7 +202,12 @@ class DailyQueueTest {
             assertEquals(5 + 3, cards.size)
             assertEquals(8, DailyQueue.snapshot(g, now).counts(ids).new)
             val inMode = ids.flatMap { DailyQueue.Tree(decks).subtree(it) }.toSet()
-            assertTrue(g.cards.deckOfCards(cards.map { it.id }).values.all { it in inMode })
+            assertTrue(
+                g.cards
+                    .deckOfCards(cards.map { it.id })
+                    .values
+                    .all { it in inMode },
+            )
             assertEquals(8, ReviewSession(g, null, deckIds = ids).load())
         }
 
@@ -216,13 +227,15 @@ class DailyQueueTest {
             s.answer(Rating.Good, 5_000L)
             val dueBefore = assertNotNull(g.cards.byId(card.id)).due
 
-            app.mnemo.domain.review.DeckPause.pause(g, root)
+            app.mnemo.domain.review.DeckPause
+                .pause(g, root)
             assertEquals(0, DailyQueue.cards(g, root.id, clock.time).size)
             assertEquals(0, DailyQueue.cards(g, vocab.id, clock.time).size, "sub-decks pause with their parent")
             assertEquals(0, DailyQueue.counts(g, null, clock.time).total)
 
             clock.time += 3 * 86_400_000L
-            app.mnemo.domain.review.DeckPause.resume(g, g.decks.byId(root.id)!!)
+            app.mnemo.domain.review.DeckPause
+                .resume(g, g.decks.byId(root.id)!!)
             assertEquals(dueBefore + 3 * 86_400_000L, g.cards.byId(card.id)!!.due)
             assertTrue(DailyQueue.cards(g, root.id, clock.time).isNotEmpty())
         }

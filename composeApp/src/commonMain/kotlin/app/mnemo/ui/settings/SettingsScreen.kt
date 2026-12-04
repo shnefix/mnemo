@@ -629,9 +629,18 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                 }
             }
             SettingsGroup("Problems") {
-                var log by remember { mutableStateOf(app.mnemo.platform.ErrorLog.read()) }
+                var log by remember {
+                    mutableStateOf(
+                        app.mnemo.platform.ErrorLog
+                            .read(),
+                    )
+                }
                 val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
-                val count = remember(log) { app.mnemo.platform.ErrorLog.count() }
+                val count =
+                    remember(log) {
+                        app.mnemo.platform.ErrorLog
+                            .count()
+                    }
                 row(
                     "errors",
                     "Error log",
@@ -646,18 +655,25 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                     } else {
                         Text(
                             log.takeLast(6_000),
-                            style = MaterialTheme.typography.bodySmall.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace),
+                            style =
+                                MaterialTheme.typography.bodySmall.copy(
+                                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                                ),
                             color = MnemoColors.text2,
                             modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState()),
                         )
                         Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             MnemoButton("Copy", icon = MnemoIcons.Copy, onClick = {
-                                clipboard.setText(androidx.compose.ui.text.AnnotatedString(log))
+                                clipboard.setText(
+                                    androidx.compose.ui.text
+                                        .AnnotatedString(log),
+                                )
                                 message = "Error log copied"
                             })
                             MnemoButton("Clear", onClick = {
-                                app.mnemo.platform.ErrorLog.clear()
+                                app.mnemo.platform.ErrorLog
+                                    .clear()
                                 log = ""
                             })
                         }

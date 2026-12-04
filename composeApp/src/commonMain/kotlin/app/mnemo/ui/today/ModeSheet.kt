@@ -96,7 +96,13 @@ fun ModeSheet(
     var editing by remember { mutableStateOf<StudyMode?>(null) }
     val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = MnemoColors.surface2) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 16.dp).navigationBarsPadding()) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 16.dp)
+                .navigationBarsPadding(),
+        ) {
             Text("Choose mode", style = MaterialTheme.typography.headlineSmall, color = MnemoColors.text)
             Spacer(Modifier.size(8.dp))
             if (current?.id == app.mnemo.domain.review.StudyModes.QUICK_ID) {
@@ -114,7 +120,10 @@ fun ModeSheet(
                 )
             }
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).clickable { editing = StudyMode(0, "", emptyList()) }
+                Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(10.dp))
+                    .clickable { editing = StudyMode(0, "", emptyList()) }
                     .padding(vertical = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

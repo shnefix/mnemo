@@ -20,8 +20,14 @@ data class AppUpdate(
 fun releaseChanges(body: String): List<String> =
     body
         .lines()
-        .map { it.trim().removePrefix("- ").removePrefix("* ").removePrefix("• ").trim() }
-        .filter { it.isNotEmpty() && !it.startsWith("Mnemo 0.") }
+        .map {
+            it
+                .trim()
+                .removePrefix("- ")
+                .removePrefix("* ")
+                .removePrefix("• ")
+                .trim()
+        }.filter { it.isNotEmpty() && !it.startsWith("Mnemo 0.") }
 
 /** Self-update from GitHub Releases (Android). Android always asks the user to confirm the install. */
 expect object Updater {

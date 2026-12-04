@@ -112,7 +112,16 @@ class DecksViewModel(
     /** Moves the deck (and its sub-decks) to the trash and offers Undo. */
     fun delete(id: Long) {
         viewModelScope.launch {
-            val entry = runCatching { DeckTrash.delete(graph, id) }.onFailure { app.mnemo.platform.ErrorLog.record("Delete deck", it) }.getOrNull()
+            val entry =
+                runCatching {
+                    DeckTrash.delete(
+                        graph,
+                        id,
+                    )
+                }.onFailure {
+                    app.mnemo.platform.ErrorLog
+                        .record("Delete deck", it)
+                }.getOrNull()
             refresh()
             // After the Undo goes, the deck is still in Settings › Recently deleted.
             if (entry != null) {
@@ -128,9 +137,11 @@ class DecksViewModel(
     fun togglePause(deck: app.mnemo.domain.model.Deck) {
         viewModelScope.launch {
             if (deck.settings.pausedAt != null) {
-                app.mnemo.domain.review.DeckPause.resume(graph, deck)
+                app.mnemo.domain.review.DeckPause
+                    .resume(graph, deck)
             } else {
-                app.mnemo.domain.review.DeckPause.pause(graph, deck)
+                app.mnemo.domain.review.DeckPause
+                    .pause(graph, deck)
             }
             refresh()
         }

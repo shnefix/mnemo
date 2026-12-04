@@ -54,7 +54,13 @@ fun UpdateSheetHost() {
         sheetState = sheet,
         containerColor = MnemoColors.surface2,
     ) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 16.dp).navigationBarsPadding()) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 16.dp)
+                .navigationBarsPadding(),
+        ) {
             when (val p = phase) {
                 UpdateCenter.Phase.Ready -> Ready(u, onUpdate = { UpdateCenter.start { graph.clock.now() } })
                 is UpdateCenter.Phase.Downloading -> Downloading(u, p, now = graph.clock.now())
@@ -124,7 +130,13 @@ private fun Ready(
         val shown = if (all) u.changes else u.changes.take(SHOWN)
         shown.forEach { line ->
             Row(Modifier.padding(vertical = 3.dp)) {
-                Box(Modifier.padding(top = 8.dp).size(5.dp).clip(CircleShape).background(MnemoColors.coral))
+                Box(
+                    Modifier
+                        .padding(top = 8.dp)
+                        .size(5.dp)
+                        .clip(CircleShape)
+                        .background(MnemoColors.coral),
+                )
                 Spacer(Modifier.width(10.dp))
                 Text(line, style = MaterialTheme.typography.bodyMedium, color = MnemoColors.text)
             }
@@ -162,8 +174,20 @@ private fun Downloading(
     Text("You can keep studying", style = MaterialTheme.typography.bodyMedium, color = MnemoColors.text2)
     Spacer(Modifier.height(16.dp))
     val fraction = if (p.total > 0) (p.done.toFloat() / p.total).coerceIn(0f, 1f) else 0f
-    Box(Modifier.fillMaxWidth().height(8.dp).clip(RoundedCornerShape(4.dp)).background(MnemoColors.surface)) {
-        Box(Modifier.fillMaxWidth(fraction).height(8.dp).clip(RoundedCornerShape(4.dp)).background(MnemoColors.coral))
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .height(8.dp)
+            .clip(RoundedCornerShape(4.dp))
+            .background(MnemoColors.surface),
+    ) {
+        Box(
+            Modifier
+                .fillMaxWidth(fraction)
+                .height(8.dp)
+                .clip(RoundedCornerShape(4.dp))
+                .background(MnemoColors.coral),
+        )
     }
     Spacer(Modifier.height(6.dp))
     Row(Modifier.fillMaxWidth()) {
@@ -253,7 +277,10 @@ private fun releasedLabel(isoDate: String): String? {
         kotlin.time.Clock.System
             .now()
             .toEpochMilliseconds()
-            .let { app.mnemo.domain.stats.localDate(it) }
+            .let {
+                app.mnemo.domain.stats
+                    .localDate(it)
+            }
     val days = (today.toEpochDays() - d.toEpochDays()).toLong()
     return when {
         days <= 0 -> "Released today"

@@ -101,7 +101,15 @@ object AutoBackup {
     fun lastBackupLabel(now: Long): String {
         val newest = list().firstOrNull() ?: return "Last backup: none yet"
         val then = timestampOf(newest.name)
-        val days = (app.mnemo.domain.stats.localDate(now).toEpochDays() - app.mnemo.domain.stats.localDate(then).toEpochDays()).toLong()
+        val days =
+            (
+                app.mnemo.domain.stats
+                    .localDate(now)
+                    .toEpochDays() -
+                    app.mnemo.domain.stats
+                        .localDate(then)
+                        .toEpochDays()
+            ).toLong()
         return "Last backup: " +
             when {
                 days <= 0 -> "today"

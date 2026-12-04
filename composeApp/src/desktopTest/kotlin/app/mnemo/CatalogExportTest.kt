@@ -100,8 +100,13 @@ class CatalogExportTest {
         val g = AppGraph.create(DriverFactory(), dbPath = null, fuzz = null).also { it.seed() }
         SeedMedia.used.clear()
         source.install(g)
-        val decks = g.decks.all().filter { it.path == source.root || it.path.startsWith(source.root + "::") }.sortedBy { it.id }
+        val decks =
+            g.decks
+                .all()
+                .filter { it.path == source.root || it.path.startsWith(source.root + "::") }
+                .sortedBy { it.id }
         val types = g.notes.noteTypes().associateBy { it.id }
+
         fun rel(path: String) = path.removePrefix(source.root).removePrefix("::")
         val notes =
             decks.flatMap { d ->
@@ -165,7 +170,11 @@ class CatalogExportTest {
             if (out != null) {
                 File(out, "index.json").writeText(index)
             } else {
-                assertEquals(index, File(catalog, "index.json").takeIf { it.exists() }?.readText(), "catalog/index.json is out of date: run `make catalog`")
+                assertEquals(
+                    index,
+                    File(catalog, "index.json").takeIf { it.exists() }?.readText(),
+                    "catalog/index.json is out of date: run `make catalog`",
+                )
             }
         }
 }
