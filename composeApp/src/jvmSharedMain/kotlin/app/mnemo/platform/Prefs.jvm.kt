@@ -10,7 +10,21 @@ actual fun writeAppFile(
 ) {
     val f = File(appDataDir(), name)
     f.parentFile?.mkdirs()
-    f.writeText(text)
+    // Write a temporary file and swap it in, so a crash mid-write never leaves half a file
+    // (a cut-off prefs.json used to reset every setting).
+    val tmp = File(f.parentFile, ".${f.name}.tmp")
+    tmp.writeText(text)
+    try {
+        java.nio.file.Files.move(
+            tmp.toPath(),
+            f.toPath(),
+            java.nio.file.StandardCopyOption.REPLACE_EXISTING,
+            java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+        )
+    } catch (_: java.nio.file.AtomicMoveNotSupportedException) {
+        java.nio.file.Files
+            .move(tmp.toPath(), f.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    }
 }
 
 actual fun listAppFiles(dir: String): List<String> =

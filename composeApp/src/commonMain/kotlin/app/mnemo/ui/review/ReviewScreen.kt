@@ -27,11 +27,11 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -40,7 +40,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -88,7 +87,6 @@ import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -271,18 +269,20 @@ fun ReviewScreen(
                 Row(Modifier.fillMaxWidth().padding(start = 6.dp, top = 8.dp, bottom = 4.dp)) {
                     IconActionButton(MnemoIcons.Close, "Close", onClick = onExit, tint = MnemoColors.text, background = Color.Transparent)
                 }
-            } else ReviewTopBar(
-                state = state,
-                onExit = onExit,
-                onMode = vm::setMode,
-                onSearch = onSearch,
-                onUndo = vm::undo,
-                onEdit = { state.view?.let { onEdit(it.card.noteId) } },
-                onSuspend = vm::suspendCurrent,
-                onBury = vm::buryCurrent,
-                onFlag = vm::flagCurrent,
-                onInfo = { state.view?.let { infoCard = it.card.id } },
-            )
+            } else {
+                ReviewTopBar(
+                    state = state,
+                    onExit = onExit,
+                    onMode = vm::setMode,
+                    onSearch = onSearch,
+                    onUndo = vm::undo,
+                    onEdit = { state.view?.let { onEdit(it.card.noteId) } },
+                    onSuspend = vm::suspendCurrent,
+                    onBury = vm::buryCurrent,
+                    onFlag = vm::flagCurrent,
+                    onInfo = { state.view?.let { infoCard = it.card.id } },
+                )
+            }
             when {
                 state.loading -> Box(Modifier.fillMaxSize())
                 state.finished -> FinishedView(state, onExit, onUndo = vm::undo, onMissed = vm::reviewMissed)
@@ -604,131 +604,133 @@ private fun FocusCard(
     val heading = swipeDirection(dx, dy)
     val (headFg, headBg) = heading?.let { gradeColors(it) } ?: (MnemoColors.text2 to MnemoColors.surface2)
     Box(modifier.fillMaxWidth()) {
-    Box(
-        Modifier
-            .matchParentSize()
-            .graphicsLayer {
-                val s = 0.94f + 0.06f * pull
-                scaleX = s
-                scaleY = s
-                translationY = (1f - pull) * (size.height * 0.03f + 10.dp.toPx())
-            }.clip(RoundedCornerShape(32.dp))
-            .background(androidx.compose.ui.graphics.lerp(MnemoColors.surface2, headBg, pull))
-            .border(2.dp, headFg.copy(alpha = pull), RoundedCornerShape(32.dp)),
-        contentAlignment = Alignment.Center,
-    ) {
-        if (heading != null) {
-            Text(
-                heading.label,
-                style = MaterialTheme.typography.displaySmall,
-                color = headFg.copy(alpha = pull),
-                modifier =
-                    Modifier
-                        .align(
-                            when (heading) {
-                                Rating.Again -> Alignment.CenterEnd
-                                Rating.Good -> Alignment.CenterStart
-                                Rating.Easy -> Alignment.BottomCenter
-                                Rating.Hard -> Alignment.TopCenter
-                            },
-                        ).padding(28.dp),
-            )
-        }
-    }
-    Column(
-        Modifier
-            .fillMaxSize()
-            .graphicsLayer {
-                translationX = dx
-                translationY = dy
-                rotationZ = (dx / 36f).coerceIn(-10f, 10f)
-            }.pointerInput(view.card.id, state.revealed) {
-                if (!state.revealed) return@pointerInput
-                var lastHint: Rating? = null
-                detectDragGestures(
-                    onDragEnd = {
-                        val picked = swipeRating(offsetX.value, offsetY.value)
-                        lastHint = null
-                        scope.launch {
-                            if (picked == null) {
-                                launch { offsetX.animateTo(0f, spring(dampingRatio = 0.6f, stiffness = 500f)) }
-                                offsetY.animateTo(0f, spring(dampingRatio = 0.6f, stiffness = 500f))
-                                return@launch
-                            }
-                            haptic.performHapticFeedback(
-                                if (picked == Rating.Again) {
-                                    androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress
-                                } else {
-                                    androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove
+        Box(
+            Modifier
+                .matchParentSize()
+                .graphicsLayer {
+                    val s = 0.94f + 0.06f * pull
+                    scaleX = s
+                    scaleY = s
+                    translationY = (1f - pull) * (size.height * 0.03f + 10.dp.toPx())
+                }.clip(RoundedCornerShape(32.dp))
+                .background(
+                    androidx.compose.ui.graphics
+                        .lerp(MnemoColors.surface2, headBg, pull),
+                ).border(2.dp, headFg.copy(alpha = pull), RoundedCornerShape(32.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (heading != null) {
+                Text(
+                    heading.label,
+                    style = MaterialTheme.typography.displaySmall,
+                    color = headFg.copy(alpha = pull),
+                    modifier =
+                        Modifier
+                            .align(
+                                when (heading) {
+                                    Rating.Again -> Alignment.CenterEnd
+                                    Rating.Good -> Alignment.CenterStart
+                                    Rating.Easy -> Alignment.BottomCenter
+                                    Rating.Hard -> Alignment.TopCenter
                                 },
-                            )
-                            val (tx, ty) =
-                                when (picked) {
-                                    Rating.Good -> 900f to 0f
-                                    Rating.Again -> -900f to 0f
-                                    Rating.Easy -> 0f to -1600f
-                                    Rating.Hard -> 0f to 1600f
-                                }
-                            launch { offsetX.animateTo(tx, tween(220, easing = FastOutSlowInEasing)) }
-                            offsetY.animateTo(ty, tween(220, easing = FastOutSlowInEasing))
-                            onSwipe(picked)
-                            offsetX.snapTo(0f)
-                            offsetY.snapTo(0f)
-                        }
-                    },
-                    onDragCancel = {
-                        scope.launch {
-                            launch { offsetX.animateTo(0f) }
-                            offsetY.animateTo(0f)
-                        }
-                    },
-                    onDrag = { change, drag ->
-                        change.consume()
-                        scope.launch {
-                            offsetX.snapTo(offsetX.value + drag.x)
-                            offsetY.snapTo(offsetY.value + drag.y)
-                        }
-                        // A light tick each time the swipe crosses into a grade.
-                        val hint = swipeRating(offsetX.value, offsetY.value)
-                        if (hint != null && hint != lastHint) {
-                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
-                        }
-                        lastHint = hint
-                    },
+                            ).padding(28.dp),
                 )
-            }.clip(RoundedCornerShape(32.dp))
-            .background(MnemoColors.surface)
-            .clickable(enabled = tapToReveal, role = Role.Button, onClick = onReveal),
-    ) {
-        // The card's kind stays put while its two sides change underneath.
-        Box(Modifier.padding(start = pad, end = pad, top = if (compact) 20.dp else 28.dp)) {
-            CardMeta(state)
-        }
-        BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
-            val viewport = maxHeight
-            AnimatedContent(
-                targetState = state,
-                contentKey = { it.view?.card?.id to it.revealed },
-                transitionSpec = {
-                    val sameCard = initialState.view?.card?.id == targetState.view?.card?.id
-                    if (sameCard) {
-                        // Showing the answer: the question lifts away and the answer settles in.
-                        (fadeIn(tween(150, delayMillis = 30)) + scaleIn(tween(240, easing = FastOutSlowInEasing), initialScale = 0.97f))
-                            .togetherWith(fadeOut(tween(90)) + slideOutVertically(tween(140)) { -it / 14 })
-                    } else {
-                        // The next card.
-                        (
-                            fadeIn(tween(170, delayMillis = 30)) +
-                                scaleIn(tween(220, delayMillis = 30, easing = FastOutSlowInEasing), initialScale = 0.95f)
-                        ).togetherWith(fadeOut(tween(80)))
-                    }.using(SizeTransform(clip = false))
-                },
-                label = "card face",
-            ) { s ->
-                CardFace(s, compact, viewport, onReveal, onTyped, onSpoken, onSpokenMore, onPick)
             }
         }
-    }
+        Column(
+            Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    translationX = dx
+                    translationY = dy
+                    rotationZ = (dx / 36f).coerceIn(-10f, 10f)
+                }.pointerInput(view.card.id, state.revealed) {
+                    if (!state.revealed) return@pointerInput
+                    var lastHint: Rating? = null
+                    detectDragGestures(
+                        onDragEnd = {
+                            val picked = swipeRating(offsetX.value, offsetY.value)
+                            lastHint = null
+                            scope.launch {
+                                if (picked == null) {
+                                    launch { offsetX.animateTo(0f, spring(dampingRatio = 0.6f, stiffness = 500f)) }
+                                    offsetY.animateTo(0f, spring(dampingRatio = 0.6f, stiffness = 500f))
+                                    return@launch
+                                }
+                                haptic.performHapticFeedback(
+                                    if (picked == Rating.Again) {
+                                        androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress
+                                    } else {
+                                        androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove
+                                    },
+                                )
+                                val (tx, ty) =
+                                    when (picked) {
+                                        Rating.Good -> 900f to 0f
+                                        Rating.Again -> -900f to 0f
+                                        Rating.Easy -> 0f to -1600f
+                                        Rating.Hard -> 0f to 1600f
+                                    }
+                                launch { offsetX.animateTo(tx, tween(220, easing = FastOutSlowInEasing)) }
+                                offsetY.animateTo(ty, tween(220, easing = FastOutSlowInEasing))
+                                onSwipe(picked)
+                                offsetX.snapTo(0f)
+                                offsetY.snapTo(0f)
+                            }
+                        },
+                        onDragCancel = {
+                            scope.launch {
+                                launch { offsetX.animateTo(0f) }
+                                offsetY.animateTo(0f)
+                            }
+                        },
+                        onDrag = { change, drag ->
+                            change.consume()
+                            scope.launch {
+                                offsetX.snapTo(offsetX.value + drag.x)
+                                offsetY.snapTo(offsetY.value + drag.y)
+                            }
+                            // A light tick each time the swipe crosses into a grade.
+                            val hint = swipeRating(offsetX.value, offsetY.value)
+                            if (hint != null && hint != lastHint) {
+                                haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            }
+                            lastHint = hint
+                        },
+                    )
+                }.clip(RoundedCornerShape(32.dp))
+                .background(MnemoColors.surface)
+                .clickable(enabled = tapToReveal, role = Role.Button, onClick = onReveal),
+        ) {
+            // The card's kind stays put while its two sides change underneath.
+            Box(Modifier.padding(start = pad, end = pad, top = if (compact) 20.dp else 28.dp)) {
+                CardMeta(state)
+            }
+            BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
+                val viewport = maxHeight
+                AnimatedContent(
+                    targetState = state,
+                    contentKey = { it.view?.card?.id to it.revealed },
+                    transitionSpec = {
+                        val sameCard = initialState.view?.card?.id == targetState.view?.card?.id
+                        if (sameCard) {
+                            // Showing the answer: the question lifts away and the answer settles in.
+                            (fadeIn(tween(150, delayMillis = 30)) + scaleIn(tween(240, easing = FastOutSlowInEasing), initialScale = 0.97f))
+                                .togetherWith(fadeOut(tween(90)) + slideOutVertically(tween(140)) { -it / 14 })
+                        } else {
+                            // The next card.
+                            (
+                                fadeIn(tween(170, delayMillis = 30)) +
+                                    scaleIn(tween(220, delayMillis = 30, easing = FastOutSlowInEasing), initialScale = 0.95f)
+                            ).togetherWith(fadeOut(tween(80)))
+                        }.using(SizeTransform(clip = false))
+                    },
+                    label = "card face",
+                ) { s ->
+                    CardFace(s, compact, viewport, onReveal, onTyped, onSpoken, onSpokenMore, onPick)
+                }
+            }
+        }
     }
 }
 
@@ -824,67 +826,73 @@ private fun CardFace(
         } else {
             // The answer at the top, the tags pinned to the bottom of the card.
             Column(Modifier.fillMaxWidth()) {
-            Spacer(Modifier.height(16.dp))
-            // The question again, small: a reminder of what was asked. A cloze answer already
-            // is the whole sentence, so it doesn't need one.
-            if (rendered?.occlusion != null) {
-                if (rendered.question.isNotBlank()) {
+                Spacer(Modifier.height(16.dp))
+                // The question again, small: a reminder of what was asked. A cloze answer already
+                // is the whole sentence, so it doesn't need one.
+                if (rendered?.occlusion != null) {
+                    if (rendered.question.isNotBlank()) {
+                        CardText(
+                            rendered.question,
+                            style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 23.sp),
+                            color = MnemoColors.text2,
+                        )
+                        Spacer(Modifier.height(10.dp))
+                    }
+                    Box(rise(0)) { OcclusionImage(rendered.occlusion, revealed = true) }
+                    Spacer(Modifier.height(16.dp))
+                } else if (view.noteKind != NoteKind.Cloze && rendered?.answerHasQuestion != true) {
                     CardText(
-                        rendered.question,
+                        rendered?.question.orEmpty().replace("[...]", "\\_\\_\\_\\_"),
                         style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 23.sp),
                         color = MnemoColors.text2,
+                        modifier = rise(0),
                     )
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(16.dp))
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(1.dp)
+                            .then(rise(0))
+                            .background(MnemoColors.outline),
+                    )
+                    Spacer(Modifier.height(18.dp))
+                } else {
+                    Spacer(Modifier.height(6.dp))
                 }
-                Box(rise(0)) { OcclusionImage(rendered.occlusion, revealed = true) }
-                Spacer(Modifier.height(16.dp))
-            } else if (view.noteKind != NoteKind.Cloze && rendered?.answerHasQuestion != true) {
-                CardText(
-                    rendered?.question.orEmpty().replace("[...]", "\\_\\_\\_\\_"),
-                    style = MaterialTheme.typography.bodyLarge.copy(fontSize = 16.sp, lineHeight = 23.sp),
-                    color = MnemoColors.text2,
-                    modifier = rise(0),
-                )
-                Spacer(Modifier.height(16.dp))
-                Box(
-                    Modifier
-                        .fillMaxWidth()
-                        .height(1.dp)
-                        .then(rise(0))
-                        .background(MnemoColors.outline),
-                )
-                Spacer(Modifier.height(18.dp))
-            } else {
-                Spacer(Modifier.height(6.dp))
-            }
-            if (state.typing) {
-                Box(rise(1)) { TypedFeedback(state) }
-                Spacer(Modifier.height(16.dp))
-            }
-            if (state.mode == ReviewMode.Speak && !state.typing) {
-                SpokenAnswer(state, onSpoken, onSpokenMore, onReveal)
-                if (state.spoken.isNotBlank()) Spacer(Modifier.height(16.dp))
-            }
-            if (state.picked != null && rendered != null && rendered.choices.isNotEmpty() && !state.typing) {
-                Box(rise(1)) { ChoiceButtons(rendered.choices, picked = state.picked, right = rendered.rightChoice, onPick = {}) }
-                Spacer(Modifier.height(16.dp))
-            }
-            val arabic =
-                remember(view.card.id, state.language) {
-                    if (state.language == null || state.language.startsWith("en")) ArabicGloss.find(glossTerms(rendered)) else emptyList()
+                if (state.typing) {
+                    Box(rise(1)) { TypedFeedback(state) }
+                    Spacer(Modifier.height(16.dp))
                 }
-            if (rendered?.answer.isNullOrBlank() || plainCardText(rendered?.answer.orEmpty()).trim('.', '…', ' ').isEmpty()) {
-                // An empty back would look like it is still loading.
-                Text(
-                    "This card has no answer yet. Use ⋮ › Edit card to add one.",
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MnemoColors.text2,
-                    modifier = rise(1),
-                )
-            } else {
-                AnswerText(rendered?.answer.orEmpty(), compact, state.language, arabic)
-            }
-            if (rendered?.listen != null) Column(rise(3)) { ListenButton(state, rendered.listen) }
+                if (state.mode == ReviewMode.Speak && !state.typing) {
+                    SpokenAnswer(state, onSpoken, onSpokenMore, onReveal)
+                    if (state.spoken.isNotBlank()) Spacer(Modifier.height(16.dp))
+                }
+                if (state.picked != null && rendered != null && rendered.choices.isNotEmpty() && !state.typing) {
+                    Box(rise(1)) { ChoiceButtons(rendered.choices, picked = state.picked, right = rendered.rightChoice, onPick = {}) }
+                    Spacer(Modifier.height(16.dp))
+                }
+                val arabic =
+                    remember(view.card.id, state.language) {
+                        if (state.language == null ||
+                            state.language.startsWith("en")
+                        ) {
+                            ArabicGloss.find(glossTerms(rendered))
+                        } else {
+                            emptyList()
+                        }
+                    }
+                if (rendered?.answer.isNullOrBlank() || plainCardText(rendered?.answer.orEmpty()).trim('.', '…', ' ').isEmpty()) {
+                    // An empty back would look like it is still loading.
+                    Text(
+                        "This card has no answer yet. Use ⋮ › Edit card to add one.",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MnemoColors.text2,
+                        modifier = rise(1),
+                    )
+                } else {
+                    AnswerText(rendered?.answer.orEmpty(), compact, state.language, arabic)
+                }
+                if (rendered?.listen != null) Column(rise(3)) { ListenButton(state, rendered.listen) }
             }
             if (view.tags.isNotEmpty()) {
                 Spacer(Modifier.height(18.dp))
@@ -1415,7 +1423,10 @@ private fun FinishedView(
     ) {
         Column(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             if (state.total == 0) {
-                Box(Modifier.size(72.dp).clip(RoundedCornerShape(36.dp)).background(MnemoColors.lime), contentAlignment = Alignment.Center) {
+                Box(
+                    Modifier.size(72.dp).clip(RoundedCornerShape(36.dp)).background(MnemoColors.lime),
+                    contentAlignment = Alignment.Center,
+                ) {
                     Icon(MnemoIcons.Check, contentDescription = null, tint = MnemoColors.onLime, modifier = Modifier.size(32.dp))
                 }
                 Spacer(Modifier.height(20.dp))
@@ -1438,18 +1449,33 @@ private fun FinishedView(
             val sweep = remember { Animatable(0f) }
             LaunchedEffect(right) { sweep.animateTo(right / 100f, tween(700, easing = FastOutSlowInEasing)) }
             val track = MnemoColors.surface2
-            val ringColor = when {
-                right >= 85 -> MnemoColors.lime
-                right >= 65 -> MnemoColors.gradeHard
-                else -> MnemoColors.gradeAgain
-            }
+            val ringColor =
+                when {
+                    right >= 85 -> MnemoColors.lime
+                    right >= 65 -> MnemoColors.gradeHard
+                    else -> MnemoColors.gradeAgain
+                }
             Box(Modifier.size(132.dp), contentAlignment = Alignment.Center) {
                 androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
                     val w = 12.dp.toPx()
                     val inset = w / 2
-                    val arcSize = androidx.compose.ui.geometry.Size(size.width - w, size.height - w)
-                    val tl = androidx.compose.ui.geometry.Offset(inset, inset)
-                    drawArc(track, 0f, 360f, false, tl, arcSize, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+                    val arcSize =
+                        androidx.compose.ui.geometry
+                            .Size(size.width - w, size.height - w)
+                    val tl =
+                        androidx.compose.ui.geometry
+                            .Offset(inset, inset)
+                    drawArc(
+                        track,
+                        0f,
+                        360f,
+                        false,
+                        tl,
+                        arcSize,
+                        style =
+                            androidx.compose.ui.graphics.drawscope
+                                .Stroke(w),
+                    )
                     drawArc(
                         ringColor,
                         -90f,
@@ -1457,7 +1483,9 @@ private fun FinishedView(
                         false,
                         tl,
                         arcSize,
-                        style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round),
+                        style =
+                            androidx.compose.ui.graphics.drawscope
+                                .Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round),
                     )
                 }
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1488,7 +1516,10 @@ private fun FinishedView(
             // How you graded: one bar in the four grade colours.
             if (answered > 0) {
                 Spacer(Modifier.height(24.dp))
-                Row(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                Row(
+                    Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)),
+                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                ) {
                     Rating.entries.forEach { r ->
                         val n = state.grades[r] ?: 0
                         if (n > 0) Box(Modifier.weight(n.toFloat()).fillMaxHeight().background(gradeColors(r).first))
@@ -1500,7 +1531,11 @@ private fun FinishedView(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(Modifier.size(8.dp).clip(RoundedCornerShape(4.dp)).background(gradeColors(r).first))
                             Spacer(Modifier.width(5.dp))
-                            Text("${state.grades[r] ?: 0} ${r.label}", style = MaterialTheme.typography.labelMedium, color = MnemoColors.text2)
+                            Text(
+                                "${state.grades[r] ?: 0} ${r.label}",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MnemoColors.text2,
+                            )
                         }
                     }
                 }
@@ -1509,7 +1544,12 @@ private fun FinishedView(
             if (!state.previewOnly) {
                 Spacer(Modifier.height(20.dp))
                 Row(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MnemoColors.surface).padding(horizontal = 16.dp, vertical = 14.dp),
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(
+                            RoundedCornerShape(16.dp),
+                        ).background(MnemoColors.surface)
+                        .padding(horizontal = 16.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(MnemoIcons.Clock, contentDescription = null, tint = MnemoColors.text2, modifier = Modifier.size(18.dp))

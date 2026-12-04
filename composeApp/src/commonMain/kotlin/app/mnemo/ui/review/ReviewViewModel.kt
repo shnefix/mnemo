@@ -287,45 +287,68 @@ class ReviewViewModel(
 
     fun setMode(mode: ReviewMode) = _state.update { it.copy(mode = mode) }
 
+    /** True from a grade until the next card is on screen: a second tap must not grade that card unseen. */
+    private var grading = false
+
     fun grade(rating: Rating) {
         val s = _state.value
-        if (!s.revealed || s.view == null) return
+        if (grading || !s.revealed || s.view == null) return
+        grading = true
         viewModelScope.launch {
-            val responseMs = graph.clock.now() - shownAt
-            val overrode = s.suggested != null && s.suggested != rating
-            val result = session.answer(rating, responseMs, s.mode, s.verdict?.name?.lowercase(), null, overrode)
-            val label = result?.intervalLabel ?: ""
-            _state.update {
-                it.copy(
-                    toast =
-                        when {
-                            !session.reschedule -> if (rating == Rating.Again) "Again · shown once more" else "Practice · not scheduled"
-                            else -> "${rating.label} · next in $label" + if (overrode) " · override logged" else ""
-                        },
-                    sessionCorrect = it.sessionCorrect + if (rating != Rating.Again) 1 else 0,
-                    sessionAgain = it.sessionAgain + if (rating == Rating.Again) 1 else 0,
-                    sessionMs = it.sessionMs + responseMs.coerceIn(0, 120_000),
-                    grades = it.grades + (rating to (it.grades[rating] ?: 0) + 1),
-                    missed = if (rating == Rating.Again) it.missed + s.view.card.id else it.missed,
-                    soonLabel = if (rating == Rating.Again && session.reschedule) label else it.soonLabel,
-                )
-            }
-            showNext()
-            if (_state.value.finished) {
-                val tomorrow =
-                    runCatching {
-                        graph.cards.forecast(graph.decks.all().map { it.id }, graph.clock.now(), 2)[1]
-                    }.getOrDefault(0)
-                _state.update { it.copy(dueTomorrow = tomorrow) }
-                val streak =
-                    runCatching {
-                        app.mnemo.domain.reminder.Reminder
-                            .streakInfo(graph)
-                            .first
-                    }.getOrDefault(0)
-                _state.update { it.copy(streak = streak) }
+            try {
+                val responseMs = graph.clock.now() - shownAt
+                val overrode = s.suggested != null && s.suggested != rating
+                val result = session.answer(rating, responseMs, s.mode, s.verdict?.name?.lowercase(), null, overrode)
+                val label = result?.intervalLabel ?: ""
+                _state.update {
+                    it.copy(
+                        toast =
+                            when {
+                                !session.reschedule -> if (rating == Rating.Again) "Again · shown once more" else "Practice · not scheduled"
+                                else -> "${rating.label} · next in $label" + if (overrode) " · override logged" else ""
+                            },
+                        sessionCorrect = it.sessionCorrect + if (rating != Rating.Again) 1 else 0,
+                        sessionAgain = it.sessionAgain + if (rating == Rating.Again) 1 else 0,
+                        sessionMs = it.sessionMs + responseMs.coerceIn(0, 120_000),
+                        grades = it.grades + (rating to (it.grades[rating] ?: 0) + 1),
+                        missed = if (rating == Rating.Again) it.missed + s.view.card.id else it.missed,
+                        soonLabel = if (rating == Rating.Again && session.reschedule) label else it.soonLabel,
+                    )
+                }
+                showNext()
+                if (_state.value.finished) {
+                    val tomorrow =
+                        runCatching {
+                            graph.cards.forecast(sessionDeckIds(), graph.clock.now(), 2)[1]
+                        }.getOrDefault(0)
+                    _state.update { it.copy(dueTomorrow = tomorrow) }
+                    val streak =
+                        runCatching {
+                            app.mnemo.domain.reminder.Reminder
+                                .streakInfo(graph)
+                                .first
+                        }.getOrDefault(0)
+                    _state.update { it.copy(streak = streak) }
+                }
+            } finally {
+                grading = false
             }
         }
+    }
+
+    /** The decks this session draws from, for counts such as "due tomorrow". */
+    private suspend fun sessionDeckIds(): List<Long> {
+        val mode =
+            app.mnemo.domain.review.StudyModes
+                .byId(studyMode)
+        return when {
+            mode != null ->
+                app.mnemo.domain.review.StudyModes
+                    .roots(mode, graph.decks.all())
+                    .flatMap { graph.decks.subtreeIds(it) }
+            deckId != null -> graph.decks.subtreeIds(deckId)
+            else -> graph.decks.all().map { it.id }
+        }.distinct()
     }
 
     /** Goes over this session's Again cards once more, as practice (nothing is rescheduled). */

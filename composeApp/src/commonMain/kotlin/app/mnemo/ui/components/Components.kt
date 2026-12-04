@@ -114,8 +114,11 @@ fun MnemoButton(
     height: Dp = 44.dp,
     kbd: String? = null,
 ) {
+    // Disabled still reads as "the main button, not yet": a faded coral for primary, and
+    // secondary text (not the faint hint grey) so the label stays legible.
     val bg =
         when {
+            !enabled && primary -> MnemoColors.coral.copy(alpha = 0.3f)
             !enabled -> MnemoColors.surface2
             primary -> MnemoColors.coral
             danger -> MnemoColors.gradeAgainBg
@@ -123,7 +126,8 @@ fun MnemoButton(
         }
     val fg =
         when {
-            !enabled -> MnemoColors.text3
+            !enabled && primary -> MnemoColors.text.copy(alpha = 0.7f)
+            !enabled -> MnemoColors.text2
             primary -> MnemoColors.onCoral
             danger -> MnemoColors.danger
             else -> MnemoColors.text

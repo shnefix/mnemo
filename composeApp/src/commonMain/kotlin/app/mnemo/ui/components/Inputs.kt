@@ -51,10 +51,15 @@ fun MnemoTextField(
     singleLine: Boolean = false,
     minLines: Int = 1,
     onSubmit: (() -> Unit)? = null,
+    /** A small control at the end of the label line (e.g. the editor's pin), so it takes no width from the field. */
+    labelAction: (@Composable () -> Unit)? = null,
 ) {
     Column(modifier) {
         if (label != null) {
-            Text(label, style = MaterialTheme.typography.labelLarge, color = MnemoColors.text2)
+            Row(Modifier.fillMaxWidth().heightIn(min = 24.dp), verticalAlignment = Alignment.CenterVertically) {
+                Text(label, style = MaterialTheme.typography.labelLarge, color = MnemoColors.text2, modifier = Modifier.weight(1f))
+                labelAction?.invoke()
+            }
             Spacer(Modifier.height(6.dp))
         }
         Box(

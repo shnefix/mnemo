@@ -1,5 +1,7 @@
 package app.mnemo.ui.editor
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
@@ -28,6 +31,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
@@ -68,6 +75,8 @@ fun NoteEditorScreen(
     val state by vm.state.collectAsState()
     val compact = LocalWindowSize.current == WindowSize.Compact
     var newDeck by remember { mutableStateOf(false) }
+    var photoMode by remember { mutableStateOf(false) }
+    var photoMessage by remember { mutableStateOf<String?>(null) }
     // Keep TextFieldValues locally so selection survives recomposition (needed for the cloze helper).
     val fieldValues = remember { mutableMapOf<String, TextFieldValue>() }
 
@@ -89,9 +98,26 @@ fun NoteEditorScreen(
                 if (state.savedCount > 0) {
                     Text("${state.savedCount} saved this session", style = MaterialTheme.typography.bodySmall, color = MnemoColors.text2)
                 }
+                photoMessage?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MnemoColors.success) }
+            }
+            if (state.editingNoteId == null && !photoMode) {
+                MnemoButton("From a photo", onClick = { photoMode = true }, icon = MnemoIcons.Camera, height = 40.dp)
             }
         }
         Spacer(Modifier.height(20.dp))
+        if (photoMode) {
+            PhotoCards(
+                graph = graph,
+                decks = state.decks,
+                initialDeck = state.deck,
+                onAdded = { n ->
+                    photoMessage = "$n card${if (n == 1) "" else "s"} added from the photo"
+                    photoMode = false
+                },
+                onCancel = { photoMode = false },
+            )
+            return@Column
+        }
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             Column(Modifier.weight(1f).widthIn(max = 720.dp)) {
@@ -141,17 +167,13 @@ fun NoteEditorScreen(
                             placeholder = if (isClozeText) "Select a word and press “Cloze” → {{c1::word}}" else "Markdown allowed",
                             minLines = if (field == "Front" || field == "Text") 3 else 2,
                             modifier = Modifier.weight(1f),
+                            labelAction =
+                                if (state.editingNoteId == null) {
+                                    { PinToggle(pinned = field in state.sticky, onClick = { vm.toggleSticky(field) }) }
+                                } else {
+                                    null
+                                },
                         )
-                        if (state.editingNoteId == null) {
-                            Spacer(Modifier.width(6.dp))
-                            val pinned = field in state.sticky
-                            MnemoButton(
-                                if (pinned) "Pinned" else "Pin",
-                                height = 36.dp,
-                                primary = pinned,
-                                onClick = { vm.toggleSticky(field) },
-                            )
-                        }
                         if (isClozeText) {
                             Spacer(Modifier.width(10.dp))
                             MnemoButton(
@@ -228,6 +250,31 @@ fun NoteEditorScreen(
 }
 
 @Composable
+private fun EmptySide(text: String) {
+    Text(text, style = MaterialTheme.typography.bodyMedium, color = MnemoColors.text3)
+}
+
+/** "Keep this field for the next note": a small toggle on the field's label line. */
+@Composable
+private fun PinToggle(
+    pinned: Boolean,
+    onClick: () -> Unit,
+) {
+    Text(
+        if (pinned) "Kept for next card" else "Keep for next card",
+        style = MaterialTheme.typography.labelMedium,
+        color = if (pinned) MnemoColors.onCoral else MnemoColors.text2,
+        modifier =
+            Modifier
+                .clip(RoundedCornerShape(999.dp))
+                .background(if (pinned) MnemoColors.coral else MnemoColors.surface2)
+                .clickable(role = Role.Switch, onClick = onClick)
+                .semantics { selected = pinned }
+                .padding(horizontal = 10.dp, vertical = 5.dp),
+    )
+}
+
+@Composable
 private fun PreviewColumn(state: EditorUiState) {
     Eyebrow("Preview · ${state.previews.size} card${if (state.previews.size == 1) "" else "s"}")
     Spacer(Modifier.height(10.dp))
@@ -250,11 +297,13 @@ private fun PreviewColumn(state: EditorUiState) {
                 OcclusionImage(it, revealed = false)
                 Spacer(Modifier.height(6.dp))
             }
-            if (card.occlusion == null || card.question.isNotBlank()) Box { MarkdownText(card.question.ifBlank { "…" }) }
+            if (card.occlusion == null || card.question.isNotBlank()) {
+                if (card.question.isBlank()) EmptySide("The front shows here") else Box { MarkdownText(card.question) }
+            }
             Spacer(Modifier.height(10.dp))
             Divider()
             Spacer(Modifier.height(10.dp))
-            Box { MarkdownText(card.answer.ifBlank { "…" }) }
+            if (card.answer.isBlank()) EmptySide("The back shows here") else Box { MarkdownText(card.answer) }
         }
         Spacer(Modifier.height(10.dp))
     }

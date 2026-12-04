@@ -13,7 +13,7 @@ import kotlinx.coroutines.launch
 /**
  * Fires once a day at the chosen hour: counts what is due and posts
  * "You have N cards due" (nothing when N is 0), then arms the next day.
- * Also re-arms after a reboot, since alarms do not survive one.
+ * Not exported: only Mnemo's own alarm reaches it ([BootReceiver] re-arms after a reboot).
  */
 class ReminderReceiver : BroadcastReceiver() {
     override fun onReceive(
@@ -22,10 +22,7 @@ class ReminderReceiver : BroadcastReceiver() {
     ) {
         appContext = context.applicationContext
         val hours = Reminder.hours().ifEmpty { return }
-        if (intent.action != ACTION_REMIND) {
-            ReminderScheduler.sync(hours)
-            return
-        }
+        if (intent.action != ACTION_REMIND) return
         val pending = goAsync()
         CoroutineScope(Dispatchers.IO).launch {
             try {

@@ -60,7 +60,11 @@ kotlin {
         val desktopMain by getting
         // Code shared by every JVM-based target (desktop + Android): zip, zstd, java.io.
         val jvmSharedMain by getting {
-            dependencies { implementation(libs.zstd.jni) }
+            dependencies {
+                implementation(libs.zstd.jni)
+                // Photo to cards: Claude reads the photo (Settings › AI holds the user's own key).
+                implementation("com.anthropic:anthropic-java:3.3.0")
+            }
         }
 
         commonMain.dependencies {
@@ -107,6 +111,7 @@ kotlin {
                 implementation(libs.androidx.activity.compose)
                 implementation(libs.sqldelight.android.driver)
                 implementation("androidx.profileinstaller:profileinstaller:1.4.1")
+                implementation("androidx.exifinterface:exifinterface:1.3.7")
                 // Account + sync (Google sign-in, Firestore).
                 implementation(project.dependencies.platform(libs.firebase.bom))
                 implementation(libs.firebase.auth)

@@ -1,12 +1,15 @@
 package app.mnemo
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.ImageComposeScene
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import app.mnemo.data.db.DriverFactory
 import app.mnemo.di.AppGraph
 import app.mnemo.domain.model.DAY_MS
@@ -32,6 +35,7 @@ import app.mnemo.ui.theme.ThemeMode
 import app.mnemo.ui.theme.ThemeState
 import app.mnemo.ui.today.TodayScreen
 import kotlinx.coroutines.runBlocking
+import kotlinx.datetime.plus
 import org.jetbrains.skia.EncodedImageFormat
 import java.io.File
 import kotlin.test.Test
@@ -244,6 +248,40 @@ class ScreenshotTest {
             render("review-answer-$tag", w, h, g, tapAt = Offset(w / 2f, h / 3f)) { ReviewScreen(null, onExit = {}, onEdit = {}) }
             render("editor-$tag", w, h, g) { NoteEditorScreen(null, null, {}) }
             render("onboarding-$tag", w, h, g) { OnboardingScreen({}) }
+        }
+        // The new screens: a deck with nothing due, the photo-to-cards step, the weekly recap.
+        val bio =
+            runBlocking {
+                g.decks
+                    .all()
+                    .first { it.path == "Biochemistry" }
+                    .id
+            }
+        render(
+            "deck-caughtup-phone",
+            phone.first,
+            phone.second,
+            g,
+        ) { Shell(NavSection.Decks) { DeckScreen(bio, {}, { _, _ -> }, {}, {}, {}, {}) } }
+        render("editor-photo-phone", phone.first, phone.second, g, tapAt = Offset(296f, 42f)) { NoteEditorScreen(null, null, {}) }
+        val recap =
+            runBlocking {
+                val today =
+                    app.mnemo.domain.stats
+                        .localDate(System.currentTimeMillis())
+                app.mnemo.domain.stats.WeeklyRecap
+                    .compute(g, today)
+                    ?: app.mnemo.domain.stats.WeeklyRecap
+                        .compute(g, today.plus(kotlinx.datetime.DatePeriod(days = 7)))
+            }
+        if (recap != null) {
+            render("recap-phone", phone.first, 420, g) {
+                androidx.compose.foundation.layout
+                    .Box(Modifier.padding(20.dp)) {
+                        app.mnemo.ui.today
+                            .RecapCard(recap) {}
+                    }
+            }
         }
         render("today-light", desktop.first, desktop.second, g, ThemeMode.Light) { Shell(NavSection.Today) { TodayScreen({}, {}, {}, {}) } }
         render("review-light", phone.first, phone.second, g, ThemeMode.Light) { ReviewScreen(null, onExit = {}, onEdit = {}) }

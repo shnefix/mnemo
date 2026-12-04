@@ -179,8 +179,11 @@ class ReviewSession(
         aiScore: Double? = null,
         userOverrode: Boolean = false,
     ): Scheduled? {
-        val before = queue.removeFirstOrNull() ?: return null
-        val view = graph.cards.view(before.id) ?: return null
+        val queued = queue.removeFirstOrNull() ?: return null
+        val view = graph.cards.view(queued.id) ?: return null
+        // The stored card, not the copy queued at load: an edit made meanwhile (Browse: set due,
+        // forget, reposition) must not be overwritten by the grade.
+        val before = view.card
         val now = graph.clock.now()
         if (!reschedule) {
             done += 1

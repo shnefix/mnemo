@@ -94,6 +94,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
     var busy by remember { mutableStateOf(false) }
     var counts by remember { mutableStateOf("") }
     var backups by remember { mutableStateOf(AutoBackup.list()) }
+    var aiReady by remember { mutableStateOf(app.mnemo.platform.Ai.configured) }
     var trash by remember { mutableStateOf<List<DeckTrash.Entry>>(emptyList()) }
     var dayStart by remember { mutableStateOf(DayStart.hour) }
     var reminderHour by remember { mutableStateOf(Reminder.hour) }
@@ -204,13 +205,17 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
             }
         }
     val pickJson =
-        rememberFilePicker(listOf("json")) { file ->
+        rememberFilePicker(listOf("zip", "json")) { file ->
             if (file == null) {
                 message = "No file chosen"
                 return@rememberFilePicker
             }
             scope.launch {
-                val n = runCatching { JsonBackup.restoreDeleted(graph, file.text) }
+                val n =
+                    runCatching {
+                        app.mnemo.data.io.FullBackup
+                            .restore(graph, file.bytes)
+                    }
                 message = n.fold({ "Restored $it notes" }, { "Restore failed: ${it.message}" })
                 refresh()
             }
@@ -363,10 +368,8 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                         }
                     }
                 }
-                row("ai", "AI", "Card help and grading", MnemoIcons.Bulb, MnemoColors.lime, "Not set up") {
-                    Hint(
-                        "No AI key is configured. Card generation, answer grading, the tutor and concept suggestions stay optional; everything else works offline.",
-                    )
+                row("ai", "AI", "Photo to cards", MnemoIcons.Bulb, MnemoColors.lime, if (aiReady) "Ready" else "Not set up") {
+                    AiKeySection(onChanged = { aiReady = app.mnemo.platform.Ai.configured })
                 }
             }
             SettingsGroup("Sync") {
@@ -533,16 +536,32 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                     MnemoButton("Manage note types", icon = MnemoIcons.Edit, onClick = onNoteTypes)
                 }
                 row("backup", "Backup file", "Save or restore everything as one file", MnemoIcons.Export, Layers.amber) {
-                    Hint("A JSON backup holds decks, notes, cards, review history and concepts. Restoring merges into the current data.")
+                    Hint(
+                        "One .zip with decks, notes, cards, review history, concepts and every picture and sound. " +
+                            "Restoring merges into the current data. Older .json backups restore too.",
+                    )
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        MnemoButton("Export JSON backup", icon = MnemoIcons.Export, onClick = {
+                        MnemoButton("Save backup file", icon = MnemoIcons.Export, enabled = !busy, onClick = {
+                            busy = true
                             scope.launch {
-                                val text = JsonBackup.export(graph)
-                                val path = saveTextFile("mnemo-backup.json", text)
-                                message = if (path != null) "Backup written to $path" else "Export cancelled"
+                                val path =
+                                    runCatching {
+                                        app.mnemo.platform.saveBinaryFile(
+                                            "mnemo-backup.zip",
+                                            app.mnemo.data.io.FullBackup
+                                                .export(graph),
+                                            "application/zip",
+                                        )
+                                    }
+                                message =
+                                    path.fold(
+                                        { if (it != null) "Backup written to $it" else "Export cancelled" },
+                                        { "Backup failed: ${it.message}" },
+                                    )
+                                busy = false
                             }
                         })
-                        MnemoButton("Restore from JSON…", onClick = pickJson)
+                        MnemoButton("Restore backup…", onClick = pickJson)
                     }
                 }
                 row(
@@ -951,4 +970,48 @@ private fun UpdatesSection() {
                 }
         }
     })
+}
+
+/** Settings › AI: the user's own Anthropic API key, used only for Photo to cards. */
+@Composable
+private fun AiKeySection(onChanged: () -> Unit) {
+    var entered by remember { mutableStateOf("") }
+    var saved by remember { mutableStateOf(app.mnemo.platform.Ai.apiKey) }
+    Hint(
+        "Photo to cards sends the photo to Claude (Anthropic) with your own API key. " +
+            "Create a key at console.anthropic.com › API keys and paste it here. It stays on this device; " +
+            "everything else in Mnemo works offline without it.",
+    )
+    saved?.let { k ->
+        Text(
+            "Saved key: ${k.take(10)}…${k.takeLast(4)}",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MnemoColors.text,
+        )
+        Spacer(Modifier.height(8.dp))
+    }
+    MnemoTextField(
+        value = entered,
+        onValueChange = { entered = it },
+        placeholder = if (saved == null) "sk-ant-…" else "Paste a new key to replace it",
+        singleLine = true,
+    )
+    Spacer(Modifier.height(8.dp))
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        MnemoButton("Save key", primary = true, enabled = entered.isNotBlank(), onClick = {
+            app.mnemo.platform.Ai
+                .saveKey(entered)
+            saved = app.mnemo.platform.Ai.apiKey
+            entered = ""
+            onChanged()
+        })
+        if (saved != null) {
+            MnemoButton("Remove key", danger = true, onClick = {
+                app.mnemo.platform.Ai
+                    .saveKey("")
+                saved = null
+                onChanged()
+            })
+        }
+    }
 }

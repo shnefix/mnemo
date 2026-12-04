@@ -136,11 +136,17 @@ fun BrowseScreen(
         vm.setQuery(listOfNotNull(filter, deck?.let { "deck:\"$it\"" }, text.trim().ifEmpty { null }).joinToString(" "))
     }
     val selecting = state.selected.isNotEmpty()
-    var hintSeen by remember { mutableStateOf(app.mnemo.platform.Prefs.get("browse.selectHintSeen") != null) }
+    var hintSeen by remember {
+        mutableStateOf(
+            app.mnemo.platform.Prefs
+                .get("browse.selectHintSeen") != null,
+        )
+    }
     LaunchedEffect(selecting) {
         if (selecting && !hintSeen) {
             hintSeen = true
-            app.mnemo.platform.Prefs.set("browse.selectHintSeen", "1")
+            app.mnemo.platform.Prefs
+                .set("browse.selectHintSeen", "1")
         }
     }
     val now = graph.clock.now()

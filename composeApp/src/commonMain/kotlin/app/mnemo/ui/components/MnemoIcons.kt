@@ -423,6 +423,23 @@ object MnemoIcons {
         }
     }
 
+    val Camera: ImageVector by lazy {
+        stroke("Camera") {
+            moveTo(4f, 8f)
+            lineTo(7.5f, 8f)
+            lineTo(9f, 5.5f)
+            lineTo(15f, 5.5f)
+            lineTo(16.5f, 8f)
+            lineTo(20f, 8f)
+            lineTo(20f, 19f)
+            lineTo(4f, 19f)
+            close()
+            moveTo(12f, 10f)
+            arcTo(3.25f, 3.25f, 0f, true, true, 11.99f, 10f)
+            close()
+        }
+    }
+
     val Copy: ImageVector by lazy {
         stroke("Copy") {
             moveTo(9f, 9f)

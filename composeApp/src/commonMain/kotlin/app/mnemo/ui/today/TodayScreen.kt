@@ -15,11 +15,11 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -56,6 +56,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mnemo.LocalAppGraph
 import app.mnemo.ui.components.EmptyState
 import app.mnemo.ui.components.Eyebrow
+import app.mnemo.ui.components.IconActionButton
 import app.mnemo.ui.components.LayeredHero
 import app.mnemo.ui.components.MasteryBar
 import app.mnemo.ui.components.MnemoButton
@@ -196,6 +197,11 @@ fun TodayScreen(
                 Spacer(Modifier.height(24.dp))
             }
 
+            state.recap?.let { r ->
+                RecapCard(r, onDismiss = vm::dismissRecap)
+                Spacer(Modifier.height(24.dp))
+            }
+
             state.slipping?.let { s ->
                 SlippingBanner(s, onFocus = { vm.focusDeck(s.deck) })
                 Spacer(Modifier.height(24.dp))
@@ -230,8 +236,8 @@ fun TodayScreen(
                                 color = MnemoColors.text,
                                 modifier = Modifier.weight(2f),
                             )
-                            Num("${d.due.new}", app.mnemo.ui.components.Layers.dot(app.mnemo.domain.model.CardState.New))
-                            Num("${d.due.learning}", app.mnemo.ui.components.Layers.dot(app.mnemo.domain.model.CardState.Learning))
+                            Num("${d.due.new}", MnemoColors.stateNew)
+                            Num("${d.due.learning}", MnemoColors.stateLearning)
                             Num("${d.due.review}", MnemoColors.stateReview)
                             MasteryBar(d.mastery, Modifier.weight(1.2f))
                             Spacer(Modifier.width(12.dp))
@@ -746,5 +752,78 @@ private fun SlippingBanner(
             Spacer(Modifier.width(12.dp))
             MnemoButton("Focus", onClick = onFocus, height = 36.dp)
         }
+    }
+}
+
+/** Last week in numbers: shown Monday to Wednesday until dismissed. */
+@Composable
+internal fun RecapCard(
+    r: app.mnemo.domain.stats.WeeklyRecap.Recap,
+    onDismiss: () -> Unit,
+) {
+    Panel(color = MnemoColors.surface2, radius = 24.dp, padding = PaddingValues(18.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text("YOUR WEEK", style = MaterialTheme.typography.labelSmall, color = MnemoColors.text2)
+                Text(
+                    "${r.weekStart.day} ${r.weekStart.month.name.lowercase().replaceFirstChar { it.uppercase() }.take(3)} – " +
+                        r.weekStart.let { LocalDate.fromEpochDays(it.toEpochDays() + 6) }.let {
+                            "${it.day} ${it.month.name.lowercase().replaceFirstChar { c -> c.uppercase() }.take(3)}"
+                        },
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MnemoColors.text,
+                )
+            }
+            IconActionButton(
+                MnemoIcons.Close,
+                "Dismiss the weekly recap",
+                onClick = onDismiss,
+                tint = MnemoColors.text2,
+                background = Color.Transparent,
+            )
+        }
+        Spacer(Modifier.height(12.dp))
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            RecapNumber("${r.reviews}", "reviews", Modifier.weight(1f))
+            RecapNumber(if (r.minutes < 1) "<1" else "${r.minutes}", "min", Modifier.weight(1f))
+            RecapNumber("${r.daysStudied}/7", "days", Modifier.weight(1f))
+            RecapNumber(r.retention?.let { "${(it * 100).roundToInt()}%" } ?: "—", "recalled", Modifier.weight(1f))
+        }
+        val lines =
+            buildList {
+                val now = r.retention
+                val before = r.previousRetention
+                if (now != null && before != null) {
+                    val diff = ((now - before) * 100).roundToInt()
+                    add(
+                        when {
+                            diff >= 2 -> "Retention up $diff points on the week before."
+                            diff <= -2 -> "Retention down ${-diff} points on the week before."
+                            else -> "Retention steady on the week before."
+                        },
+                    )
+                }
+                r.strongest?.let { add("Strongest: ${it.name} (${(it.retention * 100).roundToInt()}%)") }
+                r.weakest?.let { add("Needs work: ${it.name} (${(it.retention * 100).roundToInt()}%)") }
+            }
+        if (lines.isNotEmpty()) {
+            Spacer(Modifier.height(12.dp))
+            lines.forEach { Text(it, style = MaterialTheme.typography.bodyMedium, color = MnemoColors.text2) }
+        }
+    }
+}
+
+@Composable
+private fun RecapNumber(
+    value: String,
+    label: String,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        modifier.clip(RoundedCornerShape(14.dp)).background(MnemoColors.surface3).padding(vertical = 10.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(value, style = MaterialTheme.typography.titleLarge, color = MnemoColors.text, maxLines = 1)
+        Text(label, style = MaterialTheme.typography.labelSmall, color = MnemoColors.text2, maxLines = 1)
     }
 }

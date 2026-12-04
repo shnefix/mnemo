@@ -150,12 +150,13 @@ private fun PhoneTabBar(
                             Modifier
                                 .size(56.dp)
                                 .clip(CircleShape)
-                                .background(MnemoColors.coral)
+                                // Ink, not coral: coral means "due now" and sits close to the Again red.
+                                .background(MnemoColors.text)
                                 .clickable(role = Role.Button, onClick = onCreate)
                                 .semantics { contentDescription = "Create cards" },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(MnemoIcons.Plus, contentDescription = null, tint = MnemoColors.onCoral, modifier = Modifier.size(24.dp))
+                        Icon(MnemoIcons.Plus, contentDescription = null, tint = MnemoColors.background, modifier = Modifier.size(24.dp))
                     }
                 }
             } else {

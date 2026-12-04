@@ -60,6 +60,8 @@ data class TodayUiState(
     val slipping: SlippingDeck? = null,
     /** Reviews a day to aim for, or null for no goal. */
     val dailyGoal: Int? = null,
+    /** Last week in numbers, at the start of a new week (until dismissed). */
+    val recap: app.mnemo.domain.stats.WeeklyRecap.Recap? = null,
 )
 
 data class SlippingDeck(
@@ -219,8 +221,21 @@ class TodayViewModel(
                             app.mnemo.domain.review.StudyModes
                                 .all(),
                         allDecks = decks,
+                        recap =
+                            runCatching {
+                                app.mnemo.domain.stats.WeeklyRecap
+                                    .forToday(graph, now)
+                            }.getOrNull(),
                     )
             }
+    }
+
+    fun dismissRecap() {
+        _state.value.recap?.let {
+            app.mnemo.domain.stats.WeeklyRecap
+                .dismiss(it)
+        }
+        _state.value = _state.value.copy(recap = null)
     }
 
     /**
