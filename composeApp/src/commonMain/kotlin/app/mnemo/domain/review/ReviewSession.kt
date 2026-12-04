@@ -35,6 +35,8 @@ class ReviewSession(
     private val cardIds: List<Long>? = null,
     /** When set, only due cards in these states are studied (a Today "layer": review, learning or new). */
     private val states: Set<CardState>? = null,
+    /** When set, the session covers these decks (a study mode) instead of [deckId]. */
+    private val deckIds: List<Long>? = null,
     /**
      * False for a preview (custom study without rescheduling): answers change nothing and log
      * nothing; Again shows the card once more at the end.
@@ -112,7 +114,8 @@ class ReviewSession(
             if (cardIds != null) {
                 cardIds.mapNotNull { graph.cards.byId(it) }.filter { !it.suspended }
             } else {
-                gate(DailyQueue.cards(graph, deckId, now, decks), now)
+                val due = if (deckIds != null) DailyQueue.cards(graph, deckIds, now, decks) else DailyQueue.cards(graph, deckId, now, decks)
+                gate(due, now)
                     .filter { states == null || it.state in states }
             }
         queue.addAll(cards)

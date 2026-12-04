@@ -182,6 +182,7 @@ fun App(
                             TodayScreen(
                                 onReview = { nav.navigate(Route.Review(it)) },
                                 onReviewLayer = { nav.navigate(Route.Review(layer = it)) },
+                                onReviewMode = { id, layer -> nav.navigate(Route.Review(layer = layer, studyMode = id)) },
                                 onAddCards = { nav.navigate(Route.Editor()) },
                                 onDecks = { nav.navigate(Route.Decks) { launchSingleTop = true } },
                                 onWeakSpots = { nav.navigate(Route.Review(weak = true)) },
@@ -233,6 +234,7 @@ fun App(
                                 weak = route.weak,
                                 layer = route.layer,
                                 custom = route.custom,
+                                studyMode = route.studyMode,
                                 onExit = { if (!nav.popBackStack()) goHome() },
                                 onEdit = { nav.navigate(Route.Editor(noteId = it)) },
                                 onSearch = { nav.navigate(Route.Browse()) },

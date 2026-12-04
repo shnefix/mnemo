@@ -64,6 +64,23 @@ object DailyQueue {
         return out
     }
 
+    /**
+     * Today's cards over several decks at once (a study mode): each deck's own queue, due cards
+     * first by due time, then the new cards taking turns between decks. Limits are each deck's.
+     */
+    suspend fun cards(
+        graph: AppGraph,
+        deckIds: List<Long>,
+        now: Long,
+        decks: List<Deck>? = null,
+    ): List<Card> {
+        val all = decks ?: graph.decks.all()
+        val parts = deckIds.map { cards(graph, it, now, all) }
+        val due = parts.flatMap { p -> p.filter { it.state != app.mnemo.domain.model.CardState.New } }.sortedBy { it.due }
+        val new = interleave(parts.map { p -> p.filter { it.state == app.mnemo.domain.model.CardState.New } })
+        return due + new
+    }
+
     /** What [cards] would return, as counts. */
     suspend fun counts(
         graph: AppGraph,
@@ -123,6 +140,12 @@ object DailyQueue {
                 review = minOf(review, reviewLeft),
             )
         }
+
+        /** [counts] summed over several decks (a study mode). */
+        fun counts(deckIds: List<Long>): DueCounts =
+            deckIds.map { counts(it) }.fold(DueCounts(0, 0, 0)) { a, b ->
+                DueCounts(a.new + b.new, a.learning + b.learning, a.review + b.review)
+            }
 
         /** The size of what [newCards] would hand out (same limits, same order of filling). */
         private fun newCount(

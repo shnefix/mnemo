@@ -51,6 +51,11 @@ data class TodayUiState(
     val forecast: List<Int> = emptyList(),
     val weakest: List<ConceptMastery> = emptyList(),
     val totalCards: Int = 0,
+    /** The study mode Today is showing (null = General, every deck). */
+    val mode: app.mnemo.domain.review.StudyMode? = null,
+    val modes: List<app.mnemo.domain.review.StudyMode> = emptyList(),
+    /** Every deck, for picking a mode's decks. */
+    val allDecks: List<Deck> = emptyList(),
 )
 
 @OptIn(FlowPreview::class)
@@ -81,6 +86,21 @@ class TodayViewModel(
         if (shown && stale) refresh()
     }
 
+    fun selectMode(id: Long?) {
+        app.mnemo.domain.review.StudyModes.select(id)
+        refresh()
+    }
+
+    fun saveMode(mode: app.mnemo.domain.review.StudyMode) {
+        val saved = app.mnemo.domain.review.StudyModes.put(mode)
+        selectMode(saved.id)
+    }
+
+    fun deleteMode(id: Long) {
+        app.mnemo.domain.review.StudyModes.delete(id)
+        refresh()
+    }
+
     fun refresh() {
         stale = false
         // A newer refresh makes a running one pointless; overlapping ones fought over the database.
@@ -90,17 +110,20 @@ class TodayViewModel(
                 val now = graph.clock.now()
                 val today = localDate(now)
                 val decks = graph.decks.all()
-                val allIds = decks.map { it.id }
-                // Same queue "Start review" builds for all decks, so the headline matches the session.
+                val mode = app.mnemo.domain.review.StudyModes.current()
+                val modeRoots = mode?.let { app.mnemo.domain.review.StudyModes.roots(it, decks) }
+                val tree = DailyQueue.Tree(decks)
+                val allIds = modeRoots?.flatMap { tree.subtree(it) } ?: decks.map { it.id }
+                // Same queue "Start review" builds, so the headline matches the session.
                 val queue = DailyQueue.snapshot(graph, now, decks)
-                val due = queue.counts(null)
+                val due = if (modeRoots != null) queue.counts(modeRoots) else queue.counts(null)
                 val overview = DeckOverview.load(graph, decks)
                 // Top-level decks only (their numbers include their sub-decks): the built-in decks have
                 // hundreds of small packs, and a tile for each made Today slow to draw. The Decks tab
                 // has the whole tree.
                 val rows =
                     decks
-                        .filter { it.parentId == null }
+                        .filter { if (modeRoots != null) it.id in modeRoots else it.parentId == null }
                         .map { d -> TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), 0) }
                 val daily = graph.reviewLogs.dailyCounts(now - 400 * DAY_MS)
                 val byDate = reviewsByLocalDate(daily)
@@ -147,6 +170,9 @@ class TodayViewModel(
                         forecast = forecast,
                         weakest = weakest,
                         totalCards = graph.cards.countAll().toInt(),
+                        mode = mode,
+                        modes = app.mnemo.domain.review.StudyModes.all(),
+                        allDecks = decks,
                     )
             }
     }

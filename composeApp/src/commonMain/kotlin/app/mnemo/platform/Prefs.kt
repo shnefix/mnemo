@@ -71,6 +71,10 @@ object Prefs {
     const val DAY_START_HOUR = "day.start.hour"
     const val REMINDER_HOUR = "reminder.hour"
 
+    /** Saved study modes (JSON list) and the one the app is in (empty = General). */
+    const val STUDY_MODES = "study.modes"
+    const val STUDY_MODE_CURRENT = "study.mode.current"
+
     /** The note type last used to add cards. */
     const val EDITOR_LAST_TYPE = "editor.last.type"
 

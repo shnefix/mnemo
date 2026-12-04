@@ -16,6 +16,8 @@ sealed interface Route {
         val layer: String? = null,
         /** A custom-study session (`CustomStudy.encode()`). */
         val custom: String? = null,
+        /** Study what is due in a study mode's decks (`StudyMode.id`). */
+        val studyMode: Long? = null,
     ) : Route
 
     @Serializable data class Browse(

@@ -74,6 +74,8 @@ class ReviewViewModel(
     private val layer: String? = null,
     /** A custom-study session ([CustomStudy.encode]) instead of what is due. */
     private val custom: String? = null,
+    /** A study mode ([app.mnemo.domain.review.StudyMode.id]): what is due in its decks. */
+    private val studyMode: Long? = null,
 ) : ViewModel() {
     private val _state = MutableStateFlow(ReviewUiState())
     val state: StateFlow<ReviewUiState> = _state.asStateFlow()
@@ -100,10 +102,18 @@ class ReviewViewModel(
             types = graph.notes.noteTypes().associateBy { it.id }
             val deck = deckId?.let { graph.decks.byId(it) }
             val study = custom?.let { CustomStudy.decode(it) }
+            val mode = app.mnemo.domain.review.StudyModes.byId(studyMode)
             session =
                 when {
                     study != null -> ReviewSession(graph, deckId, CustomStudy.cardIds(graph, deckId, study), reschedule = study.reschedules)
                     weak -> ReviewSession(graph, null, WeakSpots.sessionCards(graph, graph.clock.now()))
+                    mode != null ->
+                        ReviewSession(
+                            graph,
+                            null,
+                            states = layerStates(layer),
+                            deckIds = app.mnemo.domain.review.StudyModes.roots(mode, graph.decks.all()),
+                        )
                     else -> ReviewSession(graph, deckId, states = layerStates(layer))
                 }
             session.load()
@@ -113,6 +123,7 @@ class ReviewViewModel(
                         when {
                             study != null -> (deck?.path ?: "All decks") + " · " + study.title
                             weak -> "Weak spots"
+                            mode != null -> mode.name + (layer?.let { " · $it only" } ?: "")
                             else -> (deck?.path ?: "All decks") + (layer?.let { " · $it only" } ?: "")
                         },
                     previewOnly = !session.reschedule,

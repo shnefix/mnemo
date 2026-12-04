@@ -174,4 +174,29 @@ class DailyQueueTest {
             assertEquals(1L, g.notes.pruneTombstones())
             assertEquals(0L, g.notes.pruneTombstones())
         }
+
+    @Test
+    fun studyModeCoversOnlyItsDecksAndDropsCoveredSubDecks() =
+        runBlocking {
+            val g = graph()
+            EnglishDeck.install(g)
+            val decks = g.decks.all()
+            val root = decks.first { it.name == EnglishDeck.ROOT }
+            val vocab = decks.first { it.name == EnglishDeck.vocabulary.name }
+            val idiom = decks.first { it.name == EnglishDeck.idioms.name }
+            val now = g.clock.now()
+
+            // Root already covers vocabulary, so a mode with both counts the root once.
+            val both = app.mnemo.domain.review.StudyMode(1, "English", listOf(root.id, vocab.id))
+            assertEquals(listOf(root.id), app.mnemo.domain.review.StudyModes.roots(both, decks))
+
+            // Two sibling sections: each keeps its own limit, nothing else comes in.
+            val ids = listOf(vocab.id, idiom.id)
+            val cards = DailyQueue.cards(g, ids, now)
+            assertEquals(5 + 3, cards.size)
+            assertEquals(8, DailyQueue.snapshot(g, now).counts(ids).new)
+            val inMode = ids.flatMap { DailyQueue.Tree(decks).subtree(it) }.toSet()
+            assertTrue(g.cards.deckOfCards(cards.map { it.id }).values.all { it in inMode })
+            assertEquals(8, ReviewSession(g, null, deckIds = ids).load())
+        }
 }

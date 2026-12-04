@@ -72,6 +72,7 @@ fun TodayScreen(
     onWeakSpots: () -> Unit,
     onQuiz: () -> Unit = {},
     onReviewLayer: (String) -> Unit = {},
+    onReviewMode: (mode: Long, layer: String?) -> Unit = { _, _ -> },
 ) {
     val graph = LocalAppGraph.current
     val vm: TodayViewModel = viewModel(key = "today") { TodayViewModel(graph) }
@@ -79,6 +80,24 @@ fun TodayScreen(
     val compact = LocalWindowSize.current == WindowSize.Compact
     val pad = if (compact) 20.dp else 40.dp
     var layer by rememberSaveable { mutableStateOf<String?>(null) }
+    var modeSheet by remember { mutableStateOf(false) }
+    if (modeSheet) {
+        ModeSheet(
+            current = state.mode,
+            modes = state.modes,
+            decks = state.allDecks,
+            onSelect = {
+                vm.selectMode(it)
+                modeSheet = false
+            },
+            onSave = {
+                vm.saveMode(it)
+                modeSheet = false
+            },
+            onDelete = vm::deleteMode,
+            onDismiss = { modeSheet = false },
+        )
+    }
     DisposableEffect(vm) {
         vm.setVisible(true)
         onDispose { vm.setVisible(false) }
@@ -88,7 +107,10 @@ fun TodayScreen(
         Column(Modifier.widthIn(max = 1120.dp).fillMaxWidth()) {
             // On the phone the page starts with the app's name as its heading, top left.
             if (compact) {
-                Text("Mnemo", style = MaterialTheme.typography.displaySmall, color = MnemoColors.text)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Mnemo", style = MaterialTheme.typography.displaySmall, color = MnemoColors.text, modifier = Modifier.weight(1f))
+                    ModeButton(state.mode, onClick = { modeSheet = true })
+                }
                 Spacer(Modifier.height(20.dp))
             } else {
                 Row(verticalAlignment = Alignment.Bottom) {
@@ -97,6 +119,8 @@ fun TodayScreen(
                         Spacer(Modifier.height(2.dp))
                         Text("Today", style = MaterialTheme.typography.displayMedium, color = MnemoColors.text)
                     }
+                    ModeButton(state.mode, onClick = { modeSheet = true })
+                    Spacer(Modifier.width(12.dp))
                     MnemoButton("Add card", onClick = onAddCards, icon = MnemoIcons.Plus, kbd = "A")
                 }
                 Spacer(Modifier.height(20.dp))
@@ -113,7 +137,14 @@ fun TodayScreen(
                     startLabel = "Start review",
                     chosen = layer,
                     onSelect = { layer = it },
-                    onStart = { picked -> if (picked == null) onReview(null) else onReviewLayer(picked) },
+                    onStart = { picked ->
+                        val m = state.mode
+                        when {
+                            m != null -> onReviewMode(m.id, picked)
+                            picked == null -> onReview(null)
+                            else -> onReviewLayer(picked)
+                        }
+                    },
                     modifier = Modifier.weight(2f),
                 )
                 if (!compact) {

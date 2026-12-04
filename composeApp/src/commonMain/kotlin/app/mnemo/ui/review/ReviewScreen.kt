@@ -127,12 +127,15 @@ fun ReviewScreen(
     weak: Boolean = false,
     layer: String? = null,
     custom: String? = null,
+    studyMode: Long? = null,
     onExit: () -> Unit,
     onEdit: (noteId: Long) -> Unit,
     onSearch: () -> Unit = {},
 ) {
     val graph = LocalAppGraph.current
-    val vm: ReviewViewModel = viewModel(key = "review-$deckId-$weak-$layer-$custom") { ReviewViewModel(graph, deckId, weak, layer, custom) }
+    val vm: ReviewViewModel = viewModel(key = "review-$deckId-$weak-$layer-$custom-$studyMode") {
+            ReviewViewModel(graph, deckId, weak, layer, custom, studyMode)
+        }
     var infoCard by remember { mutableStateOf<Long?>(null) }
     val state by vm.state.collectAsState()
     val compact = LocalWindowSize.current == WindowSize.Compact
