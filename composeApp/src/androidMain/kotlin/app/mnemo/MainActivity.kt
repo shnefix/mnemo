@@ -32,6 +32,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         appContext = applicationContext
+        app.mnemo.platform.installCrashLog()
         currentActivity = java.lang.ref.WeakReference(this)
         if (savedInstanceState == null && intent.wantsReview()) reviewRequests++
         val theme = ThemeState.fromPrefs()

@@ -146,7 +146,6 @@ fun DeckListScreen(
     val matches =
         remember(state.rows, query) { searchDecks(state.rows, query) }
 
-    val deleted by vm.deleted.collectAsState()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
             modifier = Modifier.fillMaxSize().widthIn(max = 900.dp),
@@ -246,18 +245,6 @@ fun DeckListScreen(
                     Spacer(Modifier.height(16.dp))
                 }
             }
-        }
-        deleted?.let { entry ->
-            // Undo for a few seconds; after that the deck is still in Settings › Recently deleted.
-            LaunchedEffect(entry) {
-                delay(UNDO_MS)
-                vm.dismissUndo()
-            }
-            UndoBar(
-                text = "Deleted “${entry.deckPath}”",
-                onUndo = vm::undoDelete,
-                modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp),
-            )
         }
     }
 

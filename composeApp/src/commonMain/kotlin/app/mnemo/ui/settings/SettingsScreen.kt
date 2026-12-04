@@ -548,7 +548,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                 row(
                     "auto",
                     "Automatic backups",
-                    "One a day when the app opens",
+                    AutoBackup.lastBackupLabel(graph.clock.now()) + " · one a day, newest ${AutoBackup.KEEP} kept",
                     MnemoIcons.Clock,
                     Layers.amber,
                     if (backups.isEmpty()) "None yet" else "${backups.size}",
@@ -623,6 +623,42 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                                     busy = false
                                     refresh()
                                 }
+                            })
+                        }
+                    }
+                }
+            }
+            SettingsGroup("Problems") {
+                var log by remember { mutableStateOf(app.mnemo.platform.ErrorLog.read()) }
+                val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+                val count = remember(log) { app.mnemo.platform.ErrorLog.count() }
+                row(
+                    "errors",
+                    "Error log",
+                    "Problems the app ran into, to copy and send",
+                    MnemoIcons.Info,
+                    Layers.amber,
+                    if (count == 0) "None" else "$count",
+                    first = true,
+                ) {
+                    if (log.isBlank()) {
+                        Hint("Nothing went wrong so far.")
+                    } else {
+                        Text(
+                            log.takeLast(6_000),
+                            style = MaterialTheme.typography.bodySmall.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace),
+                            color = MnemoColors.text2,
+                            modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp).verticalScroll(rememberScrollState()),
+                        )
+                        Spacer(Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            MnemoButton("Copy", icon = MnemoIcons.Copy, onClick = {
+                                clipboard.setText(androidx.compose.ui.text.AnnotatedString(log))
+                                message = "Error log copied"
+                            })
+                            MnemoButton("Clear", onClick = {
+                                app.mnemo.platform.ErrorLog.clear()
+                                log = ""
                             })
                         }
                     }
@@ -892,9 +928,9 @@ private fun UpdatesSection() {
                 if (u == null) {
                     "You have the latest version."
                 } else {
-                    app.mnemo.platform.Updater
-                        .install(u)
-                    "Installing ${u.versionName}…"
+                    app.mnemo.ui.update.UpdateCenter
+                        .show(u, manual = true)
+                    null
                 }
         }
     })

@@ -36,6 +36,8 @@ class ReminderReceiver : BroadcastReceiver() {
                     ReminderScheduler.notify(appContext, Reminder.messageInMode(due, streak, reviewedToday))
                 }
                 DueWidget.updateAll(appContext)
+                // Days the app is not opened still get their backup.
+                runCatching { app.mnemo.data.io.AutoBackup.runIfDue(graph) }
             } catch (_: Exception) {
                 // A failed count must not stop tomorrow's reminder.
             } finally {

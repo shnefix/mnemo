@@ -17,6 +17,7 @@ import app.mnemo.ui.theme.ThemeState
 import kotlinx.coroutines.runBlocking
 
 fun main() {
+    app.mnemo.platform.installCrashLog()
     val dbPath = System.getenv("MNEMO_DB") ?: (appDataDir() + "/mnemo.db")
     val graph = AppGraph.create(DriverFactory(), dbPath)
     runBlocking { graph.seed() }

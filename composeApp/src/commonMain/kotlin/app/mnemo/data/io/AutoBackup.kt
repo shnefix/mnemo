@@ -22,7 +22,7 @@ import kotlin.time.ExperimentalTime
  */
 object AutoBackup {
     const val DIR = "backups"
-    const val KEEP = 5
+    const val KEEP = 7
     private const val PREFIX = "mnemo-auto-"
     private const val MIN_GAP_MS = 20 * 60 * 60 * 1000L
 
@@ -96,6 +96,19 @@ object AutoBackup {
         stamp(epochMillis).let {
             "${it.substring(6, 8)}.${it.substring(4, 6)}.${it.substring(0, 4)} ${it.substring(9, 11)}:${it.substring(11, 13)}"
         }
+
+    /** "Last backup: today" / "yesterday" / "3 days ago" / "none yet", for Settings. */
+    fun lastBackupLabel(now: Long): String {
+        val newest = list().firstOrNull() ?: return "Last backup: none yet"
+        val then = timestampOf(newest.name)
+        val days = (app.mnemo.domain.stats.localDate(now).toEpochDays() - app.mnemo.domain.stats.localDate(then).toEpochDays()).toLong()
+        return "Last backup: " +
+            when {
+                days <= 0 -> "today"
+                days == 1L -> "yesterday"
+                else -> "$days days ago"
+            }
+    }
 
     /** Epoch millis encoded in a backup file name (0 when unparseable, which counts as "old"). */
     @OptIn(ExperimentalTime::class)

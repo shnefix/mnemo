@@ -116,8 +116,16 @@ class TodayViewModel(
     }
 
     fun deleteMode(id: Long) {
-        app.mnemo.domain.review.StudyModes.delete(id)
+        val modes = app.mnemo.domain.review.StudyModes
+        val gone = modes.byId(id) ?: return
+        val wasCurrent = modes.current()?.id == id
+        modes.delete(id)
         refresh()
+        app.mnemo.ui.components.UndoCenter.offer("Deleted mode “${gone.name}”") {
+            modes.put(gone)
+            if (wasCurrent) modes.select(gone.id)
+            refresh()
+        }
     }
 
     fun refresh() {

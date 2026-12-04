@@ -7,5 +7,8 @@ actual object Updater {
 
     actual suspend fun check(): AppUpdate? = null
 
-    actual suspend fun install(update: AppUpdate): Result<Unit> = Result.failure(UnsupportedOperationException())
+    actual suspend fun install(
+        update: AppUpdate,
+        onProgress: (done: Long, total: Long) -> Unit,
+    ): Result<Unit> = Result.failure(UnsupportedOperationException())
 }

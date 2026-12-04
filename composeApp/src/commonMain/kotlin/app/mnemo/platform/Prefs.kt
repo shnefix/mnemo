@@ -79,6 +79,9 @@ object Prefs {
     const val STUDY_MODE_QUICK = "study.mode.quick"
     const val STUDY_MODE_QUICK_DAY = "study.mode.quick.day"
 
+    /** The update version "Skip this version" was pressed on. */
+    const val UPDATE_SKIPPED = "update.skipped"
+
     /** Reviews a day the Today ring aims for (empty/0 = no goal). */
     const val DAILY_GOAL = "daily.goal"
 

@@ -109,30 +109,19 @@ class DecksViewModel(
         }
     }
 
-    private val _deleted = MutableStateFlow<DeckTrash.Entry?>(null)
-
-    /** The deck just deleted, while its Undo is offered. */
-    val deleted: StateFlow<DeckTrash.Entry?> = _deleted.asStateFlow()
-
     /** Moves the deck (and its sub-decks) to the trash and offers Undo. */
     fun delete(id: Long) {
         viewModelScope.launch {
-            _deleted.value = runCatching { DeckTrash.delete(graph, id) }.getOrNull()
+            val entry = runCatching { DeckTrash.delete(graph, id) }.onFailure { app.mnemo.platform.ErrorLog.record("Delete deck", it) }.getOrNull()
             refresh()
+            // After the Undo goes, the deck is still in Settings › Recently deleted.
+            if (entry != null) {
+                app.mnemo.ui.components.UndoCenter.offer("Deleted “${entry.deckPath.replace("::", " › ")}”") {
+                    DeckTrash.restore(graph, entry)
+                    refresh()
+                }
+            }
         }
-    }
-
-    fun undoDelete() {
-        val entry = _deleted.value ?: return
-        _deleted.value = null
-        viewModelScope.launch {
-            runCatching { DeckTrash.restore(graph, entry) }
-            refresh()
-        }
-    }
-
-    fun dismissUndo() {
-        _deleted.value = null
     }
 
     /** Pauses the deck, or resumes it (moving its reviews later by the time away). */

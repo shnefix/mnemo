@@ -225,7 +225,11 @@ class BrowseViewModel(
     fun resetSelected() {
         viewModelScope.launch {
             val now = graph.clock.now()
-            _state.value.selected.forEach { graph.cards.reset(it, now) }
+            val before = _state.value.selected.mapNotNull { graph.cards.byId(it) }
+            before.forEach { graph.cards.reset(it.id, now) }
+            app.mnemo.ui.components.UndoCenter.offer(if (before.size == 1) "Reset 1 card" else "Reset ${before.size} cards") {
+                before.forEach { graph.cards.save(it) }
+            }
         }
     }
 

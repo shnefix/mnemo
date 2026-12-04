@@ -3,6 +3,7 @@ package app.mnemo
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -77,53 +78,26 @@ fun App(
                 delay(HOUSEKEEPING_DELAY_MS)
                 withContext(Dispatchers.Default) {
                     // Every deck on the knowledge graph, plus the topics of downloaded decks.
-                    runCatching { DeckGraph.sync(graph) }
-                    runCatching { DeckCatalog.onLaunch(graph) }
+                    runCatching { DeckGraph.sync(graph) }.onFailure { app.mnemo.platform.ErrorLog.record("DeckGraph.sync", it) }
+                    runCatching { DeckCatalog.onLaunch(graph) }.onFailure { app.mnemo.platform.ErrorLog.record("DeckCatalog.onLaunch", it) }
                     // Same decks and progress as the other phones on this account.
-                    runCatching { CloudSync.sync(graph) }
+                    runCatching { CloudSync.sync(graph) }.onFailure { app.mnemo.platform.ErrorLog.record("CloudSync.sync", it) }
                     // Daily safety net; never fails the launch.
-                    runCatching { AutoBackup.runIfDue(graph) }
-                    runCatching { graph.notes.pruneTombstones() }
+                    runCatching { AutoBackup.runIfDue(graph) }.onFailure { app.mnemo.platform.ErrorLog.record("AutoBackup.runIfDue", it) }
+                    runCatching { graph.notes.pruneTombstones() }.onFailure { app.mnemo.platform.ErrorLog.record("graph.notes.pruneTombstones", it) }
                 }
                 runCatching { Speech.warmUp() }
             }
-            // A newer version on GitHub: offer it once per launch.
-            var update by remember { mutableStateOf<app.mnemo.platform.AppUpdate?>(null) }
-            var updateError by remember { mutableStateOf<String?>(null) }
-            val updateScope = androidx.compose.runtime.rememberCoroutineScope()
+            // A newer version on GitHub: offer it once per launch (unless that version was skipped).
             LaunchedEffect(Unit) {
                 if (app.mnemo.platform.Updater.supported) {
                     delay(HOUSEKEEPING_DELAY_MS)
-                    update =
-                        app.mnemo.platform.Updater
-                            .check()
+                    app.mnemo.platform.Updater
+                        .check()
+                        ?.let { app.mnemo.ui.update.UpdateCenter.show(it, manual = false) }
                 }
             }
-            update?.let { u ->
-                androidx.compose.material3.AlertDialog(
-                    onDismissRequest = { update = null },
-                    title = { androidx.compose.material3.Text("Update available") },
-                    text = {
-                        androidx.compose.material3.Text(
-                            "Mnemo ${u.versionName} is ready." + (updateError?.let { "\n\n$it" } ?: "") +
-                                (u.notes.takeIf { it.isNotBlank() }?.let { "\n\n$it" } ?: ""),
-                        )
-                    },
-                    confirmButton = {
-                        androidx.compose.material3.TextButton(onClick = {
-                            updateScope.launch {
-                                app.mnemo.platform.Updater
-                                    .install(u)
-                                    .onSuccess { update = null }
-                                    .onFailure { updateError = it.message }
-                            }
-                        }) { androidx.compose.material3.Text("Install") }
-                    },
-                    dismissButton = {
-                        androidx.compose.material3.TextButton(onClick = { update = null }) { androidx.compose.material3.Text("Later") }
-                    },
-                )
-            }
+            app.mnemo.ui.update.UpdateSheetHost()
             if (!checked) return@MnemoTheme
             if (!onboarded) {
                 OnboardingScreen(onDone = { onboarded = true })
@@ -168,6 +142,7 @@ fun App(
                     onCreate = { nav.navigate(Route.Editor()) },
                     onSettings = { nav.navigate(Route.Settings) },
                 ) { padding ->
+                    androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
                     NavHost(
                         navController = nav,
                         startDestination = Route.Today,
@@ -252,6 +227,9 @@ fun App(
                             val route = entry.toRoute<Route.DeckSettings>()
                             DeckSettingsScreen(deckId = route.deckId, onBack = { if (!nav.popBackStack()) goHome() })
                         }
+                    }
+                    // "Undo" after deleting a deck, resetting cards or deleting a mode, on any screen.
+                    app.mnemo.ui.components.UndoHost(Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(padding))
                     }
                 }
             }
