@@ -203,6 +203,7 @@ private fun ModeEditor(
                     label = "Name",
                     placeholder = "Exam week",
                     singleLine = true,
+                    onSubmit = {},
                 )
                 Spacer(Modifier.size(8.dp))
                 Text("Decks", style = MaterialTheme.typography.labelLarge, color = MnemoColors.text2)

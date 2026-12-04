@@ -548,7 +548,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                 row(
                     "auto",
                     "Automatic backups",
-                    AutoBackup.lastBackupLabel(graph.clock.now()) + " · one a day, newest ${AutoBackup.KEEP} kept",
+                    AutoBackup.lastBackupLabel(graph.clock.now()),
                     MnemoIcons.Clock,
                     Layers.amber,
                     if (backups.isEmpty()) "None yet" else "${backups.size}",
@@ -635,7 +635,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                 row(
                     "errors",
                     "Error log",
-                    "Problems the app ran into, to copy and send",
+                    "Crashes and failed tasks",
                     MnemoIcons.Info,
                     Layers.amber,
                     if (count == 0) "None" else "$count",

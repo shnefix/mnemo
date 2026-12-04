@@ -107,7 +107,11 @@ fun TodayScreen(
                 vm.saveMode(it)
                 modeSheet = false
             },
-            onDelete = vm::deleteMode,
+            onDelete = {
+                // Closed, so the Undo bar underneath shows.
+                vm.deleteMode(it)
+                modeSheet = false
+            },
             onDismiss = { modeSheet = false },
         )
     }
@@ -268,7 +272,7 @@ fun TodayScreen(
                                 color = MnemoColors.text,
                                 modifier = Modifier.weight(1f),
                             )
-                            Text("${c.cards} cards", style = MaterialTheme.typography.bodySmall, color = MnemoColors.text2)
+                            Text(if (c.cards == 1) "1 card" else "${c.cards} cards", style = MaterialTheme.typography.bodySmall, color = MnemoColors.text2)
                         }
                         Spacer(Modifier.height(6.dp))
                         MasteryBar(c.mastery)

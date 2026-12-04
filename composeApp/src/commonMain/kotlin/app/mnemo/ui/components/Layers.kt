@@ -134,7 +134,7 @@ fun LayeredHero(
                         color = MnemoColors.onCoral,
                         modifier = Modifier.weight(1f),
                     )
-                    Text("${t.count} cards", style = MaterialTheme.typography.labelLarge, color = MnemoColors.onCoral)
+                    Text(if (t.count == 1) "1 card" else "${t.count} cards", style = MaterialTheme.typography.labelLarge, color = MnemoColors.onCoral)
                     if (on) {
                         Spacer(Modifier.width(10.dp))
                         Box(Modifier.size(22.dp).clip(CircleShape).background(MnemoColors.onCoral), contentAlignment = Alignment.Center) {
@@ -181,7 +181,7 @@ fun LayeredHero(
             )
             Spacer(Modifier.height(12.dp))
             DarkButton(
-                text = if (current == null) startLabel else "Study ${current.count} ${current.id} cards",
+                text = if (current == null) startLabel else "Study ${current.count} ${current.id} " + if (current.count == 1) "card" else "cards",
                 onClick = { onStart(current?.id) },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = count > 0,

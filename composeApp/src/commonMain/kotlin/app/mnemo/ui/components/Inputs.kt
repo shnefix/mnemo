@@ -70,6 +70,8 @@ fun MnemoTextField(
             if (value.text.isEmpty() && placeholder != null) {
                 Text(placeholder, style = MaterialTheme.typography.bodyLarge, color = MnemoColors.text3)
             }
+            val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
+            val focus = androidx.compose.ui.platform.LocalFocusManager.current
             BasicTextField(
                 value = value,
                 onValueChange = onValueChange,
@@ -78,7 +80,13 @@ fun MnemoTextField(
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = MnemoColors.text),
                 cursorBrush = SolidColor(MnemoColors.coral),
                 keyboardOptions = KeyboardOptions(imeAction = if (onSubmit != null) ImeAction.Done else ImeAction.Default),
-                keyboardActions = KeyboardActions(onDone = { onSubmit?.invoke() }),
+                keyboardActions =
+                    KeyboardActions(onDone = {
+                        onSubmit?.invoke()
+                        // Done also puts the keyboard away (it stayed up inside dialogs).
+                        keyboard?.hide()
+                        focus.clearFocus(force = true)
+                    }),
             )
         }
     }
