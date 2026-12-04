@@ -59,6 +59,16 @@
             "sizeKb": 243,
             "file": "decks/ai-engineering.json",
             "image": "covers/ai-engineering.png"
+        },
+        {
+            "id": "polite-english",
+            "name": "Polite English",
+            "description": "Polite requests, opinions, apologies, small talk and work English: what to say, and when.",
+            "version": 1,
+            "notes": 192,
+            "sizeKb": 102,
+            "file": "decks/polite-english.json",
+            "image": "covers/polite-english.png"
         }
     ]
 }

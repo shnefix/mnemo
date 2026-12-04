@@ -1,0 +1,2544 @@
+{
+    "id": "polite-english",
+    "version": 1,
+    "root": "Polite English",
+    "decks": [
+        {
+            "path": "",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "1. Polite Expressions",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "1. Polite Expressions::Set 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "1. Polite Expressions::Set 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "1. Polite Expressions::Set 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "2. Making Requests",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "2. Making Requests::Set 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "2. Making Requests::Set 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "2. Making Requests::Set 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "3. Everyday Conversations",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "3. Everyday Conversations::Set 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "3. Everyday Conversations::Set 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "3. Everyday Conversations::Set 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "4. Expressing Opinions",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "4. Expressing Opinions::Set 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "4. Expressing Opinions::Set 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "4. Expressing Opinions::Set 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "5. Professional English",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "5. Professional English::Set 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "5. Professional English::Set 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "5. Professional English::Set 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "6. Asking Questions",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "6. Asking Questions::Set 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "6. Asking Questions::Set 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "6. Asking Questions::Set 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Apologizing & Responding",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Apologizing & Responding::Set 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Apologizing & Responding::Set 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "7. Apologizing & Responding::Set 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "8. Natural English",
+            "settings": {
+                "newPerDay": 2,
+                "language": "en"
+            }
+        },
+        {
+            "path": "8. Natural English::Set 01",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "8. Natural English::Set 02",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "8. Natural English::Set 03",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        }
+    ],
+    "notes": [
+        {
+            "deck": "1. Polite Expressions::Set 01",
+            "fields": {
+                "Front": "Someone holds the door open for you.\n\n*What do you say?*",
+                "Back": "**Thanks so much!**\n\n💼 More formal: Thank you, that's very kind.\n\n*Small favours get a quick, warm thanks. \"Cheers\" is fine with friends in the UK.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 01",
+            "fields": {
+                "Front": "A colleague helped you a lot with a project.\n\n*What do you say?*",
+                "Back": "**I really appreciate your help with this.**\n\n✗ Too direct: Thanks.\n\n💼 More formal: I'm very grateful for all your support.\n\n*For bigger help, say what you're thankful for. A bare \"thanks\" can sound cold.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 01",
+            "fields": {
+                "Front": "Someone thanks you for a small favour.\n\n*What do you say?*",
+                "Back": "**No problem! / You're welcome.**\n\n💼 More formal: My pleasure.\n\n*\"No worries\" is casual. \"My pleasure\" sounds warm and is good with customers.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 01",
+            "fields": {
+                "Front": "Someone thanks you for a big favour.\n\n*What do you say?*",
+                "Back": "**I'm glad I could help.**\n\n✗ Too direct: No problem.\n\n💼 More formal: It was my pleasure. Let me know if you need anything else.\n\n*For big favours, show you were happy to help, not that it was \"nothing\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 01",
+            "fields": {
+                "Front": "You need to pass someone in a narrow space.\n\n*What do you say?*",
+                "Back": "**Excuse me, sorry.**\n\n✗ Too direct: Move.\n\n*\"Excuse me\" asks for space. Adding \"sorry\" makes it softer in British English.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 01",
+            "fields": {
+                "Front": "You want a stranger's attention to ask something.\n\n*What do you say?*",
+                "Back": "**Excuse me, could I ask you something?**\n\n✗ Too direct: Hey! / Hello, you!\n\n💼 More formal: Excuse me, sorry to bother you.\n\n*Start with \"Excuse me\" before any question to a stranger.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 01",
+            "fields": {
+                "Front": "You bump into someone by accident.\n\n*What do you say?*",
+                "Back": "**Oh, sorry!**\n\n💼 More formal: I do apologise.\n\n*Quick accidents need a quick \"sorry\". \"I apologise\" sounds too formal here.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 01",
+            "fields": {
+                "Front": "You didn't hear what someone said.\n\n*What do you say?*",
+                "Back": "**Sorry? / Sorry, what was that?**\n\n✗ Too direct: What?\n\n💼 More formal: I'm sorry, could you repeat that?\n\n*\"What?\" sounds rude. \"Pardon?\" is polite but a bit old-fashioned.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 01",
+            "fields": {
+                "Front": "You accept an offer of coffee.\n\n*What do you say?*",
+                "Back": "**Yes, please. That would be lovely.**\n\n✗ Too direct: Yes.\n\n💼 More formal: That would be great, thank you.\n\n*Always add \"please\" when you accept. A bare \"yes\" sounds abrupt.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 01",
+            "fields": {
+                "Front": "You refuse an offer of food.\n\n*What do you say?*",
+                "Back": "**No, thanks. I'm fine.**\n\n✗ Too direct: No.\n\n💼 More formal: That's very kind, but I'll pass, thank you.\n\n*Add \"thanks\" to a \"no\". You can give a short reason if you want: \"I've just eaten.\"*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 02",
+            "fields": {
+                "Front": "You want to interrupt someone politely.\n\n*What do you say?*",
+                "Back": "**Sorry to interrupt, but…**\n\n✗ Too direct: Wait, listen.\n\n💼 More formal: Excuse me for interrupting, but…\n\n*Say sorry first, then make your point short.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 02",
+            "fields": {
+                "Front": "Someone gives you a compliment.\n\n*What do you say?*",
+                "Back": "**Thank you! That's nice of you to say.**\n\n✗ Too direct: No, it's not good.\n\n💼 More formal: Thank you, I appreciate that.\n\n*Accept compliments with thanks. Rejecting them can sound awkward.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 02",
+            "fields": {
+                "Front": "You want to leave a group for a moment.\n\n*What do you say?*",
+                "Back": "**Excuse me for a moment.**\n\n✗ Too direct: I go now.\n\n💼 More formal: Would you excuse me for a moment?\n\n*Use this before you leave a table, a meeting or a conversation.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 02",
+            "fields": {
+                "Front": "Someone sneezes.\n\n*What do you say?*",
+                "Back": "**Bless you!**\n\n*This is the normal, friendly reply in English-speaking countries.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 02",
+            "fields": {
+                "Front": "You enter someone's office.\n\n*What do you say?*",
+                "Back": "**Sorry to bother you — do you have a minute?**\n\n✗ Too direct: I need you.\n\n💼 More formal: Is now a good time?\n\n*Check that they're free before you start talking.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 02",
+            "fields": {
+                "Front": "You want to thank someone for their time.\n\n*What do you say?*",
+                "Back": "**Thanks for your time.**\n\n💼 More formal: Thank you for taking the time to meet with me.\n\n*Good at the end of a meeting, a call or an interview.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 02",
+            "fields": {
+                "Front": "You thank someone in advance in an email.\n\n*What do you say?*",
+                "Back": "**Thanks in advance for your help.**\n\n✗ Too direct: You must help me.\n\n💼 More formal: I'd appreciate your help with this.\n\n*\"Thanks in advance\" is common but can feel pushy. \"I'd appreciate…\" is softer.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 02",
+            "fields": {
+                "Front": "You receive a gift.\n\n*What do you say?*",
+                "Back": "**Oh, thank you! You shouldn't have!**\n\n💼 More formal: Thank you so much, this is very thoughtful.\n\n*\"You shouldn't have\" is a polite, happy reaction, not a complaint.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 02",
+            "fields": {
+                "Front": "Someone offers to help and you don't need it.\n\n*What do you say?*",
+                "Back": "**That's kind of you, but I'm fine, thanks.**\n\n✗ Too direct: No, I don't need you.\n\n💼 More formal: Thanks for offering, but I've got it covered.\n\n*Thank them for the offer even when you say no.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 02",
+            "fields": {
+                "Front": "You want to say thanks to a group.\n\n*What do you say?*",
+                "Back": "**Thanks, everyone!**\n\n💼 More formal: I'd like to thank you all for…\n\n*In speeches and emails, \"I'd like to thank…\" sounds professional.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 03",
+            "fields": {
+                "Front": "Someone lets you go first.\n\n*What do you say?*",
+                "Back": "**Oh, thank you!**\n\n💼 More formal: After you. / Thank you, that's kind.\n\n*If you want them to go first, say \"After you\" or \"Go ahead\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 03",
+            "fields": {
+                "Front": "You ask someone to wait.\n\n*What do you say?*",
+                "Back": "**Just a moment, please.**\n\n✗ Too direct: Wait.\n\n💼 More formal: Would you mind waiting a moment?\n\n*\"Wait\" alone is a command. Add \"just a moment\" or \"please\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 03",
+            "fields": {
+                "Front": "Someone apologises for something small.\n\n*What do you say?*",
+                "Back": "**Don't worry about it!**\n\n💼 More formal: That's quite all right.\n\n*Show it's not a problem. \"No worries\" is very common and friendly.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "1. Polite Expressions::Set 03",
+            "fields": {
+                "Front": "You want to say goodbye after help in a shop.\n\n*What do you say?*",
+                "Back": "**Thanks for your help. Have a nice day!**\n\n*A thank-you plus a good wish is the usual friendly ending.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "polite-expressions"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 01",
+            "fields": {
+                "Front": "You want a friend to pass the salt.\n\n*What do you say?*",
+                "Back": "**Could you pass the salt, please?**\n\n✗ Too direct: Give me the salt.\n\n*\"Could you…, please?\" is the safest polite request for everyday things.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 01",
+            "fields": {
+                "Front": "You need help from a colleague.\n\n*What do you say?*",
+                "Back": "**Could you give me a hand with this?**\n\n✗ Too direct: Help me.\n\n💼 More formal: Would you be able to help me with this?\n\n*\"Give me a hand\" is friendly. \"Would you be able to…\" is more formal.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 01",
+            "fields": {
+                "Front": "You want to borrow a pen.\n\n*What do you say?*",
+                "Back": "**Can I borrow your pen for a second?**\n\n✗ Too direct: Give me your pen.\n\n💼 More formal: Would you mind if I borrowed your pen?\n\n*\"Can I…?\" is fine with friends. \"Would you mind if I…?\" is extra polite.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 01",
+            "fields": {
+                "Front": "You ask a big favour.\n\n*What do you say?*",
+                "Back": "**I hate to ask, but could you possibly…?**\n\n✗ Too direct: You need to do this for me.\n\n💼 More formal: I was wondering if you could possibly…\n\n*For big favours, show you know it's a lot to ask.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 01",
+            "fields": {
+                "Front": "You want a document by Friday.\n\n*What do you say?*",
+                "Back": "**Could you send it to me by Friday?**\n\n✗ Too direct: Send it by Friday.\n\n💼 More formal: Would it be possible to have it by Friday?\n\n*A deadline still needs a question form to sound polite.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 01",
+            "fields": {
+                "Front": "You order coffee in a café.\n\n*What do you say?*",
+                "Back": "**Could I have a latte, please?**\n\n✗ Too direct: I want a latte.\n\n💼 More formal: I'd like a latte, please.\n\n*\"I want\" sounds childish or rude. \"Could I have…\" or \"I'd like…\" are normal.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 01",
+            "fields": {
+                "Front": "You want someone to speak more slowly.\n\n*What do you say?*",
+                "Back": "**Could you speak a bit more slowly, please?**\n\n✗ Too direct: Speak slowly.\n\n💼 More formal: Would you mind speaking a little more slowly?\n\n*\"A bit\" and \"a little\" make a request softer.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 01",
+            "fields": {
+                "Front": "You want someone to close the window.\n\n*What do you say?*",
+                "Back": "**Would you mind closing the window?**\n\n✗ Too direct: Close the window.\n\n*After \"Would you mind\", use the -ing form. Answer \"No, not at all\" to say yes.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 01",
+            "fields": {
+                "Front": "You ask for directions.\n\n*What do you say?*",
+                "Back": "**Excuse me, could you tell me how to get to the station?**\n\n✗ Too direct: Where is the station?\n\n*Indirect questions (\"Could you tell me…?\") sound more polite to strangers.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 01",
+            "fields": {
+                "Front": "You want to change a meeting time.\n\n*What do you say?*",
+                "Back": "**Would it be OK to move our meeting to 3?**\n\n✗ Too direct: Change the meeting to 3.\n\n💼 More formal: Would it be possible to reschedule for 3 pm?\n\n*Ask; don't announce. It lets the other person agree.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 02",
+            "fields": {
+                "Front": "You want someone to check your work.\n\n*What do you say?*",
+                "Back": "**Could you take a quick look at this when you have a moment?**\n\n✗ Too direct: Check this.\n\n💼 More formal: When you have a moment, could you review this?\n\n*\"When you have a moment\" shows respect for their time.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 02",
+            "fields": {
+                "Front": "You need something urgently.\n\n*What do you say?*",
+                "Back": "**Sorry to rush you, but could I have this today?**\n\n✗ Too direct: I need this now.\n\n💼 More formal: I'm afraid this is quite urgent — could you prioritise it?\n\n*Explain the urgency and apologise for the pressure.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 02",
+            "fields": {
+                "Front": "You ask for a discount.\n\n*What do you say?*",
+                "Back": "**Is there any chance of a discount?**\n\n✗ Too direct: Give me a discount.\n\n💼 More formal: Is there any flexibility on the price?\n\n*\"Is there any chance…\" is a light, polite way to ask for something unlikely.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 02",
+            "fields": {
+                "Front": "You ask someone to turn down music.\n\n*What do you say?*",
+                "Back": "**Sorry, would you mind turning the music down a bit?**\n\n✗ Too direct: Turn it down.\n\n*Start with \"sorry\" to soften a complaint.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 02",
+            "fields": {
+                "Front": "You ask for a favour by email.\n\n*What do you say?*",
+                "Back": "**I was wondering if you could help me with something.**\n\n✗ Too direct: I need you to help me.\n\n💼 More formal: I'd be grateful if you could…\n\n*\"I was wondering if…\" is very polite and common in emails.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 02",
+            "fields": {
+                "Front": "You want to ask for a lift home.\n\n*What do you say?*",
+                "Back": "**Would you mind giving me a lift home?**\n\n✗ Too direct: Drive me home.\n\n*Use \"would you mind\" when the favour costs them time or effort.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 02",
+            "fields": {
+                "Front": "You want to join someone's table.\n\n*What do you say?*",
+                "Back": "**Is this seat free?**\n\n✗ Too direct: I sit here.\n\n💼 More formal: Do you mind if I sit here?\n\n*Ask before you sit. \"Is anyone sitting here?\" also works.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 02",
+            "fields": {
+                "Front": "You need someone to repeat a number.\n\n*What do you say?*",
+                "Back": "**Sorry, could you say that number again?**\n\n✗ Too direct: Again.\n\n💼 More formal: Could you repeat that number, please?\n\n*\"Sorry\" + \"could you\" is quick and polite.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 02",
+            "fields": {
+                "Front": "You ask a waiter for the bill.\n\n*What do you say?*",
+                "Back": "**Could we have the bill, please?**\n\n✗ Too direct: Bill!\n\n💼 More formal: Could we get the check, please? (US)\n\n*Make eye contact or raise a hand a little. Don't shout or snap fingers.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 02",
+            "fields": {
+                "Front": "You ask a stranger to take a photo.\n\n*What do you say?*",
+                "Back": "**Excuse me, would you mind taking a photo of us?**\n\n✗ Too direct: Take our photo.\n\n*Thank them after: \"Thanks so much!\"*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 03",
+            "fields": {
+                "Front": "You want to ask for someone's opinion.\n\n*What do you say?*",
+                "Back": "**What do you think about this?**\n\n💼 More formal: I'd value your opinion on this.\n\n*Asking for opinions makes people feel respected.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 03",
+            "fields": {
+                "Front": "You want to ask for more time.\n\n*What do you say?*",
+                "Back": "**Would it be OK if I sent it tomorrow instead?**\n\n✗ Too direct: I can't do it today.\n\n💼 More formal: Would it be possible to have an extra day?\n\n*Offer a new time instead of only saying no.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 03",
+            "fields": {
+                "Front": "You accept someone's request.\n\n*What do you say?*",
+                "Back": "**Sure, no problem!**\n\n✗ Too direct: OK.\n\n💼 More formal: Of course, I'd be happy to.\n\n*\"Sure\" and \"Of course\" sound willing. A flat \"OK\" can sound reluctant.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "2. Making Requests::Set 03",
+            "fields": {
+                "Front": "You refuse a request politely.\n\n*What do you say?*",
+                "Back": "**I'm sorry, I'm afraid I can't this time.**\n\n✗ Too direct: No.\n\n💼 More formal: Unfortunately, I won't be able to.\n\n*\"I'm afraid\" softens bad news. You can offer another option.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "requests"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 01",
+            "fields": {
+                "Front": "You meet a friend in the morning.\n\n*What do you say?*",
+                "Back": "**Hi! How are you doing?**\n\n✗ Sounds awkward: Hello. What is your condition?\n\n💼 More formal: Good morning. How are you?\n\n*\"How are you?\" is a greeting, not a real question. Answer short.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 01",
+            "fields": {
+                "Front": "Someone asks \"How are you?\"\n\n*What do you say?*",
+                "Back": "**I'm good, thanks. And you?**\n\n✗ Sounds awkward: I am fine. (and stop)\n\n💼 More formal: Very well, thank you. And yourself?\n\n*Always ask back: \"And you?\" — otherwise it sounds cold.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 01",
+            "fields": {
+                "Front": "You meet someone new.\n\n*What do you say?*",
+                "Back": "**Nice to meet you. I'm Ana.**\n\n✗ Sounds awkward: My name is Ana. (only)\n\n💼 More formal: It's a pleasure to meet you.\n\n*Say your name and \"nice to meet you\". Shake hands in formal settings.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 01",
+            "fields": {
+                "Front": "You end a first meeting.\n\n*What do you say?*",
+                "Back": "**It was lovely to meet you.**\n\n✗ Sounds awkward: Bye.\n\n💼 More formal: It was a pleasure meeting you.\n\n*Use \"meet\" at the start and \"meeting/to meet you\" at the end.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 01",
+            "fields": {
+                "Front": "You see a neighbour you know a little.\n\n*What do you say?*",
+                "Back": "**Morning! Lovely day, isn't it?**\n\n*The weather is the safest small talk. Short and friendly is enough.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 01",
+            "fields": {
+                "Front": "You want to start small talk at a party.\n\n*What do you say?*",
+                "Back": "**So, how do you know Sam?**\n\n✗ Sounds awkward: What is your job and age?\n\n*Ask about the shared connection. Avoid age, money, weight and religion.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 01",
+            "fields": {
+                "Front": "You ask about someone's weekend.\n\n*What do you say?*",
+                "Back": "**Did you do anything nice at the weekend?**\n\n✗ Sounds awkward: What did you do?\n\n💼 More formal: How was your weekend?\n\n*\"Anything nice\" sounds friendly and easy to answer.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 01",
+            "fields": {
+                "Front": "Someone asks about your weekend.\n\n*What do you say?*",
+                "Back": "**It was nice, thanks — pretty relaxing. How about yours?**\n\n✗ Sounds awkward: Good.\n\n*Give a little detail and ask back to keep the talk going.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 01",
+            "fields": {
+                "Front": "You want to introduce two people.\n\n*What do you say?*",
+                "Back": "**Ana, this is Tom. Tom works with me.**\n\n💼 More formal: Ana, I'd like you to meet Tom.\n\n*Add one detail about each person to help them start talking.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 01",
+            "fields": {
+                "Front": "You forgot someone's name.\n\n*What do you say?*",
+                "Back": "**I'm so sorry, I've forgotten your name.**\n\n✗ Sounds awkward: What's your name again? (blunt)\n\n💼 More formal: Sorry, could you remind me of your name?\n\n*It happens to everyone. Saying sorry makes it fine.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 02",
+            "fields": {
+                "Front": "You want to end a conversation politely.\n\n*What do you say?*",
+                "Back": "**Anyway, I should get going. It was great to see you!**\n\n✗ Sounds awkward: I go now. Bye.\n\n💼 More formal: I'm afraid I need to head off. Lovely talking to you.\n\n*Use \"anyway\" as a signal, give a reason, then a warm goodbye.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 02",
+            "fields": {
+                "Front": "You want to leave a party.\n\n*What do you say?*",
+                "Back": "**I'm going to head off. Thanks for having me!**\n\n✗ Sounds awkward: I leave.\n\n💼 More formal: Thank you for a lovely evening.\n\n*Thank the host before you leave.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 02",
+            "fields": {
+                "Front": "You see an old friend after a long time.\n\n*What do you say?*",
+                "Back": "**Long time no see! How have you been?**\n\n💼 More formal: It's been ages! How are things?\n\n*\"How have you been?\" asks about the whole time since you met.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 02",
+            "fields": {
+                "Front": "Someone says they are busy.\n\n*What do you say?*",
+                "Back": "**Sounds like a busy week! Hope it calms down soon.**\n\n✗ Sounds awkward: OK.\n\n*Show interest or sympathy with a short comment.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 02",
+            "fields": {
+                "Front": "Someone shares good news.\n\n*What do you say?*",
+                "Back": "**That's fantastic! Congratulations!**\n\n✗ Sounds awkward: OK, good.\n\n💼 More formal: Congratulations, that's wonderful news.\n\n*Show real excitement. A flat \"good\" sounds uninterested.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 02",
+            "fields": {
+                "Front": "Someone shares bad news.\n\n*What do you say?*",
+                "Back": "**Oh no, I'm so sorry to hear that.**\n\n✗ Sounds awkward: That's bad.\n\n💼 More formal: I'm very sorry to hear that.\n\n*Show sympathy first. Don't jump straight to advice.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 02",
+            "fields": {
+                "Front": "You want to keep a conversation going.\n\n*What do you say?*",
+                "Back": "**Oh really? How did that happen?**\n\n✗ Sounds awkward: OK.\n\n*Short follow-up questions show you're listening.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 02",
+            "fields": {
+                "Front": "You meet a colleague in the lift.\n\n*What do you say?*",
+                "Back": "**Hi! Busy day?**\n\n*A quick question is enough. You don't need a long talk.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 02",
+            "fields": {
+                "Front": "You want to say goodbye to a colleague on Friday.\n\n*What do you say?*",
+                "Back": "**Have a good weekend!**\n\n💼 More formal: Enjoy your weekend.\n\n*Reply \"You too!\" if they say it first.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 02",
+            "fields": {
+                "Front": "You leave a friend after coffee.\n\n*What do you say?*",
+                "Back": "**Great catching up! Let's do this again soon.**\n\n✗ Sounds awkward: Bye.\n\n*\"Catch up\" means talk about news since you last met.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 03",
+            "fields": {
+                "Front": "You introduce yourself at work.\n\n*What do you say?*",
+                "Back": "**Hi, I'm Ana — I've just joined the design team.**\n\n✗ Sounds awkward: I am Ana. I am new.\n\n💼 More formal: Hello, I'm Ana. I've recently joined as a designer.\n\n*Say your name, your team or role, and smile.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 03",
+            "fields": {
+                "Front": "Someone asks \"What do you do?\"\n\n*What do you say?*",
+                "Back": "**I work in marketing — I look after social media.**\n\n✗ Sounds awkward: I am marketing.\n\n💼 More formal: I'm a marketing specialist at…\n\n*They mean your job. Give the field and one simple detail.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 03",
+            "fields": {
+                "Front": "Someone says \"See you later\".\n\n*What do you say?*",
+                "Back": "**See you!**\n\n*\"See you later\" is often just goodbye, even if you won't meet again today.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "3. Everyday Conversations::Set 03",
+            "fields": {
+                "Front": "You call a friend on the phone.\n\n*What do you say?*",
+                "Back": "**Hi, it's Ana! Is now a good time?**\n\n💼 More formal: Hello, it's Ana here. Do you have a moment?\n\n*Say who you are and check they can talk.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "conversation"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 01",
+            "fields": {
+                "Front": "You want to share your opinion.\n\n*What do you say?*",
+                "Back": "**I think we should wait.**\n\n✗ Too blunt: We must wait.\n\n💼 More formal: In my opinion, it would be better to wait.\n\n*\"I think\" makes it clear it's your view, not a fact.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 01",
+            "fields": {
+                "Front": "You want to give a gentle opinion.\n\n*What do you say?*",
+                "Back": "**I'm not sure, but maybe we could try another way?**\n\n✗ Too blunt: Your way is wrong.\n\n💼 More formal: Perhaps we could consider another approach?\n\n*\"Maybe\", \"perhaps\" and questions soften your opinion.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 01",
+            "fields": {
+                "Front": "You agree completely.\n\n*What do you say?*",
+                "Back": "**Absolutely! / I totally agree.**\n\n💼 More formal: I completely agree with you.\n\n*Strong agreement words: absolutely, exactly, definitely.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 01",
+            "fields": {
+                "Front": "You agree partly.\n\n*What do you say?*",
+                "Back": "**I see what you mean, but…**\n\n💼 More formal: I agree up to a point, but…\n\n*Show you understood before you add your different view.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 01",
+            "fields": {
+                "Front": "You disagree politely.\n\n*What do you say?*",
+                "Back": "**I'm not sure I agree. What about…?**\n\n✗ Too blunt: You're wrong.\n\n💼 More formal: I see your point, but I have a different view.\n\n*Never say \"You're wrong\". Talk about the idea, not the person.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 01",
+            "fields": {
+                "Front": "You strongly disagree in a meeting.\n\n*What do you say?*",
+                "Back": "**I'm afraid I can't agree with that.**\n\n✗ Too blunt: That's a bad idea.\n\n💼 More formal: With respect, I see it differently.\n\n*\"I'm afraid\" and \"with respect\" keep strong disagreement polite.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 01",
+            "fields": {
+                "Front": "You disagree with a friend about a film.\n\n*What do you say?*",
+                "Back": "**Really? I didn't love it, to be honest.**\n\n✗ Too blunt: That film was stupid.\n\n*\"To be honest\" warns that your opinion is different. Keep it about you.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 01",
+            "fields": {
+                "Front": "You want to ask someone's opinion.\n\n*What do you say?*",
+                "Back": "**What's your take on this?**\n\n💼 More formal: What are your thoughts on this?\n\n*\"Take\" is casual. \"Thoughts\" works everywhere.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 01",
+            "fields": {
+                "Front": "You are not sure what you think.\n\n*What do you say?*",
+                "Back": "**I'm not sure yet. I need to think about it.**\n\n✗ Too blunt: I don't know.\n\n💼 More formal: I'd like a bit more time to consider it.\n\n*This sounds thoughtful, not unsure or lazy.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 01",
+            "fields": {
+                "Front": "You want to say something is a bad idea.\n\n*What do you say?*",
+                "Back": "**I'm not sure that's the best idea.**\n\n✗ Too blunt: That's a terrible idea.\n\n💼 More formal: I have some concerns about this.\n\n*Understatement (\"not the best\") is very common in polite English.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 02",
+            "fields": {
+                "Front": "You want to criticise work kindly.\n\n*What do you say?*",
+                "Back": "**This is a good start. Maybe we could make the intro shorter?**\n\n✗ Too blunt: The intro is bad.\n\n💼 More formal: Overall it's strong. One thing to consider is…\n\n*Say something positive first, then give a clear suggestion.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 02",
+            "fields": {
+                "Front": "You want to say you prefer something.\n\n*What do you say?*",
+                "Back": "**I'd rather go on Saturday, if that's OK.**\n\n✗ Too blunt: I want Saturday.\n\n💼 More formal: I'd prefer Saturday, if possible.\n\n*\"I'd rather\" and \"I'd prefer\" are softer than \"I want\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 02",
+            "fields": {
+                "Front": "You want to challenge an idea.\n\n*What do you say?*",
+                "Back": "**That's interesting — have we thought about the cost?**\n\n✗ Too blunt: That won't work.\n\n💼 More formal: Could we look at the budget side of this?\n\n*A question challenges an idea without attacking it.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 02",
+            "fields": {
+                "Front": "You want to agree with a small doubt.\n\n*What do you say?*",
+                "Back": "**That makes sense, although I'm a bit worried about time.**\n\n💼 More formal: That's a fair point. My only concern is timing.\n\n*\"Although\" or \"my only concern\" adds a doubt politely.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 02",
+            "fields": {
+                "Front": "You want to show you understand another view.\n\n*What do you say?*",
+                "Back": "**I can see why you'd think that.**\n\n💼 More formal: I understand where you're coming from.\n\n*Say this before you disagree. People listen more.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 02",
+            "fields": {
+                "Front": "You change your mind.\n\n*What do you say?*",
+                "Back": "**Actually, you're right. I hadn't thought of that.**\n\n💼 More formal: That's a good point — I've changed my mind.\n\n*Admitting it sounds confident, not weak.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 02",
+            "fields": {
+                "Front": "Someone says something you think is false.\n\n*What do you say?*",
+                "Back": "**Are you sure? I read that it's the opposite.**\n\n✗ Too blunt: That's not true.\n\n💼 More formal: I may be wrong, but I understood it differently.\n\n*\"I may be wrong, but…\" keeps the talk friendly.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 02",
+            "fields": {
+                "Front": "You want to give a recommendation.\n\n*What do you say?*",
+                "Back": "**If I were you, I'd talk to her first.**\n\n✗ Too blunt: Talk to her.\n\n💼 More formal: It might be worth talking to her first.\n\n*\"If I were you\" and \"it might be worth\" give advice gently.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 02",
+            "fields": {
+                "Front": "You want to stay neutral.\n\n*What do you say?*",
+                "Back": "**I can see both sides, really.**\n\n💼 More formal: There are good arguments on both sides.\n\n*Useful when you don't want to take a side.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 02",
+            "fields": {
+                "Front": "You are asked if you like someone's idea and you don't.\n\n*What do you say?*",
+                "Back": "**It's an interesting idea. Could we look at a few other options too?**\n\n✗ Too blunt: I don't like it.\n\n*\"Interesting\" + suggestion is a soft way to say no.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 03",
+            "fields": {
+                "Front": "You want to make your point stronger.\n\n*What do you say?*",
+                "Back": "**I really believe this would help.**\n\n💼 More formal: I'm convinced this is the right approach.\n\n*Use \"really believe\" or \"convinced\" for confidence without aggression.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "4. Expressing Opinions::Set 03",
+            "fields": {
+                "Front": "You want to end a disagreement nicely.\n\n*What do you say?*",
+                "Back": "**Let's agree to disagree.**\n\n💼 More formal: We may have to agree to disagree on this one.\n\n*Use this to finish an argument in a friendly way.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "opinions"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 01",
+            "fields": {
+                "Front": "You start a meeting.\n\n*What do you say?*",
+                "Back": "**Shall we get started?**\n\n✗ Too direct: Start now.\n\n💼 More formal: Thanks for coming, everyone. Let's begin.\n\n*\"Shall we…?\" invites people instead of ordering them.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 01",
+            "fields": {
+                "Front": "You want to add a point in a meeting.\n\n*What do you say?*",
+                "Back": "**Could I just add something here?**\n\n✗ Too direct: Stop, I want to talk.\n\n💼 More formal: If I may, I'd like to add a point.\n\n*Ask before you speak when someone else is talking.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 01",
+            "fields": {
+                "Front": "You didn't finish a task on time.\n\n*What do you say?*",
+                "Back": "**Sorry, I'm running a bit behind on this.**\n\n✗ Too direct: It's not done.\n\n💼 More formal: Apologies for the delay — I'll have it to you by Thursday.\n\n*Admit it, then give a new date.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 01",
+            "fields": {
+                "Front": "You need a colleague to do something.\n\n*What do you say?*",
+                "Back": "**Could you take care of the slides?**\n\n✗ Too direct: Do the slides.\n\n💼 More formal: Would you be able to prepare the slides?\n\n*Requests at work should still be questions.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 01",
+            "fields": {
+                "Front": "You want to follow up on an email with no reply.\n\n*What do you say?*",
+                "Back": "**Just following up on my email from Monday.**\n\n✗ Too direct: Why didn't you reply?\n\n💼 More formal: I wanted to follow up on my previous message.\n\n*\"Just following up\" is polite and doesn't blame.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 01",
+            "fields": {
+                "Front": "You start a work email to someone you know.\n\n*What do you say?*",
+                "Back": "**Hi Tom, hope you're well.**\n\n✗ Too direct: Tom,\n\n💼 More formal: Dear Tom, I hope this email finds you well.\n\n*\"Hope you're well\" is a friendly, common opening.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 01",
+            "fields": {
+                "Front": "You end a work email.\n\n*What do you say?*",
+                "Back": "**Let me know if you have any questions. Best, Ana**\n\n💼 More formal: Please don't hesitate to contact me. Kind regards, Ana\n\n*\"Best\" and \"Kind regards\" are safe sign-offs.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 01",
+            "fields": {
+                "Front": "You attach a file in an email.\n\n*What do you say?*",
+                "Back": "**Please find the report attached.**\n\n✗ Too direct: Here.\n\n💼 More formal: I've attached the report for your review.\n\n*\"I've attached…\" sounds more modern than \"Please find attached\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 01",
+            "fields": {
+                "Front": "You need to say no to extra work.\n\n*What do you say?*",
+                "Back": "**I'd love to help, but I'm fully booked this week.**\n\n✗ Too direct: No, I'm busy.\n\n💼 More formal: Unfortunately I don't have the capacity right now.\n\n*Show willingness, then give a reason.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 01",
+            "fields": {
+                "Front": "You want someone's feedback.\n\n*What do you say?*",
+                "Back": "**I'd love your feedback on this.**\n\n✗ Too direct: Tell me what's wrong.\n\n💼 More formal: I'd appreciate any feedback you have.\n\n*Invites honest comments in a positive way.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 02",
+            "fields": {
+                "Front": "You disagree with your manager.\n\n*What do you say?*",
+                "Back": "**I see your point. Could I suggest another option?**\n\n✗ Too direct: You're wrong.\n\n💼 More formal: I understand the reasoning, but I have a concern.\n\n*Respect the person and offer a solution, not just a no.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 02",
+            "fields": {
+                "Front": "You want to end a meeting.\n\n*What do you say?*",
+                "Back": "**I think that's everything. Thanks, everyone!**\n\n✗ Too direct: We're done.\n\n💼 More formal: Let's wrap up here. Thanks for your time.\n\n*\"Wrap up\" means finish. Thank people for their time.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 02",
+            "fields": {
+                "Front": "You didn't understand a task.\n\n*What do you say?*",
+                "Back": "**Just to check — do you want the full report or a summary?**\n\n✗ Too direct: I don't understand.\n\n💼 More formal: Could you clarify what you need exactly?\n\n*Asking to check shows care, not weakness.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 02",
+            "fields": {
+                "Front": "You need to delegate a task.\n\n*What do you say?*",
+                "Back": "**Would you be able to take this on?**\n\n✗ Too direct: You do this.\n\n💼 More formal: Could I ask you to handle this?\n\n*\"Take on\" = accept a task or responsibility.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 02",
+            "fields": {
+                "Front": "You need to give bad news to a client.\n\n*What do you say?*",
+                "Back": "**I'm afraid there's been a delay.**\n\n✗ Too direct: It's late.\n\n💼 More formal: Unfortunately, we've experienced a delay.\n\n*\"I'm afraid\" and \"unfortunately\" prepare the listener.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 02",
+            "fields": {
+                "Front": "You want to suggest an idea.\n\n*What do you say?*",
+                "Back": "**What if we tried a shorter version?**\n\n✗ Too direct: Do it shorter.\n\n💼 More formal: Might I suggest a shorter version?\n\n*\"What if we…?\" sounds open and collaborative.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 02",
+            "fields": {
+                "Front": "You are late for a meeting.\n\n*What do you say?*",
+                "Back": "**Sorry I'm late — thanks for waiting.**\n\n💼 More formal: Apologies for the delay.\n\n*Say sorry briefly. Don't give a long story.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 02",
+            "fields": {
+                "Front": "You need to leave a meeting early.\n\n*What do you say?*",
+                "Back": "**Sorry, I need to leave at 3 — I have another call.**\n\n✗ Too direct: I go at 3.\n\n💼 More formal: I'll need to leave a little early, I'm afraid.\n\n*Say it at the start of the meeting, not when you stand up.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 02",
+            "fields": {
+                "Front": "You want to keep the meeting on topic.\n\n*What do you say?*",
+                "Back": "**Maybe we can come back to that later?**\n\n✗ Too direct: That's off topic.\n\n💼 More formal: Let's park that for now and come back to it.\n\n*\"Park it\" = put it aside for later.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 02",
+            "fields": {
+                "Front": "You want a quick call with a colleague.\n\n*What do you say?*",
+                "Back": "**Do you have five minutes for a quick call?**\n\n✗ Too direct: Call me.\n\n💼 More formal: Would you be free for a brief call today?\n\n*Say how long it will take.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 03",
+            "fields": {
+                "Front": "You thank a colleague in public.\n\n*What do you say?*",
+                "Back": "**Big thanks to Maria for all her hard work.**\n\n💼 More formal: I'd like to thank Maria for her excellent work.\n\n*Public thanks motivates people. Be specific.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 03",
+            "fields": {
+                "Front": "You ask for a deadline extension.\n\n*What do you say?*",
+                "Back": "**Would it be OK to have until Monday?**\n\n✗ Too direct: I can't finish.\n\n💼 More formal: Would it be possible to extend the deadline to Monday?\n\n*Ask early and suggest a new date.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 03",
+            "fields": {
+                "Front": "You chase a colleague for a task.\n\n*What do you say?*",
+                "Back": "**Just checking in on the report — how's it going?**\n\n✗ Too direct: Where is the report?\n\n💼 More formal: Could you give me an update on the report?\n\n*\"Checking in\" sounds friendly, not like pressure.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 03",
+            "fields": {
+                "Front": "You want to say you made a mistake at work.\n\n*What do you say?*",
+                "Back": "**That was my mistake. I'll fix it today.**\n\n✗ Too direct: It's not my fault.\n\n💼 More formal: I take responsibility for that error and will correct it.\n\n*Owning a mistake builds trust. Add what you'll do.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "5. Professional English::Set 03",
+            "fields": {
+                "Front": "You answer the phone at work.\n\n*What do you say?*",
+                "Back": "**Hello, Ana speaking. How can I help?**\n\n✗ Too direct: Yes?\n\n💼 More formal: Good morning, Ana Silva speaking.\n\n*Say your name so the caller knows who they're talking to.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "professional"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 01",
+            "fields": {
+                "Front": "You didn't understand something.\n\n*What do you say?*",
+                "Back": "**Sorry, I didn't quite catch that.**\n\n✗ Too blunt: What?\n\n💼 More formal: I'm sorry, I didn't quite follow.\n\n*\"Catch\" = hear. \"Follow\" = understand.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 01",
+            "fields": {
+                "Front": "You want someone to explain again.\n\n*What do you say?*",
+                "Back": "**Could you explain that again?**\n\n✗ Too blunt: I don't get it.\n\n💼 More formal: Would you mind going over that again?\n\n*\"Go over\" = explain or check again.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 01",
+            "fields": {
+                "Front": "You want to check you understood.\n\n*What do you say?*",
+                "Back": "**So, if I understand correctly, we meet at 10?**\n\n💼 More formal: Just to confirm, the meeting is at 10?\n\n*Repeat the key point to check — it avoids mistakes.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 01",
+            "fields": {
+                "Front": "You want to know what a word means.\n\n*What do you say?*",
+                "Back": "**Sorry, what does \"ASAP\" mean?**\n\n💼 More formal: Could you tell me what that term means?\n\n*It's fine to ask. Most people are happy to explain.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 01",
+            "fields": {
+                "Front": "You want to ask a personal question.\n\n*What do you say?*",
+                "Back": "**Do you mind if I ask where you're from?**\n\n✗ Too blunt: Where are you from? (to a stranger, abruptly)\n\n💼 More formal: May I ask…?\n\n*\"Do you mind if I ask…\" softens personal questions.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 01",
+            "fields": {
+                "Front": "You want to ask the time.\n\n*What do you say?*",
+                "Back": "**Excuse me, do you know what time it is?**\n\n✗ Too blunt: What time is it? (to a stranger)\n\n*Indirect questions sound more polite to strangers.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 01",
+            "fields": {
+                "Front": "You want to ask the price.\n\n*What do you say?*",
+                "Back": "**Could you tell me how much this is?**\n\n✗ Too blunt: How much?\n\n*In indirect questions the word order changes: \"how much this is\", not \"is this\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 01",
+            "fields": {
+                "Front": "You want to show interest.\n\n*What do you say?*",
+                "Back": "**Oh really? Tell me more!**\n\n✗ Too blunt: OK.\n\n💼 More formal: That sounds interesting — how did it go?\n\n*Short reactions and follow-up questions keep the talk going.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 01",
+            "fields": {
+                "Front": "You want to ask for more detail.\n\n*What do you say?*",
+                "Back": "**What do you mean by that?**\n\n💼 More formal: Could you be more specific?\n\n*Use a friendly tone. Said sharply, \"What do you mean?\" can sound like a challenge.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 01",
+            "fields": {
+                "Front": "You want to ask for an example.\n\n*What do you say?*",
+                "Back": "**Could you give me an example?**\n\n💼 More formal: Would you mind giving an example?\n\n*Examples help you understand without asking \"What?\" again.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 02",
+            "fields": {
+                "Front": "You want to ask for spelling.\n\n*What do you say?*",
+                "Back": "**Sorry, how do you spell that?**\n\n💼 More formal: Could you spell that for me, please?\n\n*Very common with names and emails.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 02",
+            "fields": {
+                "Front": "You missed part of the instructions.\n\n*What do you say?*",
+                "Back": "**Sorry, could you say the last part again?**\n\n✗ Too blunt: Repeat everything.\n\n💼 More formal: Sorry, I missed the last part — could you repeat it?\n\n*Be specific about what you missed.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 02",
+            "fields": {
+                "Front": "You want to check you can do something.\n\n*What do you say?*",
+                "Back": "**Is it OK if I open the window?**\n\n✗ Too blunt: I open the window.\n\n💼 More formal: Would it be all right if I opened the window?\n\n*Ask before acting in someone else's space.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 02",
+            "fields": {
+                "Front": "You want to ask someone's opinion politely.\n\n*What do you say?*",
+                "Back": "**How do you feel about the new plan?**\n\n💼 More formal: What's your view on the new plan?\n\n*Open questions get longer, more honest answers.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 02",
+            "fields": {
+                "Front": "You want to show you're listening.\n\n*What do you say?*",
+                "Back": "**Right. / I see. / Really?**\n\n✗ Too blunt: (silence)\n\n*Small listening noises tell the speaker you're with them.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 02",
+            "fields": {
+                "Front": "You want to ask what someone said in a noisy place.\n\n*What do you say?*",
+                "Back": "**Sorry, it's a bit loud — what did you say?**\n\n✗ Too blunt: What?\n\n*Give the reason (noise) so it doesn't sound like you weren't listening.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 02",
+            "fields": {
+                "Front": "You want to ask if someone is free.\n\n*What do you say?*",
+                "Back": "**Are you free on Thursday?**\n\n💼 More formal: Would Thursday work for you?\n\n*\"Would X work for you?\" is perfect for planning at work.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 02",
+            "fields": {
+                "Front": "You want to ask how something works.\n\n*What do you say?*",
+                "Back": "**Could you show me how this works?**\n\n💼 More formal: Would you mind walking me through it?\n\n*\"Walk me through\" = explain step by step.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 02",
+            "fields": {
+                "Front": "You want to ask if you're right.\n\n*What do you say?*",
+                "Back": "**Am I right in thinking the shop closes at 6?**\n\n💼 More formal: Correct me if I'm wrong, but…\n\n*Polite ways to check a fact you're not sure about.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 02",
+            "fields": {
+                "Front": "You want to ask a question in a meeting.\n\n*What do you say?*",
+                "Back": "**Could I ask a quick question?**\n\n✗ Too blunt: Question!\n\n💼 More formal: I have a question, if I may.\n\n*Wait for a pause and ask first.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 03",
+            "fields": {
+                "Front": "You want to ask why without sounding rude.\n\n*What do you say?*",
+                "Back": "**Could I ask why?**\n\n✗ Too blunt: Why?\n\n💼 More formal: Could you help me understand why?\n\n*A bare \"Why?\" can sound like you're challenging someone.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 03",
+            "fields": {
+                "Front": "You are asked if you understand but you don't.\n\n*What do you say?*",
+                "Back": "**Not completely — could you go over the second part?**\n\n✗ Too blunt: Yes. (when it's not true)\n\n*It's better to say so than to pretend. People appreciate honesty.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "6. Asking Questions::Set 03",
+            "fields": {
+                "Front": "You want to ask how someone is after a hard time.\n\n*What do you say?*",
+                "Back": "**How are you feeling now?**\n\n💼 More formal: How are you holding up?\n\n*\"Holding up\" asks how someone copes with something difficult.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "questions"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 01",
+            "fields": {
+                "Front": "You are a few minutes late meeting a friend.\n\n*What do you say?*",
+                "Back": "**Sorry I'm late!**\n\n*For small things, a quick, honest sorry is enough.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 01",
+            "fields": {
+                "Front": "You are very late for something important.\n\n*What do you say?*",
+                "Back": "**I'm so sorry I'm late. The train was cancelled.**\n\n✗ Sounds cold: Sorry. (and nothing else)\n\n💼 More formal: I sincerely apologise for being late.\n\n*For bigger problems, give a short reason and a stronger sorry.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 01",
+            "fields": {
+                "Front": "You forgot a friend's birthday.\n\n*What do you say?*",
+                "Back": "**I'm so sorry I forgot your birthday! Can I take you out for lunch?**\n\n*A good apology: say sorry, take responsibility, offer to make it right.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 01",
+            "fields": {
+                "Front": "You made a mistake in a work email.\n\n*What do you say?*",
+                "Back": "**Apologies for the mistake in my last email. Here's the right version.**\n\n💼 More formal: Please accept my apologies for the error.\n\n*Correct it fast and keep it short.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 01",
+            "fields": {
+                "Front": "Someone apologises and it's no problem.\n\n*What do you say?*",
+                "Back": "**No worries at all!**\n\n💼 More formal: That's perfectly fine.\n\n*Show the matter is closed. Don't make them feel worse.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 01",
+            "fields": {
+                "Front": "Someone apologises but you are still a bit upset.\n\n*What do you say?*",
+                "Back": "**Thanks for saying sorry. I appreciate it.**\n\n✗ Sounds cold: It's fine. (when it isn't)\n\n💼 More formal: Thank you for the apology.\n\n*Accept the apology without pretending nothing happened.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 01",
+            "fields": {
+                "Front": "You misunderstood someone.\n\n*What do you say?*",
+                "Back": "**Oh, sorry — I misunderstood. You meant Friday, not Thursday.**\n\n💼 More formal: My apologies, I misunderstood.\n\n*Name the misunderstanding so it's clear for both of you.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 01",
+            "fields": {
+                "Front": "Someone misunderstood you.\n\n*What do you say?*",
+                "Back": "**Sorry, I wasn't very clear. What I meant was…**\n\n✗ Sounds cold: You didn't understand me.\n\n💼 More formal: Let me clarify what I meant.\n\n*Take the blame for being unclear, even if it was them.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 01",
+            "fields": {
+                "Front": "You said something that upset someone.\n\n*What do you say?*",
+                "Back": "**I'm sorry. I didn't mean it like that.**\n\n✗ Sounds cold: You're too sensitive.\n\n💼 More formal: I apologise — that came out wrong.\n\n*\"That came out wrong\" = I said it badly, not what I meant.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 01",
+            "fields": {
+                "Front": "You need to complain about bad service.\n\n*What do you say?*",
+                "Back": "**I'm sorry, but I think there's a problem with my order.**\n\n✗ Sounds cold: This is wrong. Fix it.\n\n💼 More formal: I'm afraid there seems to be a problem with my order.\n\n*\"I'm afraid there seems to be…\" is a soft, effective complaint.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 02",
+            "fields": {
+                "Front": "A customer complains to you.\n\n*What do you say?*",
+                "Back": "**I'm really sorry about that. Let me sort it out.**\n\n✗ Sounds cold: Not my problem.\n\n💼 More formal: I apologise for the inconvenience. I'll fix this right away.\n\n*Say sorry, then act. \"Sort it out\" = fix it.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 02",
+            "fields": {
+                "Front": "You can't come to an event.\n\n*What do you say?*",
+                "Back": "**I'm so sorry, but I can't make it on Saturday.**\n\n✗ Sounds cold: I'm not coming.\n\n💼 More formal: Unfortunately I'm unable to attend.\n\n*\"Make it\" = be able to come.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 02",
+            "fields": {
+                "Front": "You cancel plans at the last minute.\n\n*What do you say?*",
+                "Back": "**I'm really sorry to cancel so late. Can we reschedule?**\n\n✗ Sounds cold: Can't come today.\n\n💼 More formal: My apologies for the short notice.\n\n*Offer another time to show you still care.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 02",
+            "fields": {
+                "Front": "You interrupt someone by mistake.\n\n*What do you say?*",
+                "Back": "**Sorry, go ahead.**\n\n💼 More formal: Sorry, please continue.\n\n*Let them finish first.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 02",
+            "fields": {
+                "Front": "You call a wrong number.\n\n*What do you say?*",
+                "Back": "**Oh, sorry — wrong number.**\n\n✗ Sounds cold: (hang up)\n\n💼 More formal: My apologies, I've dialled the wrong number.\n\n*Say sorry before you hang up.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 02",
+            "fields": {
+                "Front": "You step on someone's foot.\n\n*What do you say?*",
+                "Back": "**Oh, I'm so sorry! Are you OK?**\n\n*Ask if they're OK after an accident.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 02",
+            "fields": {
+                "Front": "You keep someone waiting.\n\n*What do you say?*",
+                "Back": "**Sorry to keep you waiting.**\n\n💼 More formal: Thank you for your patience.\n\n*\"Thank you for your patience\" turns an apology into thanks.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 02",
+            "fields": {
+                "Front": "You want to apologise for a strong reaction.\n\n*What do you say?*",
+                "Back": "**Sorry I snapped earlier. I was stressed.**\n\n💼 More formal: I apologise for my reaction earlier.\n\n*\"Snap\" = speak angrily. Name what you did.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 02",
+            "fields": {
+                "Front": "Someone apologises for a big mistake.\n\n*What do you say?*",
+                "Back": "**It's OK — these things happen.**\n\n💼 More formal: I understand. Let's focus on fixing it.\n\n*Accept and move the conversation forward.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 02",
+            "fields": {
+                "Front": "You want to say sorry for someone's loss.\n\n*What do you say?*",
+                "Back": "**I'm so sorry for your loss.**\n\n💼 More formal: Please accept my condolences.\n\n*This is the standard kind phrase when someone has died.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 03",
+            "fields": {
+                "Front": "You are not sure if you offended someone.\n\n*What do you say?*",
+                "Back": "**I hope I didn't upset you earlier.**\n\n💼 More formal: I hope my comment didn't come across badly.\n\n*Checking shows you care about the relationship.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 03",
+            "fields": {
+                "Front": "You want to explain a misunderstanding.\n\n*What do you say?*",
+                "Back": "**I think there's been a bit of a mix-up.**\n\n✗ Sounds cold: You made a mistake.\n\n💼 More formal: There seems to have been a misunderstanding.\n\n*\"Mix-up\" blames nobody. Very useful word.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 03",
+            "fields": {
+                "Front": "Someone says sorry for bothering you.\n\n*What do you say?*",
+                "Back": "**Not at all! What can I do for you?**\n\n💼 More formal: No trouble at all.\n\n*Make them feel welcome.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "7. Apologizing & Responding::Set 03",
+            "fields": {
+                "Front": "You need to say sorry for not replying.\n\n*What do you say?*",
+                "Back": "**Sorry for the slow reply!**\n\n💼 More formal: Apologies for the delay in getting back to you.\n\n*Common at the start of an email reply.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "apologies"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 01",
+            "fields": {
+                "Front": "You want to say you understand.\n\n*What do you say?*",
+                "Back": "**Got it. / Makes sense.**\n\n✗ Sounds robotic: I have understood.\n\n💼 More formal: Understood.\n\n*Short replies sound natural. \"I have understood\" is not used.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 01",
+            "fields": {
+                "Front": "You want to say you agree to a plan.\n\n*What do you say?*",
+                "Back": "**Sounds good! / Works for me.**\n\n✗ Sounds robotic: I accept your proposal.\n\n💼 More formal: That works for me.\n\n*\"Sounds good\" is the most common natural reply.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 01",
+            "fields": {
+                "Front": "You want to say you're happy.\n\n*What do you say?*",
+                "Back": "**I'm really pleased. / I'm so happy!**\n\n✗ Sounds robotic: I am very happy for this.\n\n💼 More formal: I'm delighted.\n\n*\"Happy about/for\", not \"happy for this\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 01",
+            "fields": {
+                "Front": "You want to say you're busy.\n\n*What do you say?*",
+                "Back": "**I'm a bit swamped right now.**\n\n✗ Sounds robotic: I am very occupied.\n\n💼 More formal: I'm quite busy at the moment.\n\n*\"Occupied\" is for seats and toilets, not people's schedules.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 01",
+            "fields": {
+                "Front": "You want to say goodbye at work.\n\n*What do you say?*",
+                "Back": "**See you tomorrow!**\n\n✗ Sounds robotic: Goodbye, I am going home now.\n\n💼 More formal: Have a good evening.\n\n*Natural goodbyes are short and often mention the next time.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 01",
+            "fields": {
+                "Front": "You want to say you'll do something.\n\n*What do you say?*",
+                "Back": "**I'll do it later. / I'll take care of it.**\n\n✗ Sounds robotic: I will make it later.\n\n💼 More formal: I'll handle it.\n\n*Use \"I'll\" (contraction). \"I will\" sounds very strong or formal.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 01",
+            "fields": {
+                "Front": "You agree with someone's negative comment.\n\n*What do you say?*",
+                "Back": "**Me neither. / Neither do I.**\n\n✗ Sounds robotic: Me too. (for a negative)\n\n*\"I don't like it.\" → \"Me neither\", not \"Me too\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 01",
+            "fields": {
+                "Front": "You want to say something doesn't matter.\n\n*What do you say?*",
+                "Back": "**It doesn't matter. / Never mind.**\n\n✗ Sounds robotic: It's not important for me.\n\n💼 More formal: It's not a problem.\n\n*\"Never mind\" also means \"forget what I said\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 01",
+            "fields": {
+                "Front": "You want to ask how someone's day was.\n\n*What do you say?*",
+                "Back": "**How was your day?**\n\n✗ Sounds robotic: How did you pass your day?\n\n*\"Pass the day\" is a translation. Native speakers say \"How was your day?\"*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 01",
+            "fields": {
+                "Front": "You want to say you're coming.\n\n*What do you say?*",
+                "Back": "**I'm on my way!**\n\n✗ Sounds robotic: I am coming now in the way.\n\n💼 More formal: I'll be there shortly.\n\n*\"On my way\" = travelling to you now.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 02",
+            "fields": {
+                "Front": "You want to say you're tired.\n\n*What do you say?*",
+                "Back": "**I'm exhausted. / I'm worn out.**\n\n✗ Sounds robotic: I am very tired-ed.\n\n💼 More formal: I'm quite tired.\n\n*\"Exhausted\" and \"worn out\" mean very tired. Don't add \"very\" to \"exhausted\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 02",
+            "fields": {
+                "Front": "You want to ask someone to wait a moment.\n\n*What do you say?*",
+                "Back": "**Hang on a sec.**\n\n✗ Sounds robotic: Please wait one second time.\n\n💼 More formal: Just a moment, please.\n\n*\"Hang on\" and \"one sec\" are very common in casual speech.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 02",
+            "fields": {
+                "Front": "You want to say you made a decision.\n\n*What do you say?*",
+                "Back": "**I've decided to go.**\n\n✗ Sounds robotic: I took the decision to go.\n\n💼 More formal: I've made the decision to go.\n\n*In English you \"make\" a decision (UK sometimes \"take\", but \"make\" is safest).*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 02",
+            "fields": {
+                "Front": "You want to say you'd like something.\n\n*What do you say?*",
+                "Back": "**I'd love a coffee.**\n\n✗ Sounds robotic: I would like to have a coffee please thank you.\n\n💼 More formal: I'd like a coffee, please.\n\n*Contractions (\"I'd\") sound more natural than \"I would\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 02",
+            "fields": {
+                "Front": "You want to start a sentence naturally.\n\n*What do you say?*",
+                "Back": "**So, … / Well, … / Actually, …**\n\n✗ Sounds robotic: Firstly, I want to say that…\n\n💼 More formal: To begin with, …\n\n*Small words like \"so\", \"well\", \"actually\" make speech flow.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 02",
+            "fields": {
+                "Front": "You want to say \"it's possible\".\n\n*What do you say?*",
+                "Back": "**Maybe. / Could be.**\n\n✗ Sounds robotic: It is a possibility that yes.\n\n💼 More formal: It's possible.\n\n*Short answers are fine and natural in conversation.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 02",
+            "fields": {
+                "Front": "You want to say someone is right.\n\n*What do you say?*",
+                "Back": "**Fair enough. / Good point.**\n\n✗ Sounds robotic: Your affirmation is correct.\n\n💼 More formal: That's a fair point.\n\n*\"Fair enough\" accepts what someone said, even if you're not excited.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 02",
+            "fields": {
+                "Front": "You want to say \"I don't know\".\n\n*What do you say?*",
+                "Back": "**I'm not sure. / No idea, sorry.**\n\n✗ Sounds robotic: I don't know. (flat)\n\n💼 More formal: I'm afraid I don't know.\n\n*\"I'm not sure\" sounds softer than \"I don't know\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 02",
+            "fields": {
+                "Front": "You want to ask someone to come in.\n\n*What do you say?*",
+                "Back": "**Come on in!**\n\n✗ Sounds robotic: You can enter.\n\n💼 More formal: Please come in.\n\n*\"Enter\" is for signs and forms. People say \"come in\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 02",
+            "fields": {
+                "Front": "You want to offer help naturally.\n\n*What do you say?*",
+                "Back": "**Want a hand?**\n\n✗ Sounds robotic: Do you need my help?\n\n💼 More formal: Can I help you with that?\n\n*\"Want a hand?\" is short, friendly and common.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 03",
+            "fields": {
+                "Front": "You want to describe a nice place.\n\n*What do you say?*",
+                "Back": "**It's really nice there. / It's lovely.**\n\n✗ Sounds robotic: It's a very beautiful place where it's nice.\n\n💼 More formal: It's a beautiful spot.\n\n*Keep it simple. One good adjective is better than many.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 03",
+            "fields": {
+                "Front": "You want to say you're interested.\n\n*What do you say?*",
+                "Back": "**I'm interested in photography.**\n\n✗ Sounds robotic: I'm interesting in photography.\n\n💼 More formal: I have a keen interest in photography.\n\n*Interested = how you feel. Interesting = what causes the feeling.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 03",
+            "fields": {
+                "Front": "You want to react to surprising news.\n\n*What do you say?*",
+                "Back": "**No way! / Really?**\n\n✗ Sounds robotic: This is very surprising information.\n\n💼 More formal: That's quite a surprise.\n\n*Short reactions sound natural and show emotion.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 03",
+            "fields": {
+                "Front": "You want to say you have to leave.\n\n*What do you say?*",
+                "Back": "**I'd better go.**\n\n✗ Sounds robotic: I must to go.\n\n💼 More formal: I'm afraid I have to leave.\n\n*\"I'd better\" is natural. Never \"must to\".*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 03",
+            "fields": {
+                "Front": "You finish a casual message to a friend.\n\n*What do you say?*",
+                "Back": "**Speak soon! / Take care!**\n\n✗ Sounds robotic: Best regards, Ana\n\n*Formal sign-offs in friendly messages sound cold or strange.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        },
+        {
+            "deck": "8. Natural English::Set 03",
+            "fields": {
+                "Front": "You want to say \"of course\" naturally.\n\n*What do you say?*",
+                "Back": "**Sure! / Of course!**\n\n✗ Sounds robotic: Obviously.\n\n💼 More formal: Certainly.\n\n*\"Obviously\" can sound like the question was stupid.*"
+            },
+            "tags": [
+                "english",
+                "polite",
+                "natural"
+            ]
+        }
+    ]
+}

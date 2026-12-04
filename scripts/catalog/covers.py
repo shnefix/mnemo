@@ -12,6 +12,7 @@ COVERS = {  # id: (label, top colour, bottom colour)
     "german-a1": ("A1", "#22c55e", "#15803d"),
     "ai": ("AI", "#6366f1", "#3730a3"),
     "ai-engineering": ("AIE", "#0ea5e9", "#0f4c81"),
+    "polite-english": ("Hi", "#ec4899", "#9d174d"),
 }
 S = 256
 

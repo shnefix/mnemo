@@ -17,6 +17,7 @@ import app.mnemo.data.seed.EnglishB2Deck
 import app.mnemo.data.seed.EnglishDeck
 import app.mnemo.data.seed.GermanA0Deck
 import app.mnemo.data.seed.GermanA1Deck
+import app.mnemo.data.seed.PoliteEnglishDeck
 import app.mnemo.data.seed.SeedMedia
 import app.mnemo.di.AppGraph
 import kotlinx.coroutines.runBlocking
@@ -88,6 +89,12 @@ class CatalogExportTest {
                 AiEngineeringBook.VERSION,
                 "Question cards on Chip Huyen's book AI Engineering, one sub-deck per chapter.",
             ) { AiEngineeringBook.install(it) },
+            Source(
+                "polite-english",
+                PoliteEnglishDeck.ROOT,
+                PoliteEnglishDeck.VERSION,
+                "Polite requests, opinions, apologies, small talk and work English: what to say, and when.",
+            ) { PoliteEnglishDeck.install(it) },
         )
 
     private val pretty =
