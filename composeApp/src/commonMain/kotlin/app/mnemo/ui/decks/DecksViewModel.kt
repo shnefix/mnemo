@@ -135,6 +135,18 @@ class DecksViewModel(
         _deleted.value = null
     }
 
+    /** Pauses the deck, or resumes it (moving its reviews later by the time away). */
+    fun togglePause(deck: app.mnemo.domain.model.Deck) {
+        viewModelScope.launch {
+            if (deck.settings.pausedAt != null) {
+                app.mnemo.domain.review.DeckPause.resume(graph, deck)
+            } else {
+                app.mnemo.domain.review.DeckPause.pause(graph, deck)
+            }
+            refresh()
+        }
+    }
+
     fun updateSettings(
         id: Long,
         settings: DeckSettings,

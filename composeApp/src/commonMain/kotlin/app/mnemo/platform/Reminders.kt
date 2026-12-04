@@ -7,8 +7,8 @@ expect object ReminderScheduler {
     /** False where the app cannot post a notification when it is not running. */
     val supported: Boolean
 
-    /** Arms the next reminder for [hour] (local time), or cancels it when null. Safe to call repeatedly. */
-    fun sync(hour: Int?)
+    /** Arms the next reminder at the soonest of [hours] (local time), or cancels it when empty. Safe to call repeatedly. */
+    fun sync(hours: List<Int>)
 }
 
 /**

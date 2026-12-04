@@ -170,8 +170,10 @@ object DailyQueue {
     }
 
     internal class Tree(
-        all: List<Deck>,
+        everything: List<Deck>,
     ) {
+        // A paused deck and everything under it hand out nothing.
+        private val all = DeckPause.pausedIds(everything).let { off -> everything.filterNot { it.id in off } }
         val byId = all.associateBy { it.id }
         val children: Map<Long?, List<Deck>> =
             all.groupBy { it.parentId }.mapValues { (_, v) -> v.sortedBy { it.name.lowercase() } }

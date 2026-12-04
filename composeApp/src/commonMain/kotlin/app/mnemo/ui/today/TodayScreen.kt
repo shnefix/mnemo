@@ -1,7 +1,9 @@
 package app.mnemo.ui.today
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -81,6 +83,17 @@ fun TodayScreen(
     val pad = if (compact) 20.dp else 40.dp
     var layer by rememberSaveable { mutableStateOf<String?>(null) }
     var modeSheet by remember { mutableStateOf(false) }
+    var goalDialog by remember { mutableStateOf(false) }
+    if (goalDialog) {
+        GoalDialog(
+            current = state.dailyGoal,
+            onPick = {
+                vm.setDailyGoal(it)
+                goalDialog = false
+            },
+            onDismiss = { goalDialog = false },
+        )
+    }
     if (modeSheet) {
         ModeSheet(
             current = state.mode,
@@ -149,7 +162,7 @@ fun TodayScreen(
                 )
                 if (!compact) {
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        StreakPanel(state)
+                        StreakPanel(state, onGoal = { goalDialog = true })
                         Panel(padding = PaddingValues(18.dp)) {
                             StatLine(
                                 "True retention",
@@ -164,7 +177,7 @@ fun TodayScreen(
             }
             if (compact) {
                 Spacer(Modifier.height(12.dp))
-                StreakPanel(state)
+                StreakPanel(state, onGoal = { goalDialog = true })
             }
             Spacer(Modifier.height(24.dp))
 
@@ -177,6 +190,11 @@ fun TodayScreen(
                 Spacer(Modifier.height(24.dp))
             }
 
+            state.slipping?.let { s ->
+                SlippingBanner(s, onFocus = { vm.focusDeck(s.deck) })
+                Spacer(Modifier.height(24.dp))
+            }
+
             // Decks
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("Decks", style = MaterialTheme.typography.headlineMedium, color = MnemoColors.text, modifier = Modifier.weight(1f))
@@ -184,7 +202,7 @@ fun TodayScreen(
             }
             Spacer(Modifier.height(12.dp))
             if (compact) {
-                DeckStrip(state.decks, pad, onOpen = { onReview(it) }, onAll = onDecks)
+                DeckStrip(state.decks, pad, onOpen = { onReview(it) }, onAll = onDecks, onFocus = { vm.focusDeck(it) })
             } else {
                 Panel(padding = PaddingValues(0.dp)) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp)) {
@@ -288,7 +306,10 @@ fun TodayScreen(
 }
 
 @Composable
-private fun StreakPanel(state: TodayUiState) {
+private fun StreakPanel(
+    state: TodayUiState,
+    onGoal: () -> Unit,
+) {
     Panel(color = MnemoColors.surface2, radius = 24.dp, padding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(32.dp).clip(CircleShape).background(MnemoColors.lime), contentAlignment = Alignment.Center) {
@@ -309,6 +330,8 @@ private fun StreakPanel(state: TodayUiState) {
                 color = MnemoColors.text2,
                 maxLines = 1,
             )
+            Spacer(Modifier.width(10.dp))
+            GoalRing(state.reviewedToday, state.dailyGoal, onGoal)
         }
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -389,12 +412,14 @@ private fun StreakPanel(state: TodayUiState) {
 }
 
 /** Phone decks: a swipeable strip of small tiles, then an "All decks" tile. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun DeckStrip(
     decks: List<TodayDeck>,
     sidePad: androidx.compose.ui.unit.Dp,
     onOpen: (Long) -> Unit,
     onAll: () -> Unit,
+    onFocus: (app.mnemo.domain.model.Deck) -> Unit,
 ) {
     val bleed = with(androidx.compose.ui.platform.LocalDensity.current) { sidePad.roundToPx() }
     // Runs edge to edge: the screen's side padding becomes the strip's own content padding.
@@ -414,7 +439,8 @@ private fun DeckStrip(
                     .height(92.dp)
                     .clip(RoundedCornerShape(20.dp))
                     .background(MnemoColors.surface2)
-                    .clickable(role = Role.Button) { onOpen(d.deck.id) }
+                    // Long-press: study only this deck for the rest of today.
+                    .combinedClickable(role = Role.Button, onLongClick = { onFocus(d.deck) }) { onOpen(d.deck.id) }
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.SpaceBetween,
             ) {
@@ -571,4 +597,103 @@ private fun QuizBanner(onQuiz: () -> Unit) {
         )
     }
     Spacer(Modifier.height(16.dp))
+}
+
+/** Today's reviews against the daily goal; tap to set or change the goal. */
+@Composable
+private fun GoalRing(
+    done: Int,
+    goal: Int?,
+    onClick: () -> Unit,
+) {
+    val ring = MnemoColors.lime
+    val track = MnemoColors.outline
+    Box(
+        Modifier.size(40.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        androidx.compose.foundation.Canvas(Modifier.size(36.dp)) {
+            val stroke =
+                androidx.compose.ui.graphics.drawscope
+                    .Stroke(width = 4.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+            drawArc(track, 0f, 360f, false, style = stroke)
+            if (goal != null) drawArc(ring, -90f, 360f * (done.toFloat() / goal).coerceIn(0f, 1f), false, style = stroke)
+        }
+        if (goal == null) {
+            Icon(MnemoIcons.Target, contentDescription = "Set a daily goal", tint = MnemoColors.text2, modifier = Modifier.size(16.dp))
+        } else {
+            Text(
+                if (done >= goal) "✓" else "$done",
+                style = MaterialTheme.typography.labelSmall,
+                color = MnemoColors.text,
+                maxLines = 1,
+            )
+        }
+    }
+}
+
+@Composable
+private fun GoalDialog(
+    current: Int?,
+    onPick: (Int?) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    androidx.compose.material3.AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = MnemoColors.surface2,
+        title = { Text("Daily goal", color = MnemoColors.text) },
+        text = {
+            Column {
+                Text(
+                    "Reviews a day. The ring on Today fills up as you go.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MnemoColors.text2,
+                )
+                Spacer(Modifier.height(8.dp))
+                (listOf<Int?>(null) + listOf(20, 50, 100, 150, 200)).forEach { g ->
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).clickable { onPick(g) }.padding(vertical = 12.dp, horizontal = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            g?.let { "$it reviews" } ?: "No goal",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MnemoColors.text,
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (g == current) Icon(MnemoIcons.Check, contentDescription = "Current", tint = MnemoColors.coral, modifier = Modifier.size(18.dp))
+                    }
+                }
+            }
+        },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = onDismiss) { Text("Close", color = MnemoColors.text2) } },
+    )
+}
+
+/** "Your German recall fell to 78%": offers to study only that deck today. */
+@Composable
+private fun SlippingBanner(
+    s: SlippingDeck,
+    onFocus: () -> Unit,
+) {
+    Panel(padding = PaddingValues(16.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(MnemoIcons.Target, contentDescription = null, tint = MnemoColors.coral, modifier = Modifier.size(20.dp))
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text(
+                    "${s.deck.name} is slipping",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MnemoColors.text,
+                )
+                Text(
+                    "Recall fell to ${(s.retention * 100).roundToInt()}% over 30 days. Focus on it today?",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MnemoColors.text2,
+                )
+            }
+            Spacer(Modifier.width(12.dp))
+            MnemoButton("Focus", onClick = onFocus, height = 36.dp)
+        }
+    }
 }

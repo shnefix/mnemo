@@ -24,15 +24,15 @@ actual object ReminderScheduler {
     const val CHANNEL = "reminders"
     const val NOTIFICATION_ID = 1
 
-    actual fun sync(hour: Int?) {
+    actual fun sync(hours: List<Int>) {
         val context = appContext
         val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         val pending = pendingIntent(context)
-        if (hour == null) {
+        if (hours.isEmpty()) {
             alarms.cancel(pending)
             return
         }
-        val at = Reminder.nextTrigger(System.currentTimeMillis(), hour)
+        val at = Reminder.nextTrigger(System.currentTimeMillis(), hours)
         // Inexact: needs no exact-alarm permission; the system may slide it a few minutes.
         alarms.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
     }

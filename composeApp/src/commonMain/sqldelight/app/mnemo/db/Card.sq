@@ -131,6 +131,11 @@ UPDATE card SET flag = ? WHERE id = ?;
 setPosition:
 UPDATE card SET due = ? WHERE id = ?;
 
+-- Moves started (non-new) cards of these decks later by a fixed time: resuming a paused deck.
+shiftDue:
+UPDATE card SET due = due + ?
+WHERE state != 0 AND note_id IN (SELECT id FROM note WHERE deck_id IN ?);
+
 -- The lowest and highest new-card positions, for "move to front / end".
 newPositionRange:
 SELECT min(due) AS lo, max(due) AS hi FROM card WHERE state = 0;

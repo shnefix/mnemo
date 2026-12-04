@@ -101,6 +101,8 @@ data class DeckSettings(
     val easyDays: List<Double> = List(7) { 1.0 },
     /** The shared preset these settings belong to (decks with the same preset change together). */
     val preset: String? = null,
+    /** When the deck was paused (epoch millis): it hands out no cards until resumed. */
+    val pausedAt: Long? = null,
 ) {
     /** True when some weekday is set lighter than normal. */
     val hasEasyDays: Boolean get() = easyDays.size == 7 && easyDays.any { it < 1.0 }
@@ -110,7 +112,13 @@ data class DeckSettings(
      * alone (its language, review mode and graph gating).
      */
     fun withPreset(preset: DeckSettings): DeckSettings =
-        preset.copy(language = language, mode = mode, varyQuestions = varyQuestions, gatePrerequisites = gatePrerequisites)
+        preset.copy(
+            language = language,
+            mode = mode,
+            varyQuestions = varyQuestions,
+            gatePrerequisites = gatePrerequisites,
+            pausedAt = pausedAt,
+        )
 }
 
 @Serializable

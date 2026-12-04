@@ -42,7 +42,7 @@ class MainActivity : ComponentActivity() {
             LaunchedEffect(Unit) {
                 if (graph == null) graph = withContext(Dispatchers.IO) { GraphHolder.get(applicationContext) }
                 // Alarms are lost on reinstall/update; re-arm the reminder if one is set.
-                withContext(Dispatchers.IO) { runCatching { ReminderScheduler.sync(Reminder.hour) } }
+                withContext(Dispatchers.IO) { runCatching { ReminderScheduler.sync(Reminder.hours()) } }
             }
             graph?.let { App(it, theme, reviewRequests = reviewRequests) }
         }

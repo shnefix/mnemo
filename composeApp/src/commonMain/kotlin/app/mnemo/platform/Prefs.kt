@@ -75,6 +75,13 @@ object Prefs {
     const val STUDY_MODES = "study.modes"
     const val STUDY_MODE_CURRENT = "study.mode.current"
 
+    /** Today's quick focus on one deck, and the day it was set. */
+    const val STUDY_MODE_QUICK = "study.mode.quick"
+    const val STUDY_MODE_QUICK_DAY = "study.mode.quick.day"
+
+    /** Reviews a day the Today ring aims for (empty/0 = no goal). */
+    const val DAILY_GOAL = "daily.goal"
+
     /** The note type last used to add cards. */
     const val EDITOR_LAST_TYPE = "editor.last.type"
 

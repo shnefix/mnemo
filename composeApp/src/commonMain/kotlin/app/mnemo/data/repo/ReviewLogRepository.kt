@@ -119,6 +119,13 @@ class ReviewLogRepository(
             q.dailyCounts(since).executeAsList().map { DailyReviews(it.day, it.n.toInt(), it.ms ?: 0L) }
         }
 
+    suspend fun retentionByDeckSince(since: Long): Map<Long, Retention> =
+        withContext(Dispatchers.IO) {
+            q.retentionByDeckSince(since).executeAsList().associate {
+                it.deck_id to Retention(correct = (it.correct ?: 0L).toInt(), total = it.total.toInt())
+            }
+        }
+
     suspend fun retentionSince(since: Long): Retention =
         withContext(Dispatchers.IO) {
             val row = q.retentionSince(since).executeAsOne()

@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -98,12 +99,15 @@ fun ModeSheet(
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 16.dp).navigationBarsPadding()) {
             Text("Choose mode", style = MaterialTheme.typography.headlineSmall, color = MnemoColors.text)
             Spacer(Modifier.size(8.dp))
+            if (current?.id == app.mnemo.domain.review.StudyModes.QUICK_ID) {
+                ModeRow("Focus: ${current.name}", "Today only", true, onClick = { onSelect(current.id) }, onLongClick = null)
+            }
             ModeRow("General", "All decks", current == null, onClick = { onSelect(null) }, onLongClick = null)
             modes.sortedBy { it.name.lowercase() }.forEach { m ->
                 val n = m.deckIds.count { id -> decks.any { it.id == id } }
                 ModeRow(
                     m.name,
-                    if (n == 1) "1 deck" else "$n decks",
+                    (if (n == 1) "1 deck" else "$n decks") + (m.reminderHour?.let { " · reminder at $it:00" } ?: ""),
                     current?.id == m.id,
                     onClick = { onSelect(m.id) },
                     onLongClick = { editing = m },
@@ -181,6 +185,7 @@ private fun ModeEditor(
 ) {
     var name by remember { mutableStateOf(mode.name) }
     var picked by remember { mutableStateOf(mode.deckIds.toSet()) }
+    var reminder by remember { mutableStateOf(mode.reminderHour) }
     var error by remember { mutableStateOf<String?>(null) }
     val choices = decks.filter { it.parentId == null }.sortedBy { it.name.lowercase() }
     AlertDialog(
@@ -219,6 +224,27 @@ private fun ModeEditor(
                         Text(d.name, style = MaterialTheme.typography.bodyMedium, color = MnemoColors.text)
                     }
                 }
+                Spacer(Modifier.size(8.dp))
+                Text("Extra reminder while in this mode", style = MaterialTheme.typography.labelLarge, color = MnemoColors.text2)
+                Row(
+                    Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    (listOf<Int?>(null) + listOf(7, 9, 12, 15, 18, 20, 22)).forEach { h ->
+                        val on = h == reminder
+                        Text(
+                            h?.let { "$it:00" } ?: "Off",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = if (on) MnemoColors.surface else MnemoColors.text,
+                            modifier =
+                                Modifier
+                                    .clip(RoundedCornerShape(999.dp))
+                                    .background(if (on) MnemoColors.coral else MnemoColors.surface)
+                                    .clickable { reminder = h }
+                                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                        )
+                    }
+                }
                 error?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MnemoColors.gradeAgain) }
             }
         },
@@ -227,7 +253,10 @@ private fun ModeEditor(
                 when {
                     name.isBlank() -> error = "Enter a name"
                     picked.isEmpty() -> error = "Pick at least one deck"
-                    else -> onSave(mode.copy(name = name.trim(), deckIds = choices.map { it.id }.filter { it in picked }))
+                    else ->
+                        onSave(
+                            mode.copy(name = name.trim(), deckIds = choices.map { it.id }.filter { it in picked }, reminderHour = reminder),
+                        )
                 }
             }) { Text("Save", color = MnemoColors.coral) }
         },

@@ -21,9 +21,9 @@ class ReminderReceiver : BroadcastReceiver() {
         intent: Intent,
     ) {
         appContext = context.applicationContext
-        val hour = Reminder.hour ?: return
+        val hours = Reminder.hours().ifEmpty { return }
         if (intent.action != ACTION_REMIND) {
-            ReminderScheduler.sync(hour)
+            ReminderScheduler.sync(hours)
             return
         }
         val pending = goAsync()
@@ -33,13 +33,13 @@ class ReminderReceiver : BroadcastReceiver() {
                 val due = Reminder.dueTotal(graph)
                 if (due > 0) {
                     val (streak, reviewedToday) = Reminder.streakInfo(graph)
-                    ReminderScheduler.notify(appContext, Reminder.message(due, streak, reviewedToday))
+                    ReminderScheduler.notify(appContext, Reminder.messageInMode(due, streak, reviewedToday))
                 }
                 DueWidget.updateAll(appContext)
             } catch (_: Exception) {
                 // A failed count must not stop tomorrow's reminder.
             } finally {
-                ReminderScheduler.sync(hour)
+                ReminderScheduler.sync(hours)
                 pending.finish()
             }
         }

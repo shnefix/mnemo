@@ -56,6 +56,15 @@ data class TodayUiState(
     val modes: List<app.mnemo.domain.review.StudyMode> = emptyList(),
     /** Every deck, for picking a mode's decks. */
     val allDecks: List<Deck> = emptyList(),
+    /** A top-level deck whose recall has dropped, offered as a focus (General only). */
+    val slipping: SlippingDeck? = null,
+    /** Reviews a day to aim for, or null for no goal. */
+    val dailyGoal: Int? = null,
+)
+
+data class SlippingDeck(
+    val deck: Deck,
+    val retention: Double,
 )
 
 @OptIn(FlowPreview::class)
@@ -94,6 +103,16 @@ class TodayViewModel(
     fun saveMode(mode: app.mnemo.domain.review.StudyMode) {
         val saved = app.mnemo.domain.review.StudyModes.put(mode)
         selectMode(saved.id)
+    }
+
+    fun focusDeck(deck: Deck) {
+        app.mnemo.domain.review.StudyModes.focus(deck)
+        refresh()
+    }
+
+    fun setDailyGoal(goal: Int?) {
+        app.mnemo.platform.Prefs.set(app.mnemo.platform.Prefs.DAILY_GOAL, goal?.toString() ?: "")
+        _state.value = _state.value.copy(dailyGoal = goal)
     }
 
     fun deleteMode(id: Long) {
@@ -171,10 +190,39 @@ class TodayViewModel(
                         weakest = weakest,
                         totalCards = graph.cards.countAll().toInt(),
                         mode = mode,
+                        slipping = if (mode == null) slipping(decks, now) else null,
+                        dailyGoal =
+                            app.mnemo.platform.Prefs
+                                .get(app.mnemo.platform.Prefs.DAILY_GOAL)
+                                ?.toIntOrNull()
+                                ?.takeIf { it > 0 },
                         modes = app.mnemo.domain.review.StudyModes.all(),
                         allDecks = decks,
                     )
             }
+    }
+
+    /**
+     * The top-level deck with the lowest true retention over 30 days, when it is below
+     * [SLIPPING_BELOW] on at least [SLIPPING_MIN_REVIEWS] reviews. Its sub-decks count too.
+     */
+    private suspend fun slipping(
+        decks: List<Deck>,
+        now: Long,
+    ): SlippingDeck? {
+        val byDeck = graph.reviewLogs.retentionByDeckSince(now - 30 * DAY_MS)
+        if (byDeck.isEmpty()) return null
+        val tree = DailyQueue.Tree(decks)
+        val paused = app.mnemo.domain.review.DeckPause.pausedIds(decks)
+        return decks
+            .filter { it.parentId == null && it.id !in paused }
+            .mapNotNull { d ->
+                val ids = tree.subtree(d.id)
+                val correct = ids.sumOf { byDeck[it]?.correct ?: 0 }
+                val total = ids.sumOf { byDeck[it]?.total ?: 0 }
+                if (total < SLIPPING_MIN_REVIEWS) null else SlippingDeck(d, correct.toDouble() / total)
+            }.filter { it.retention < SLIPPING_BELOW }
+            .minByOrNull { it.retention }
     }
 
     /** Concepts you have started (see [WeakSpots.mastery]); unstudied ones are not "weak", just new. */
@@ -186,5 +234,7 @@ class TodayViewModel(
 
     companion object {
         private const val DEBOUNCE_MS = 400L
+        private const val SLIPPING_BELOW = 0.80
+        private const val SLIPPING_MIN_REVIEWS = 20
     }
 }

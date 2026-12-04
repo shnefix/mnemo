@@ -6,7 +6,7 @@ import androidx.compose.runtime.Composable
 actual object ReminderScheduler {
     actual val supported: Boolean = false
 
-    actual fun sync(hour: Int?) {}
+    actual fun sync(hours: List<Int>) {}
 }
 
 @Composable

@@ -28,8 +28,20 @@ object Reminder {
         get() = Prefs.get(Prefs.REMINDER_HOUR)?.toIntOrNull()?.takeIf { it in 0..23 }
         set(value) {
             Prefs.set(Prefs.REMINDER_HOUR, value?.toString() ?: "")
-            ReminderScheduler.sync(value)
+            resync()
         }
+
+    /** Every hour a reminder is due at: the daily one and the current study mode's own. */
+    fun hours(): List<Int> =
+        listOfNotNull(hour, app.mnemo.domain.review.StudyModes.current()?.reminderHour?.takeIf { it in 0..23 }).distinct()
+
+    fun resync() = ReminderScheduler.sync(hours())
+
+    /** The soonest of [nextTrigger] over [hours]. */
+    fun nextTrigger(
+        now: Long,
+        hours: List<Int>,
+    ): Long = hours.minOf { nextTrigger(now, it) }
 
     /** Epoch millis of the next [hour]:00 strictly after [now] in [zone]. */
     @OptIn(ExperimentalTime::class)
@@ -71,10 +83,24 @@ object Reminder {
         return streak(days, today) to (today in days)
     }
 
-    /** Cards due now across every deck, the same number the Today header shows. */
+    /** Cards due now, the same number the Today header shows (in the current study mode, if any). */
     suspend fun dueTotal(graph: AppGraph): Int {
-        val ids = graph.decks.all().map { it.id }
-        return graph.cards.dueCounts(ids, graph.clock.now(), Int.MAX_VALUE, Int.MAX_VALUE).total
+        val decks = graph.decks.all()
+        val snap =
+            app.mnemo.domain.review.DailyQueue
+                .snapshot(graph, graph.clock.now(), decks)
+        val mode = app.mnemo.domain.review.StudyModes.current()
+        return (if (mode != null) snap.counts(app.mnemo.domain.review.StudyModes.roots(mode, decks)) else snap.counts(null)).total
+    }
+
+    /** [message] with the study mode's name in front when one is on. */
+    fun messageInMode(
+        due: Int,
+        streak: Int,
+        reviewedToday: Boolean,
+    ): String {
+        val base = message(due, streak, reviewedToday)
+        return app.mnemo.domain.review.StudyModes.current()?.let { "${it.name}: $base" } ?: base
     }
 }
 

@@ -58,6 +58,13 @@ retentionSince:
 SELECT sum(CASE WHEN rating > 1 THEN 1 ELSE 0 END) AS correct, count(*) AS total
 FROM review_log WHERE state_before = 2 AND reviewed_at >= ?;
 
+-- retentionSince per deck (the card's deck now).
+retentionByDeckSince:
+SELECT note.deck_id, sum(CASE WHEN review_log.rating > 1 THEN 1 ELSE 0 END) AS correct, count(*) AS total
+FROM review_log JOIN card ON card.id = review_log.card_id JOIN note ON note.id = card.note_id
+WHERE review_log.state_before = 2 AND review_log.reviewed_at >= ?
+GROUP BY note.deck_id;
+
 timeSpentSince:
 SELECT sum(response_ms) FROM review_log WHERE reviewed_at >= ?;
 

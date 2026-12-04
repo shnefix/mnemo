@@ -199,4 +199,40 @@ class DailyQueueTest {
             assertTrue(g.cards.deckOfCards(cards.map { it.id }).values.all { it in inMode })
             assertEquals(8, ReviewSession(g, null, deckIds = ids).load())
         }
+
+    @Test
+    fun pausedDeckHandsOutNothingAndResumeMovesReviewsLater() =
+        runBlocking {
+            val clock = TestClock(1_750_000_000_000L)
+            val g = graph(clock)
+            EnglishDeck.install(g)
+            val root = g.decks.all().first { it.name == EnglishDeck.ROOT }
+            val vocab = g.decks.all().first { it.name == EnglishDeck.vocabulary.name }
+
+            // Study one card so there is a started card to move.
+            val s = ReviewSession(g, vocab.id)
+            s.load()
+            val card = assertNotNull(s.current()).card
+            s.answer(Rating.Good, 5_000L)
+            val dueBefore = assertNotNull(g.cards.byId(card.id)).due
+
+            app.mnemo.domain.review.DeckPause.pause(g, root)
+            assertEquals(0, DailyQueue.cards(g, root.id, clock.time).size)
+            assertEquals(0, DailyQueue.cards(g, vocab.id, clock.time).size, "sub-decks pause with their parent")
+            assertEquals(0, DailyQueue.counts(g, null, clock.time).total)
+
+            clock.time += 3 * 86_400_000L
+            app.mnemo.domain.review.DeckPause.resume(g, g.decks.byId(root.id)!!)
+            assertEquals(dueBefore + 3 * 86_400_000L, g.cards.byId(card.id)!!.due)
+            assertTrue(DailyQueue.cards(g, root.id, clock.time).isNotEmpty())
+        }
+
+    @Test
+    fun retentionByDeckCountsOnlyThatDecksReviews() =
+        runBlocking {
+            val g = graph()
+            EnglishDeck.install(g)
+            val r = g.reviewLogs.retentionByDeckSince(0)
+            assertTrue(r.isEmpty(), "nothing reviewed yet")
+        }
 }

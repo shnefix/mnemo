@@ -184,6 +184,12 @@ class CardRepository(
 
     suspend fun save(card: Card) = withContext(Dispatchers.IO) { saveNow(card) }
 
+    /** Pushes the due date of every started card in [deckIds] later by [byMs]. */
+    suspend fun shiftDue(
+        deckIds: List<Long>,
+        byMs: Long,
+    ) = withContext(Dispatchers.IO) { if (deckIds.isNotEmpty() && byMs > 0) q.shiftDue(byMs, deckIds) }
+
     /** Blocking [save], for use inside an enclosing `db.transaction`. */
     fun saveNow(card: Card) {
         q.updateScheduling(

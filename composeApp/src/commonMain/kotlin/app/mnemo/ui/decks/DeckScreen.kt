@@ -12,7 +12,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.width
+import app.mnemo.ui.components.MnemoButton
+import app.mnemo.ui.components.Panel
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -136,12 +139,39 @@ fun DeckScreen(
                             menu = false
                             renaming = true
                         })
+                        DropdownMenuItem(text = { Text("Focus on this deck today") }, onClick = {
+                            menu = false
+                            app.mnemo.domain.review.StudyModes
+                                .focus(row.deck)
+                            onBack()
+                        })
+                        DropdownMenuItem(text = { Text(if (row.deck.settings.pausedAt != null) "Resume deck" else "Pause deck") }, onClick = {
+                            menu = false
+                            vm.togglePause(row.deck)
+                        })
                         DropdownMenuItem(text = { Text("Delete", color = MnemoColors.danger) }, onClick = {
                             menu = false
                             deleting = true
                         })
                     }
                 }
+            }
+            if (row.deck.settings.pausedAt != null) {
+                Panel(padding = PaddingValues(14.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("Paused", style = MaterialTheme.typography.titleSmall, color = MnemoColors.text)
+                            Text(
+                                "No cards come from this deck. Resuming moves its reviews later by the time it was paused.",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MnemoColors.text2,
+                            )
+                        }
+                        Spacer(Modifier.width(12.dp))
+                        MnemoButton("Resume", onClick = { vm.togglePause(row.deck) }, height = 36.dp)
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
             }
             Spacer(Modifier.height(6.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
