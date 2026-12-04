@@ -117,7 +117,7 @@ fun StatsScreen(onEdit: (Long) -> Unit) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = if (compact) 20.dp else 40.dp, vertical = 28.dp),
     ) {
         Column(Modifier.widthIn(max = 1120.dp)) {
-            ScreenHeader(title = "Stats", subtitle = data?.let { "${it.totalReviews} reviews logged" } ?: "")
+            ScreenHeader(title = "Stats", subtitle = data?.let { "${it.totalReviews} reviews all time" } ?: "")
             Spacer(Modifier.height(16.dp))
             val d = data ?: return@Column
             Segmented(
@@ -348,7 +348,7 @@ private fun RetentionCard(
             color = MnemoColors.onLime,
         )
         Spacer(Modifier.height(10.dp))
-        BoxWithConstraints(Modifier.fillMaxWidth().height(30.dp)) {
+        BoxWithConstraints(Modifier.fillMaxWidth().padding(top = 4.dp).height(22.dp)) {
             val w = maxWidth
             Box(
                 Modifier
@@ -371,20 +371,13 @@ private fun RetentionCard(
                     .height(18.dp)
                     .background(MnemoColors.onLime),
             )
-            Text(
-                "target 90%",
-                style = MaterialTheme.typography.labelSmall,
-                fontWeight = FontWeight.Bold,
-                color = MnemoColors.onLime,
-                modifier = Modifier.offset(x = w * TARGET.toFloat() - 54.dp, y = 14.dp),
-            )
         }
         Text(
             when {
                 p.retention == null -> "No reviews in the last ${period.label.lowercase()} yet."
-                p.retention >= TARGET -> "On target: you remember what the scheduler expects."
-                p.retention >= TARGET - 0.05 -> "A little under your 90% target."
-                else -> "Under your 90% target: you are forgetting more than planned."
+                p.retention >= TARGET -> "At or above the 90% target (the line): you remember what the scheduler expects."
+                p.retention >= TARGET - 0.05 -> "A little under the 90% target (the line)."
+                else -> "Under the 90% target (the line): you're forgetting more than planned."
             },
             style = MaterialTheme.typography.labelLarge,
             color = MnemoColors.onLime,
@@ -464,7 +457,7 @@ private fun Heatmap(
     val wide = weeks > 20
     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            listOf("M", "", "W", "", "F", "", "S").forEach {
+            listOf("M", "T", "W", "T", "F", "S", "S").forEach {
                 Box(Modifier.height(if (wide) 12.dp else 22.dp), contentAlignment = Alignment.Center) {
                     Text(it, style = MaterialTheme.typography.labelSmall, color = MnemoColors.text3)
                 }

@@ -40,6 +40,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -265,7 +266,12 @@ fun ReviewScreen(
             },
     ) {
         Column(Modifier.fillMaxSize()) {
-            ReviewTopBar(
+            // The finished screen has nothing for the bar to do: only a way out.
+            if (state.finished && !state.loading) {
+                Row(Modifier.fillMaxWidth().padding(start = 6.dp, top = 8.dp, bottom = 4.dp)) {
+                    IconActionButton(MnemoIcons.Close, "Close", onClick = onExit, tint = MnemoColors.text, background = Color.Transparent)
+                }
+            } else ReviewTopBar(
                 state = state,
                 onExit = onExit,
                 onMode = vm::setMode,
@@ -279,7 +285,7 @@ fun ReviewScreen(
             )
             when {
                 state.loading -> Box(Modifier.fillMaxSize())
-                state.finished -> FinishedView(state, onExit, onUndo = vm::undo)
+                state.finished -> FinishedView(state, onExit, onUndo = vm::undo, onMissed = vm::reviewMissed)
                 else ->
                     Box(Modifier.fillMaxSize()) {
                         Column(
@@ -590,11 +596,53 @@ private fun FocusCard(
     val tapToReveal = !state.revealed && !state.typing
     val pad = if (compact) 22.dp else 32.dp
 
+    // The next card waits underneath. While you drag, it grows into place and lights up in the
+    // colour of the grade you'd give, stronger the further you go.
+    val dx = offsetX.value
+    val dy = offsetY.value
+    val pull = (maxOf(kotlin.math.abs(dx), kotlin.math.abs(dy)) / SWIPE_PX).coerceIn(0f, 1f)
+    val heading = swipeDirection(dx, dy)
+    val (headFg, headBg) = heading?.let { gradeColors(it) } ?: (MnemoColors.text2 to MnemoColors.surface2)
+    Box(modifier.fillMaxWidth()) {
+    Box(
+        Modifier
+            .matchParentSize()
+            .graphicsLayer {
+                val s = 0.94f + 0.06f * pull
+                scaleX = s
+                scaleY = s
+                translationY = (1f - pull) * (size.height * 0.03f + 10.dp.toPx())
+            }.clip(RoundedCornerShape(32.dp))
+            .background(androidx.compose.ui.graphics.lerp(MnemoColors.surface2, headBg, pull))
+            .border(2.dp, headFg.copy(alpha = pull), RoundedCornerShape(32.dp)),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (heading != null) {
+            Text(
+                heading.label,
+                style = MaterialTheme.typography.displaySmall,
+                color = headFg.copy(alpha = pull),
+                modifier =
+                    Modifier
+                        .align(
+                            when (heading) {
+                                Rating.Again -> Alignment.CenterEnd
+                                Rating.Good -> Alignment.CenterStart
+                                Rating.Easy -> Alignment.BottomCenter
+                                Rating.Hard -> Alignment.TopCenter
+                            },
+                        ).padding(28.dp),
+            )
+        }
+    }
     Column(
-        modifier
-            .fillMaxWidth()
-            .offset { IntOffset(offsetX.value.roundToInt(), offsetY.value.roundToInt()) }
-            .pointerInput(view.card.id, state.revealed) {
+        Modifier
+            .fillMaxSize()
+            .graphicsLayer {
+                translationX = dx
+                translationY = dy
+                rotationZ = (dx / 36f).coerceIn(-10f, 10f)
+            }.pointerInput(view.card.id, state.revealed) {
                 if (!state.revealed) return@pointerInput
                 var lastHint: Rating? = null
                 detectDragGestures(
@@ -603,8 +651,8 @@ private fun FocusCard(
                         lastHint = null
                         scope.launch {
                             if (picked == null) {
-                                launch { offsetX.animateTo(0f) }
-                                offsetY.animateTo(0f)
+                                launch { offsetX.animateTo(0f, spring(dampingRatio = 0.6f, stiffness = 500f)) }
+                                offsetY.animateTo(0f, spring(dampingRatio = 0.6f, stiffness = 500f))
                                 return@launch
                             }
                             haptic.performHapticFeedback(
@@ -621,8 +669,8 @@ private fun FocusCard(
                                     Rating.Easy -> 0f to -1600f
                                     Rating.Hard -> 0f to 1600f
                                 }
-                            launch { offsetX.animateTo(tx, tween(180)) }
-                            offsetY.animateTo(ty, tween(180))
+                            launch { offsetX.animateTo(tx, tween(220, easing = FastOutSlowInEasing)) }
+                            offsetY.animateTo(ty, tween(220, easing = FastOutSlowInEasing))
                             onSwipe(picked)
                             offsetX.snapTo(0f)
                             offsetY.snapTo(0f)
@@ -655,28 +703,6 @@ private fun FocusCard(
         // The card's kind stays put while its two sides change underneath.
         Box(Modifier.padding(start = pad, end = pad, top = if (compact) 20.dp else 28.dp)) {
             CardMeta(state)
-            // While swiping: which grade letting go gives.
-            swipeRating(offsetX.value, offsetY.value)?.let { r ->
-                val (fg, bg) =
-                    when (r) {
-                        Rating.Again -> MnemoColors.gradeAgain to MnemoColors.gradeAgainBg
-                        Rating.Hard -> MnemoColors.gradeHard to MnemoColors.gradeHardBg
-                        Rating.Good -> MnemoColors.gradeGood to MnemoColors.gradeGoodBg
-                        Rating.Easy -> MnemoColors.gradeEasy to MnemoColors.gradeEasyBg
-                    }
-                Text(
-                    r.label,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = fg,
-                    modifier =
-                        Modifier
-                            .align(
-                                Alignment.TopEnd,
-                            ).clip(RoundedCornerShape(999.dp))
-                            .background(bg)
-                            .padding(horizontal = 14.dp, vertical = 6.dp),
-                )
-            }
         }
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
             val viewport = maxHeight
@@ -702,6 +728,7 @@ private fun FocusCard(
                 CardFace(s, compact, viewport, onReveal, onTyped, onSpoken, onSpokenMore, onPick)
             }
         }
+    }
     }
 }
 
@@ -729,7 +756,7 @@ private fun CardFace(
             .verticalScroll(scroll, enabled = scroll.maxValue > 0)
             .heightIn(min = viewport)
             .padding(start = pad, end = pad, top = 4.dp, bottom = if (compact) 20.dp else 28.dp),
-        verticalArrangement = if (state.revealed) Arrangement.Top else Arrangement.SpaceBetween,
+        verticalArrangement = Arrangement.SpaceBetween,
     ) {
         if (!state.revealed) {
             // Something at the top, so SpaceBetween centres the question between it and the hint.
@@ -795,6 +822,8 @@ private fun CardFace(
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             )
         } else {
+            // The answer at the top, the tags pinned to the bottom of the card.
+            Column(Modifier.fillMaxWidth()) {
             Spacer(Modifier.height(16.dp))
             // The question again, small: a reminder of what was asked. A cloze answer already
             // is the whole sentence, so it doesn't need one.
@@ -844,8 +873,19 @@ private fun CardFace(
                 remember(view.card.id, state.language) {
                     if (state.language == null || state.language.startsWith("en")) ArabicGloss.find(glossTerms(rendered)) else emptyList()
                 }
-            AnswerText(rendered?.answer.orEmpty(), compact, state.language, arabic)
+            if (rendered?.answer.isNullOrBlank() || plainCardText(rendered?.answer.orEmpty()).trim('.', '…', ' ').isEmpty()) {
+                // An empty back would look like it is still loading.
+                Text(
+                    "This card has no answer yet. Use ⋮ › Edit card to add one.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MnemoColors.text2,
+                    modifier = rise(1),
+                )
+            } else {
+                AnswerText(rendered?.answer.orEmpty(), compact, state.language, arabic)
+            }
             if (rendered?.listen != null) Column(rise(3)) { ListenButton(state, rendered.listen) }
+            }
             if (view.tags.isNotEmpty()) {
                 Spacer(Modifier.height(18.dp))
                 Text(
@@ -1286,18 +1326,10 @@ private fun GradeBar(
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Rating.entries.forEach { r ->
-                // Good is filled in: it's the answer you give most.
-                val filled = r == Rating.Good
-                val (fg, bg) =
-                    when (r) {
-                        Rating.Again -> MnemoColors.gradeAgain to MnemoColors.gradeAgainBg
-                        Rating.Hard -> MnemoColors.gradeHard to MnemoColors.gradeHardBg
-                        Rating.Good ->
-                            (if (MnemoColors.isDark) Color(0xFF0B2A1F) else Color.White) to MnemoColors.gradeGood
-                        Rating.Easy -> MnemoColors.gradeEasy to MnemoColors.gradeEasyBg
-                    }
+                // All four look alike, so none nudges you; the suggested one (Type mode) gets a ring.
+                val (fg, bg) = gradeColors(r)
                 val suggested = state.suggested == r
-                val ring = if (filled) MnemoColors.text else fg
+                val ring = fg
                 Column(
                     Modifier
                         .weight(1f)
@@ -1314,9 +1346,9 @@ private fun GradeBar(
                     Text(r.label, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = fg)
                     Text(
                         state.previews[r]?.intervalLabel ?: "",
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = if (filled) FontWeight.SemiBold else null,
-                        color = if (filled) fg else fg.copy(alpha = 0.9f),
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = fg.copy(alpha = 0.85f),
                     )
                     if (!isMobilePlatform) {
                         Spacer(Modifier.height(2.dp))
@@ -1374,67 +1406,150 @@ private fun FinishedView(
     state: ReviewUiState,
     onExit: () -> Unit,
     onUndo: () -> Unit,
+    onMissed: () -> Unit,
 ) {
     Column(
-        Modifier.fillMaxSize().padding(32.dp),
+        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Box(Modifier.size(72.dp).clip(RoundedCornerShape(36.dp)).background(MnemoColors.lime), contentAlignment = Alignment.Center) {
-            Icon(MnemoIcons.Check, contentDescription = null, tint = MnemoColors.onLime, modifier = Modifier.size(32.dp))
-        }
-        Spacer(Modifier.height(20.dp))
-        Text(
-            if (state.total == 0) "Nothing due" else "Session done",
-            style = MaterialTheme.typography.displaySmall,
-            color = MnemoColors.text,
-        )
-        Spacer(Modifier.height(8.dp))
-        if (state.total == 0) {
-            Text(
-                "Come back later, or add new cards to ${state.deckName}.",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MnemoColors.text2,
-            )
-        } else {
-            // The session in four numbers.
+        Column(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (state.total == 0) {
+                Box(Modifier.size(72.dp).clip(RoundedCornerShape(36.dp)).background(MnemoColors.lime), contentAlignment = Alignment.Center) {
+                    Icon(MnemoIcons.Check, contentDescription = null, tint = MnemoColors.onLime, modifier = Modifier.size(32.dp))
+                }
+                Spacer(Modifier.height(20.dp))
+                Text("Nothing due", style = MaterialTheme.typography.displaySmall, color = MnemoColors.text)
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "Come back later, or add new cards to ${state.deckName}.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MnemoColors.text2,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(28.dp))
+                MnemoButton("Done", onClick = onExit, primary = true, height = 52.dp, modifier = Modifier.fillMaxWidth())
+                return@Column
+            }
             val answered = state.sessionCorrect + state.sessionAgain
             val minutes = ((state.sessionMs + 30_000) / 60_000).toInt()
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.widthIn(max = 480.dp)) {
-                SummaryTile(if (answered == 1) "card" else "cards", "$answered", Modifier.weight(1f))
-                SummaryTile("min", if (minutes < 1) "<1" else "$minutes", Modifier.weight(1f))
-                SummaryTile("right", if (answered == 0) "—" else "${state.sessionCorrect * 100 / answered}%", Modifier.weight(1f))
-                SummaryTile("streak", "${state.streak}", Modifier.weight(1f))
+            val right = if (answered == 0) 0 else state.sessionCorrect * 100 / answered
+            // The score ring: the one number that matters most.
+            val sweep = remember { Animatable(0f) }
+            LaunchedEffect(right) { sweep.animateTo(right / 100f, tween(700, easing = FastOutSlowInEasing)) }
+            val track = MnemoColors.surface2
+            val ringColor = when {
+                right >= 85 -> MnemoColors.lime
+                right >= 65 -> MnemoColors.gradeHard
+                else -> MnemoColors.gradeAgain
             }
-            if (state.sessionAgain > 0) {
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    "${state.sessionAgain} to see again soon",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MnemoColors.text2,
-                )
+            Box(Modifier.size(132.dp), contentAlignment = Alignment.Center) {
+                androidx.compose.foundation.Canvas(Modifier.fillMaxSize()) {
+                    val w = 12.dp.toPx()
+                    val inset = w / 2
+                    val arcSize = androidx.compose.ui.geometry.Size(size.width - w, size.height - w)
+                    val tl = androidx.compose.ui.geometry.Offset(inset, inset)
+                    drawArc(track, 0f, 360f, false, tl, arcSize, style = androidx.compose.ui.graphics.drawscope.Stroke(w))
+                    drawArc(
+                        ringColor,
+                        -90f,
+                        360f * sweep.value,
+                        false,
+                        tl,
+                        arcSize,
+                        style = androidx.compose.ui.graphics.drawscope.Stroke(w, cap = androidx.compose.ui.graphics.StrokeCap.Round),
+                    )
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text(if (answered == 0) "—" else "$right%", style = MaterialTheme.typography.headlineLarge, color = MnemoColors.text)
+                    Text("right", style = MaterialTheme.typography.labelMedium, color = MnemoColors.text2)
+                }
+            }
+            Spacer(Modifier.height(18.dp))
+            Text(
+                when {
+                    state.previewOnly -> "Practice done"
+                    right >= 90 -> "Excellent"
+                    right >= 75 -> "Nice work"
+                    right >= 50 -> "Good effort"
+                    else -> "Tough one"
+                },
+                style = MaterialTheme.typography.displaySmall,
+                color = MnemoColors.text,
+            )
+            Spacer(Modifier.height(6.dp))
+            val time = if (minutes < 1) "under a minute" else "$minutes min"
+            val streak = if (state.streak > 0) " · ${state.streak}-day streak" else ""
+            Text(
+                "$answered ${if (answered == 1) "card" else "cards"} in $time$streak",
+                style = MaterialTheme.typography.bodyMedium,
+                color = MnemoColors.text2,
+            )
+            // How you graded: one bar in the four grade colours.
+            if (answered > 0) {
+                Spacer(Modifier.height(24.dp))
+                Row(Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(5.dp)), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                    Rating.entries.forEach { r ->
+                        val n = state.grades[r] ?: 0
+                        if (n > 0) Box(Modifier.weight(n.toFloat()).fillMaxHeight().background(gradeColors(r).first))
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Rating.entries.forEach { r ->
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Box(Modifier.size(8.dp).clip(RoundedCornerShape(4.dp)).background(gradeColors(r).first))
+                            Spacer(Modifier.width(5.dp))
+                            Text("${state.grades[r] ?: 0} ${r.label}", style = MaterialTheme.typography.labelMedium, color = MnemoColors.text2)
+                        }
+                    }
+                }
+            }
+            // What comes next.
+            if (!state.previewOnly) {
+                Spacer(Modifier.height(20.dp))
+                Row(
+                    Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(MnemoColors.surface).padding(horizontal = 16.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(MnemoIcons.Clock, contentDescription = null, tint = MnemoColors.text2, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(10.dp))
+                    Text("Next due", style = MaterialTheme.typography.titleSmall, color = MnemoColors.text, modifier = Modifier.weight(1f))
+                    val soon = state.missed.size
+                    val parts =
+                        listOfNotNull(
+                            if (soon > 0) "$soon in ${state.soonLabel ?: "a few min"}" else null,
+                            "${state.dueTomorrow} tomorrow",
+                        )
+                    Text(parts.joinToString(" · "), style = MaterialTheme.typography.bodyMedium, color = MnemoColors.text2)
+                }
+            }
+            Spacer(Modifier.height(24.dp))
+            MnemoButton("Done", onClick = onExit, primary = true, height = 52.dp, modifier = Modifier.fillMaxWidth())
+            val missed = state.missed.distinct().size
+            if (missed > 0 || state.canUndo) {
+                Spacer(Modifier.height(8.dp))
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (missed > 0) {
+                        MnemoButton(
+                            "Review the $missed missed",
+                            onClick = onMissed,
+                            height = 48.dp,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
+                    if (state.canUndo) {
+                        MnemoButton(
+                            "Undo",
+                            onClick = onUndo,
+                            icon = MnemoIcons.Undo,
+                            height = 48.dp,
+                            modifier = if (missed > 0) Modifier else Modifier.weight(1f),
+                        )
+                    }
+                }
             }
         }
-        Spacer(Modifier.height(24.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MnemoButton("Back", onClick = onExit, primary = true, height = 48.dp)
-            if (state.canUndo) MnemoButton("Undo last", onClick = onUndo, icon = MnemoIcons.Undo, height = 48.dp)
-        }
-    }
-}
-
-@Composable
-private fun SummaryTile(
-    label: String,
-    value: String,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier.clip(RoundedCornerShape(18.dp)).background(MnemoColors.surface).padding(vertical = 14.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(value, style = MaterialTheme.typography.headlineMedium, color = MnemoColors.text, maxLines = 1)
-        Text(label, style = MaterialTheme.typography.labelSmall, color = MnemoColors.text2, maxLines = 1)
     }
 }
 
@@ -1530,3 +1645,26 @@ private fun swipeRating(
 }
 
 private const val SWIPE_PX = 140f
+
+/** Which grade a drag of ([x], [y]) is heading for, from the first few pixels on. */
+private fun swipeDirection(
+    x: Float,
+    y: Float,
+): Rating? {
+    val ax = kotlin.math.abs(x)
+    val ay = kotlin.math.abs(y)
+    return when {
+        maxOf(ax, ay) < 6f -> null
+        ax >= ay -> if (x > 0) Rating.Good else Rating.Again
+        else -> if (y < 0) Rating.Easy else Rating.Hard
+    }
+}
+
+/** A grade's text colour and its tinted background. */
+private fun gradeColors(r: Rating): Pair<Color, Color> =
+    when (r) {
+        Rating.Again -> MnemoColors.gradeAgain to MnemoColors.gradeAgainBg
+        Rating.Hard -> MnemoColors.gradeHard to MnemoColors.gradeHardBg
+        Rating.Good -> MnemoColors.gradeGood to MnemoColors.gradeGoodBg
+        Rating.Easy -> MnemoColors.gradeEasy to MnemoColors.gradeEasyBg
+    }

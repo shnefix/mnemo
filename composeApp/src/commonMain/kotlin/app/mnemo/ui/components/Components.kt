@@ -66,12 +66,13 @@ fun ScreenHeader(
     actions: @Composable FlowRowScope.() -> Unit = {},
 ) {
     val titleBlock: @Composable (Modifier) -> Unit = { mod ->
+        // Title first, then the line about it, as on Decks and Browse.
         Column(mod) {
-            if (subtitle != null) {
-                Text(subtitle, style = MaterialTheme.typography.labelLarge, color = MnemoColors.text2)
-                Spacer(Modifier.height(2.dp))
-            }
             Text(title, style = MaterialTheme.typography.displaySmall, color = MnemoColors.text)
+            if (subtitle != null && subtitle.isNotEmpty()) {
+                Spacer(Modifier.height(2.dp))
+                Text(subtitle, style = MaterialTheme.typography.labelLarge, color = MnemoColors.text2)
+            }
         }
     }
     if (LocalWindowSize.current == WindowSize.Compact) {

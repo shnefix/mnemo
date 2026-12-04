@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
@@ -228,8 +230,8 @@ fun TodayScreen(
                                 color = MnemoColors.text,
                                 modifier = Modifier.weight(2f),
                             )
-                            Num("${d.due.new}", MnemoColors.stateNew)
-                            Num("${d.due.learning}", MnemoColors.stateLearning)
+                            Num("${d.due.new}", app.mnemo.ui.components.Layers.dot(app.mnemo.domain.model.CardState.New))
+                            Num("${d.due.learning}", app.mnemo.ui.components.Layers.dot(app.mnemo.domain.model.CardState.Learning))
                             Num("${d.due.review}", MnemoColors.stateReview)
                             MasteryBar(d.mastery, Modifier.weight(1.2f))
                             Spacer(Modifier.width(12.dp))
@@ -338,13 +340,16 @@ private fun StreakPanel(
                 modifier = Modifier.weight(1f),
             )
             val doneToday = state.weekDays.lastOrNull() == true
-            Text(
-                if (doneToday) "Done today" else "Make it ${state.streak + 1} today",
-                style = MaterialTheme.typography.bodySmall,
-                color = MnemoColors.text2,
-                maxLines = 1,
-            )
-            Spacer(Modifier.width(10.dp))
+            // Today's circle below already shows a finished day; only an open day needs words.
+            if (!doneToday) {
+                Text(
+                    "Make it ${state.streak + 1} today",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MnemoColors.text2,
+                    maxLines = 1,
+                )
+                Spacer(Modifier.width(10.dp))
+            }
             GoalRing(state.reviewedToday, state.dailyGoal, onGoal)
         }
         Spacer(Modifier.height(12.dp))
@@ -449,7 +454,8 @@ private fun DeckStrip(
         itemsIndexed(decks, key = { _, d -> d.deck.id }) { i, d ->
             Column(
                 Modifier
-                    .width(160.dp)
+                    // Narrow enough that the third card clearly peeks in: the row scrolls.
+                    .width(150.dp)
                     .height(92.dp)
                     .clip(RoundedCornerShape(20.dp))
                     .background(MnemoColors.surface2)
@@ -475,7 +481,7 @@ private fun DeckStrip(
                         d.deck.name,
                         style = MaterialTheme.typography.titleSmall,
                         color = MnemoColors.text,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -622,6 +628,23 @@ private fun GoalRing(
 ) {
     val ring = MnemoColors.lime
     val track = MnemoColors.outline
+    if (goal == null) {
+        // No goal yet: say so in words rather than with a bare icon.
+        Text(
+            "Set goal",
+            style = MaterialTheme.typography.labelLarge,
+            color = MnemoColors.text,
+            modifier =
+                Modifier
+                    .heightIn(min = 40.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(MnemoColors.surface3)
+                    .clickable(role = Role.Button, onClick = onClick)
+                    .wrapContentHeight()
+                    .padding(horizontal = 14.dp),
+        )
+        return
+    }
     Box(
         Modifier.size(40.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClick),
         contentAlignment = Alignment.Center,

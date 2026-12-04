@@ -318,7 +318,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                     "One notification when cards are due",
                     MnemoIcons.Flame,
                     MnemoColors.lime,
-                    if (!ReminderScheduler.supported) "Android only" else reminderHour?.let(hh) ?: "Off",
+                    if (!ReminderScheduler.supported) "On phone" else reminderHour?.let(hh) ?: "Off",
                 ) {
                     Hint("Nothing is sent on a day with nothing due.")
                     if (!ReminderScheduler.supported) {
@@ -764,7 +764,8 @@ private fun SettingRow(
                 hint,
                 style = MaterialTheme.typography.bodySmall,
                 color = MnemoColors.text2,
-                maxLines = 1,
+                // Two lines, so the hint reads in full next to a value.
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

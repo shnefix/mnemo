@@ -51,6 +51,14 @@ data class ReviewUiState(
     val sessionMs: Long = 0,
     /** Day streak including today, for the summary at the end. */
     val streak: Int = 0,
+    /** How many cards got each grade this session. */
+    val grades: Map<Rating, Int> = emptyMap(),
+    /** Cards graded Again this session, oldest first, for "Review the missed". */
+    val missed: List<Long> = emptyList(),
+    /** When the last Again card comes back, e.g. "10m". */
+    val soonLabel: String? = null,
+    /** Cards due tomorrow, for the summary. */
+    val dueTomorrow: Int = 0,
     /** The current card's deck leech threshold, for the Leech pill. */
     val leechThreshold: Int = 8,
     /** A preview (custom study without rescheduling): grades change nothing. */
@@ -297,10 +305,18 @@ class ReviewViewModel(
                     sessionCorrect = it.sessionCorrect + if (rating != Rating.Again) 1 else 0,
                     sessionAgain = it.sessionAgain + if (rating == Rating.Again) 1 else 0,
                     sessionMs = it.sessionMs + responseMs.coerceIn(0, 120_000),
+                    grades = it.grades + (rating to (it.grades[rating] ?: 0) + 1),
+                    missed = if (rating == Rating.Again) it.missed + s.view.card.id else it.missed,
+                    soonLabel = if (rating == Rating.Again && session.reschedule) label else it.soonLabel,
                 )
             }
             showNext()
             if (_state.value.finished) {
+                val tomorrow =
+                    runCatching {
+                        graph.cards.forecast(graph.decks.all().map { it.id }, graph.clock.now(), 2)[1]
+                    }.getOrDefault(0)
+                _state.update { it.copy(dueTomorrow = tomorrow) }
                 val streak =
                     runCatching {
                         app.mnemo.domain.reminder.Reminder
@@ -309,6 +325,27 @@ class ReviewViewModel(
                     }.getOrDefault(0)
                 _state.update { it.copy(streak = streak) }
             }
+        }
+    }
+
+    /** Goes over this session's Again cards once more, as practice (nothing is rescheduled). */
+    fun reviewMissed() {
+        val ids = _state.value.missed.distinct()
+        if (ids.isEmpty()) return
+        viewModelScope.launch {
+            session = ReviewSession(graph, deckId, ids, reschedule = false)
+            session.load()
+            _state.update {
+                ReviewUiState(
+                    loading = true,
+                    deckName = "Missed cards",
+                    previewOnly = true,
+                    mode = it.mode,
+                    language = it.language,
+                    streak = it.streak,
+                )
+            }
+            showNext()
         }
     }
 
@@ -322,6 +359,8 @@ class ReviewViewModel(
                             toast = "Last review undone",
                             sessionCorrect = it.sessionCorrect - if (undone.rating != Rating.Again) 1 else 0,
                             sessionAgain = it.sessionAgain - if (undone.rating == Rating.Again) 1 else 0,
+                            grades = it.grades + (undone.rating to ((it.grades[undone.rating] ?: 1) - 1).coerceAtLeast(0)),
+                            missed = if (undone.rating == Rating.Again) it.missed.dropLast(1) else it.missed,
                         )
                     }
                     showNext()

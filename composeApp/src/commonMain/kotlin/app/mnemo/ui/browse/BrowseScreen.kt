@@ -136,6 +136,13 @@ fun BrowseScreen(
         vm.setQuery(listOfNotNull(filter, deck?.let { "deck:\"$it\"" }, text.trim().ifEmpty { null }).joinToString(" "))
     }
     val selecting = state.selected.isNotEmpty()
+    var hintSeen by remember { mutableStateOf(app.mnemo.platform.Prefs.get("browse.selectHintSeen") != null) }
+    LaunchedEffect(selecting) {
+        if (selecting && !hintSeen) {
+            hintSeen = true
+            app.mnemo.platform.Prefs.set("browse.selectHintSeen", "1")
+        }
+    }
     val now = graph.clock.now()
 
     Column(
@@ -162,7 +169,7 @@ fun BrowseScreen(
                 value = text,
                 onValueChange = { text = it },
                 singleLine = true,
-                placeholder = "Search fronts, backs and tags",
+                placeholder = "Search cards",
                 modifier = Modifier.weight(1f),
             )
             Spacer(Modifier.width(8.dp))
@@ -175,7 +182,7 @@ fun BrowseScreen(
                     .semantics { contentDescription = "Search help" },
                 contentAlignment = Alignment.Center,
             ) {
-                Text("?", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MnemoColors.text2)
+                Icon(MnemoIcons.Info, contentDescription = null, tint = MnemoColors.text2, modifier = Modifier.size(20.dp))
             }
             Spacer(Modifier.width(8.dp))
             Box {
@@ -327,7 +334,8 @@ fun BrowseScreen(
                 contentPadding = PaddingValues(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (!selecting && state.rows.isNotEmpty()) {
+                // Shown until you've selected by long-press once.
+                if (!selecting && state.rows.isNotEmpty() && !hintSeen) {
                     item(key = "hint") {
                         Text(
                             "Long-press a card to select several",
@@ -536,7 +544,8 @@ private fun CardRow(
                     .lineSequence()
                     .firstOrNull()
                     .orEmpty()
-            if (answer.isNotBlank()) {
+            // A back of only dots is a placeholder, not an answer.
+            if (answer.trim('.', '…', ' ').isNotEmpty()) {
                 Text(
                     answer,
                     style = MaterialTheme.typography.bodySmall,
@@ -655,7 +664,8 @@ fun dueLabel(
     return when {
         diff <= 0 && abs(diff) < DAY_MS -> "now"
         diff <= 0 -> "${abs(days)}d ago"
-        diff < DAY_MS -> "${(diff / 60_000).coerceAtLeast(1)}m"
+        diff < 3_600_000 -> "${(diff / 60_000).coerceAtLeast(1)}m"
+        diff < DAY_MS -> "${diff / 3_600_000}h"
         days < 30 -> "${days}d"
         days < 365 -> "${days / 30}mo"
         else -> "${days / 365}y"

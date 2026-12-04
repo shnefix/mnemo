@@ -152,8 +152,13 @@ class ScreenshotTest {
             cards.filter { it.deckName == "Enzymes" }.forEachIndexed { idx, v -> g.concepts.link(v.card.id, if (idx < 2) c3 else c4) }
             // Cards added after the reviews stay new: one concept not started, one partly studied.
             val idioms = g.decks.createByPath("English::Idioms")
-            listOf("break the ice", "a piece of cake", "call it a day", "on the fence").forEach {
-                g.notes.create(idioms, basic, mapOf("Front" to it, "Back" to "…"), listOf("idiom"))
+            listOf(
+                "break the ice" to "to make people feel relaxed when they first meet",
+                "a piece of cake" to "something very easy",
+                "call it a day" to "to stop working for now",
+                "on the fence" to "not able to decide",
+            ).forEach {
+                g.notes.create(idioms, basic, mapOf("Front" to it.first, "Back" to it.second), listOf("idiom"))
             }
             val c5 = g.concepts.create("Idioms")
             val c6 = g.concepts.create("Vocab & idioms")

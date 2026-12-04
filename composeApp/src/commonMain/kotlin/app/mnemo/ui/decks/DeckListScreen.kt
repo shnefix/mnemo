@@ -228,13 +228,17 @@ fun DeckListScreen(
                     )
                 }
                 item(key = "add") {
-                    DashedTile("Get decks", MnemoIcons.Import, Modifier.fillMaxWidth()) { showCatalog = true }
-                    Spacer(Modifier.height(10.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        DashedTile("New deck", MnemoIcons.Plus, Modifier.weight(1f)) { showCreate = true }
-                        DashedTile(if (importing) "Importing…" else "Import .apkg", MnemoIcons.Import, Modifier.weight(1f)) {
-                            if (!importing) pickApkg()
-                        }
+                    // One quiet row of actions under the list, not three big empty boxes.
+                    Spacer(Modifier.height(4.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        MnemoButton("Get decks", onClick = { showCatalog = true }, height = 48.dp, modifier = Modifier.weight(1f))
+                        MnemoButton("New deck", onClick = { showCreate = true }, height = 48.dp, modifier = Modifier.weight(1f))
+                        MnemoButton(
+                            if (importing) "Importing…" else "Import",
+                            onClick = { if (!importing) pickApkg() },
+                            height = 48.dp,
+                            modifier = Modifier.weight(1f),
+                        )
                     }
                     message?.let {
                         Spacer(Modifier.height(10.dp))
@@ -300,15 +304,18 @@ private fun DeckCard(
                         row.deck.name,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = if (hasDue) MnemoColors.text else MnemoColors.text2,
+                        color = MnemoColors.text,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    // One line: it is cut short rather than wrapping under the ring.
                     Text(
                         "${row.cardCount} cards · " +
                             if (row.mastery > 0) "${(row.mastery * 100).toInt()}% mastered" else "not started",
                         style = MaterialTheme.typography.bodySmall,
                         color = MnemoColors.text2,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -460,7 +467,7 @@ private fun CaughtUp() {
         )
         Spacer(Modifier.width(6.dp))
         Text(
-            "All caught up",
+            "Caught up",
             style = MaterialTheme.typography.labelMedium,
             fontWeight = FontWeight.Bold,
             color = if (MnemoColors.isDark) MnemoColors.lime else MnemoColors.success,

@@ -50,9 +50,10 @@ object Layers {
     /** Amber for New stays the same in both themes so the dark label on it reads. */
     val amber = Color(0xFFFFC247)
 
-    val review: Color get() = MnemoColors.sky
-    val learning: Color get() = MnemoColors.lime
-    val new: Color get() = amber
+    // Kept apart from the grade colours (Again red, Hard amber, Good green, Easy blue).
+    val review: Color get() = MnemoColors.lime
+    val learning: Color get() = MnemoColors.sky
+    val new: Color get() = MnemoColors.lavender
 
     /** A small dot on a surface: the fills above on dark, the stronger state colours on light. */
     fun dot(state: CardState): Color =
@@ -93,6 +94,8 @@ fun LayeredHero(
     onStart: (String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // Quiet folder tabs in stepped greys; only the dot (or the chosen tab) carries colour.
+    val tabShades = listOf(MnemoColors.surface2, MnemoColors.surface3, MnemoColors.outlineStrong)
     val layers =
         listOf(
             LayerTab("review", "REVIEW", due.review, Layers.review, 18),
@@ -109,8 +112,9 @@ fun LayeredHero(
             (minutes * current.count / due.total).coerceAtLeast(if (current.count > 0) 1 else 0)
         }
     Column(modifier) {
-        layers.forEach { t ->
+        layers.forEachIndexed { i, t ->
             val on = t.id == chosen
+            val ink = if (on) MnemoColors.onCoral else MnemoColors.text
             // 58dp tall, but only the top 38dp takes up room: the next tab (or the card) covers the rest.
             Box(
                 Modifier
@@ -120,18 +124,28 @@ fun LayeredHero(
                     .wrapContentHeight(align = Alignment.Top, unbounded = true)
                     .height(58.dp)
                     .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
-                    .background(t.color)
+                    .background(if (on) t.color else tabShades[i])
                     .semantics { selected = on }
                     .clickable(role = Role.Tab) { onSelect(if (on) null else t.id) }
                     .padding(horizontal = 18.dp),
             ) {
                 Row(Modifier.fillMaxWidth().height(38.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (!on) {
+                        val dotColor =
+                            when (t.id) {
+                                "review" -> Layers.dot(CardState.Review)
+                                "learning" -> Layers.dot(CardState.Learning)
+                                else -> Layers.dot(CardState.New)
+                            }
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(dotColor))
+                        Spacer(Modifier.width(8.dp))
+                    }
                     Text(
                         t.label,
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         letterSpacing = 0.9.sp,
-                        color = MnemoColors.onCoral,
+                        color = if (on) ink else MnemoColors.text2,
                         modifier = Modifier.weight(1f),
                     )
                     Text(
@@ -143,7 +157,7 @@ fun LayeredHero(
                             "${t.count} cards"
                         },
                         style = MaterialTheme.typography.labelLarge,
-                        color = MnemoColors.onCoral,
+                        color = ink,
                     )
                     if (on) {
                         Spacer(Modifier.width(10.dp))
