@@ -5,6 +5,7 @@ import app.mnemo.di.AppGraph
 import app.mnemo.domain.model.DAY_MS
 import app.mnemo.platform.deleteAppFile
 import app.mnemo.platform.listAppFiles
+import app.mnemo.platform.logged
 import app.mnemo.platform.readAppFile
 import app.mnemo.platform.writeAppFile
 import kotlinx.coroutines.Dispatchers
@@ -83,5 +84,5 @@ object DeckTrash {
             val deck = byId[deckId] ?: b.decks.firstOrNull { it.parentId == null } ?: return null
             val path = generateSequence(deck) { d -> d.parentId?.let { byId[it] } }.map { it.name }.toList().reversed()
             Entry(name, path.joinToString("::"), deletedAt(name) ?: b.exportedAt, b.cards.size)
-        }.getOrNull()
+        }.logged("Read deleted deck $name").getOrNull()
 }

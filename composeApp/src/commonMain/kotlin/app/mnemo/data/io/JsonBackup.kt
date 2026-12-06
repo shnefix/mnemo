@@ -6,8 +6,11 @@ import app.mnemo.data.db.encodeFields
 import app.mnemo.data.db.encodeTags
 import app.mnemo.data.db.json
 import app.mnemo.di.AppGraph
+import app.mnemo.domain.cards.CardGenerator
+import app.mnemo.domain.model.CardTemplate
 import app.mnemo.domain.model.DeckSettings
 import app.mnemo.domain.model.NoteKind
+import app.mnemo.domain.model.NoteType
 import app.mnemo.platform.SystemClock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -52,6 +55,8 @@ object JsonBackup {
         val kind: String,
         val fieldsJson: String,
         val templatesJson: String,
+        val uid: String? = null,
+        val updatedAt: Long = 0,
     )
 
     @Serializable data class BNote(
@@ -206,6 +211,8 @@ object JsonBackup {
                         it.kind,
                         it.fields_json,
                         it.templates_json,
+                        it.uid,
+                        it.updated_at,
                     )
                 },
             notes =
@@ -313,20 +320,36 @@ object JsonBackup {
             val db = graph.db
             var imported = 0
             db.transaction {
-                // Note types: built-in ones match by kind, your own ("custom") by name.
+                // Note types: built-in ones match by kind, your own ("custom") by uid, then by
+                // name (backups from before uids). The side edited last wins for name, fields
+                // and templates, so template edits reach the other device.
                 val existingTypes = db.noteTypeQueries.selectAll().executeAsList()
                 val typeMap = HashMap<Long, Long>()
                 backup.noteTypes.forEach { t ->
                     val match =
                         if (t.kind == NoteKind.Custom.code) {
-                            existingTypes.firstOrNull { it.kind == t.kind && it.name == t.name }
+                            existingTypes.firstOrNull { it.kind == t.kind && t.uid != null && it.uid == t.uid }
+                                ?: existingTypes.firstOrNull { it.kind == t.kind && it.name == t.name }
                         } else {
                             existingTypes.firstOrNull { it.kind == t.kind }
                         }
                     typeMap[t.id] =
-                        match?.id ?: run {
-                            db.noteTypeQueries.insert(t.name, t.kind, t.fieldsJson, t.templatesJson)
+                        if (match == null) {
+                            db.noteTypeQueries.insertSynced(t.name, t.kind, t.fieldsJson, t.templatesJson, t.uid, t.updatedAt)
                             db.noteTypeQueries.lastInsertId().executeAsOne()
+                        } else {
+                            if (t.kind == NoteKind.Custom.code && t.uid != null && match.uid != t.uid) {
+                                // Same type made on both sides before uids: keep one identity.
+                                if (t.uid < (match.uid ?: "")) db.noteTypeQueries.setUid(t.uid, match.id)
+                            }
+                            if (merge &&
+                                t.updatedAt > match.updated_at &&
+                                (t.name != match.name || t.fieldsJson != match.fields_json || t.templatesJson != match.templates_json)
+                            ) {
+                                applySyncedType(db, match, t)
+                                imported += 1
+                            }
+                            match.id
                         }
                 }
                 // Decks: parents first (by order in backup, then re-pass until all resolved).
@@ -525,4 +548,46 @@ object JsonBackup {
             }
             imported
         }
+
+    /**
+     * Takes the other device's newer version of a note type. Cards follow their template by
+     * name (so a template removed or moved there is removed or moved here); when names are
+     * not unique they follow by position. Templates new to this device get their cards.
+     */
+    private fun applySyncedType(
+        db: app.mnemo.db.MnemoDatabase,
+        local: app.mnemo.db.Note_type,
+        incoming: BNoteType,
+    ) {
+        val oldTemplates = runCatching { json.decodeFromString<List<CardTemplate>>(local.templates_json) }.getOrDefault(emptyList())
+        val newTemplates = runCatching { json.decodeFromString<List<CardTemplate>>(incoming.templatesJson) }.getOrNull() ?: return
+        val newFields = runCatching { json.decodeFromString<List<String>>(incoming.fieldsJson) }.getOrNull() ?: return
+        db.noteTypeQueries.update(incoming.name, incoming.fieldsJson, incoming.templatesJson, incoming.updatedAt, local.id)
+        val byName =
+            oldTemplates.map { it.name }.distinct().size == oldTemplates.size &&
+                newTemplates.map { it.name }.distinct().size == newTemplates.size
+        val remap: (Int) -> Int? = { old ->
+            if (byName) {
+                oldTemplates.getOrNull(old)?.let { o -> newTemplates.indexOfFirst { it.name == o.name }.takeIf { it >= 0 } }
+            } else {
+                old.takeIf { it < newTemplates.size }
+            }
+        }
+        val type = NoteType(local.id, incoming.name, NoteKind.fromCode(local.kind), newFields, newTemplates)
+        val now = SystemClock.now()
+        db.noteQueries.selectByType(local.id).executeAsList().forEach { row ->
+            val present = HashSet<Int>()
+            db.cardQueries.selectByNote(row.id).executeAsList().forEach { card ->
+                val to = remap(card.template_index.toInt())
+                when {
+                    to == null || to in present -> db.cardQueries.delete(card.id)
+                    to.toLong() != card.template_index -> db.cardQueries.setTemplateIndex(to.toLong(), card.id)
+                }
+                if (to != null) present += to
+            }
+            CardGenerator.templateIndices(type, decodeFields(row.fields_json)).filter { it !in present }.forEach { idx ->
+                db.cardQueries.insert(row.id, idx.toLong(), now)
+            }
+        }
+    }
 }

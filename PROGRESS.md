@@ -1,5 +1,50 @@
 # Progress
 
+## Done — Template sync, error log coverage, smaller files (6 Dec 2026)
+
+- **Note type edits sync**: note types carry a `uid` and `updated_at` (schema v4, `3.sqm`). In a
+  sync the side edited last wins for name, fields and templates; cards follow their template by
+  name (a template removed or moved on one phone is removed or moved on the other), and new
+  templates get their cards. Types made on both phones before uids converge on one uid.
+  Test: `SyncMergeTest.templateEditsOnOnePhoneReachTheOther`.
+- **Error log coverage**: `Result.logged(where)` (`platform/ErrorLog.kt`) writes a failure to
+  Settings › Error log. Used by cloud sync, the daily cloud copy, the backup copy outside the
+  app, every import / export / restore button, the deck catalog and reading the deck trash.
+  "Back up now" says "Backup failed" instead of "Nothing to back up yet" when it fails.
+- **Smaller files**: `ui/review/ReviewScreen.kt` (was ~1,900 lines) is split into
+  `ReviewScreen` (screen, top bar, toast), `ReviewCard` (card, swipe), `ReviewAnswer` (answer,
+  choices, Arabic, listen, typed feedback, Markdown helpers), `ReviewGrades`, `ReviewStealth`
+  and `ReviewFinished`. Settings' groups and rows, account / cloud copies and the updates / AI
+  sections moved to `SettingsComponents`, `AccountSettings` and `MoreSettings`.
+- `design/` (audit screenshots, mock-ups) is gitignored.
+
+## Done — Modes, stealth, catalog, recap (3–6 Dec 2026)
+
+- **Deck catalog** (`data/catalog/DeckCatalog.kt`, `catalog/`): decks are downloaded instead of
+  built into the app. Decks › Get decks shows a 3×3 grid of tiles (more scroll); a tile downloads
+  or updates its deck. Published: English (B1–B2), English B2 practice, German A0 and A1, AI & ML,
+  AI Engineering (Chip Huyen), Polite English (8 sub-decks), Hands-On LLMs (218 cards, one
+  sub-deck per chapter). Book decks share one generator, `scripts/seed/book_deck.py`.
+- **Study modes** (`domain/review/StudyModes.kt`, `ui/today/ModeSheet.kt`): a button on Today
+  opens a sheet to study General or a saved set of decks. In a mode Decks shows only the mode's
+  decks (and sub-decks) unless you ask for all; other decks stay listed on Today. Modes can have
+  their own reminder; deleting one offers Undo.
+- **Quick focus, deck pause** (`DeckPause.kt`), a slipping-deck tip and a daily goal ring on Today.
+- **Stealth** (`CustomStudy.Stealth`): read a deck with the answers already showing, no grading
+  and nothing rescheduled. Page back and forth, or jump to a card number or a chapter (sub-deck).
+- **Review**: swipe all four ways to grade (left Again, right Good, up Easy, down Hard) with a
+  card-stack look in the grade colours, a pill while dragging and a haptic tick; no double
+  grading on fast taps; grading uses the stored card so Browse edits are kept. Session summary:
+  cards, minutes, percent right, streak and how many come back soon.
+- **Weekly recap** (`domain/stats/WeeklyRecap.kt`) on Today, Monday to Wednesday.
+- **Photo to cards** (`ui/editor/PhotoCards.kt`, `platform/Ai.kt`): turns a photo into cards with
+  Claude, using your own Anthropic API key (Settings › AI).
+- **Update sheet** (`ui/update/`): version jump, size, what's new from every release since yours,
+  progress with time left, resume after a cut-off download, hide, cancel, skip a version.
+- **Safety**: automatic backups keep 7 and also run from the daily alarm; the backup file is a
+  zip with media (`FullBackup`); settings are written atomically; Settings › Error log; Undo after
+  deleting a deck, resetting cards or deleting a mode. The reminder receiver is not exported.
+
 ## Done — Review fixes and Arabic help (3 Dec 2026)
 
 - **Today** (phone): no "Ready for today?" heading; the page starts with Due now.
@@ -181,8 +226,10 @@
 
 ## Known issues / gaps
 
-- Custom note types sync to other phones when first created, but later template edits do not.
-  Exported `.apkg` files are checked by re-importing them here, not yet in Anki itself.
+- Exported `.apkg` files are checked by re-importing them here, not yet in Anki itself.
+- A template edited on both phones between two syncs keeps only the later edit.
+- Cloud sync failures are logged on every attempt, so a long time offline fills the error log
+  (it keeps the newest ~48,000 characters).
   Imported image-occlusion notes keep their cards but not Anki's review history for them.
 - `.apkg` import maps note types by shape: Basic-like types with more than two fields fold the
   extra fields into Back with their names; custom templates (CSS, conditional sections) are

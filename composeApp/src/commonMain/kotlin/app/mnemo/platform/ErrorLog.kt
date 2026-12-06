@@ -1,5 +1,8 @@
 package app.mnemo.platform
 
+/** Writes a failure to the error log (Settings › Error log) and passes the result on unchanged. */
+fun <T> Result<T>.logged(where: String): Result<T> = onFailure { ErrorLog.record(where, it) }
+
 /**
  * Problems the app ran into, newest last, in `errors.log` in the app data folder: a crash,
  * a failed sync, a download that stopped. Settings › Error log shows it, to copy and send.

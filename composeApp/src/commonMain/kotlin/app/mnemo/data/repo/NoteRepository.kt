@@ -72,7 +72,7 @@ class NoteRepository(
     ) = withContext(Dispatchers.IO) {
         val now = clock.now()
         db.transaction {
-            types.update(type.name, json.encodeToString(type.fields), json.encodeToString(type.templates), type.id)
+            types.update(type.name, json.encodeToString(type.fields), json.encodeToString(type.templates), now, type.id)
             removedTemplates.sortedDescending().forEach { idx ->
                 cards.deleteByTypeTemplate(idx.toLong(), type.id)
                 cards.shiftTemplatesDown(idx.toLong(), type.id)

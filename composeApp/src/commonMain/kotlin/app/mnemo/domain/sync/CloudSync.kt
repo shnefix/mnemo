@@ -5,6 +5,7 @@ import app.mnemo.di.AppGraph
 import app.mnemo.domain.stats.localDate
 import app.mnemo.platform.Cloud
 import app.mnemo.platform.Prefs
+import app.mnemo.platform.logged
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -87,7 +88,7 @@ object CloudSync {
                     keepDailyCopy(graph, null)
                 }
                 changed
-            }.fold(
+            }.logged("Cloud sync").fold(
                 onSuccess = {
                     _status.value = Status.Done(graph.clock.now(), it)
                     it
@@ -119,7 +120,7 @@ object CloudSync {
             Cloud.saveHistory(day, export ?: JsonBackup.export(graph))
             Prefs.set(HISTORY_DAY, day)
             Cloud.listHistory().drop(HISTORY_KEEP).forEach { Cloud.deleteHistory(it) }
-        }
+        }.logged("Cloud daily copy")
     }
 
     private fun dayKey(epochMillis: Long): String {

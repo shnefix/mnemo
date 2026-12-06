@@ -3,7 +3,9 @@ package app.mnemo
 import app.mnemo.data.db.DriverFactory
 import app.mnemo.data.io.JsonBackup
 import app.mnemo.di.AppGraph
+import app.mnemo.domain.model.CardTemplate
 import app.mnemo.domain.model.NoteKind
+import app.mnemo.domain.model.NoteType
 import app.mnemo.platform.Clock
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -149,6 +151,67 @@ class SyncMergeTest {
                     .executeAsList()
                     .size,
             )
+        }
+
+    @Test
+    fun templateEditsOnOnePhoneReachTheOther() =
+        runBlocking {
+            val clock = TestClock(1_750_000_000_000L)
+            val a = graph(clock)
+            val b = graph(clock)
+            val deck = a.decks.createByPath("Types")
+            val draft =
+                NoteType(
+                    0,
+                    "Word pair",
+                    NoteKind.Custom,
+                    listOf("Front", "Back", "Extra"),
+                    listOf(
+                        CardTemplate("Forward", "{{Front}}", "{{Back}}"),
+                        CardTemplate("Backward", "{{Back}}", "{{Front}}"),
+                    ),
+                )
+            val typeId = a.notes.createNoteType(draft)
+            clock.time += 1000
+            a.notes.create(deck, a.notes.noteType(typeId)!!, mapOf("Front" to "Hund", "Back" to "dog", "Extra" to "pet"), emptyList())
+            JsonBackup.merge(b, JsonBackup.export(a))
+
+            // A renames the type, drops "Forward", rewords "Backward" and adds "Extra card".
+            clock.time += 60_000
+            val edited =
+                draft.copy(
+                    id = typeId,
+                    name = "Vocabulary pair",
+                    templates =
+                        listOf(
+                            CardTemplate("Backward", "{{Back}} = ?", "{{Front}}"),
+                            CardTemplate("Extra card", "{{Extra}}", "{{Front}}"),
+                        ),
+                )
+            a.notes.updateNoteType(edited, removedTemplates = listOf(0))
+            assertEquals(true, JsonBackup.merge(b, JsonBackup.export(a)) > 0)
+
+            val typesB = b.notes.noteTypes().filter { it.kind == NoteKind.Custom }
+            assertEquals(listOf("Vocabulary pair"), typesB.map { it.name })
+            assertEquals(edited.templates, typesB.single().templates)
+
+            fun templatesOf(g: AppGraph): List<Long> {
+                val note =
+                    g.db.noteQueries
+                        .selectAll()
+                        .executeAsList()
+                        .first { it.fields_json.contains("Hund") }
+                return g.db.cardQueries
+                    .selectByNote(note.id)
+                    .executeAsList()
+                    .map { it.template_index }
+            }
+            assertEquals(listOf(0L, 1L), templatesOf(a))
+            assertEquals(templatesOf(a), templatesOf(b))
+            // Nothing new the second time, in either direction.
+            assertEquals(0, JsonBackup.merge(b, JsonBackup.export(a)))
+            assertEquals(0, JsonBackup.merge(a, JsonBackup.export(b)))
+            assertEquals(1, a.notes.noteTypes().count { it.kind == NoteKind.Custom })
         }
 }
 

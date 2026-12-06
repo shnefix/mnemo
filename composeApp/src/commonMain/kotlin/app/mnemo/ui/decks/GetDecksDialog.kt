@@ -39,6 +39,7 @@ import app.mnemo.data.catalog.CatalogEntry
 import app.mnemo.data.catalog.DeckCatalog
 import app.mnemo.di.AppGraph
 import app.mnemo.platform.decodeImage
+import app.mnemo.platform.logged
 import app.mnemo.ui.theme.MnemoColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -64,6 +65,7 @@ fun GetDecksDialog(
 
     LaunchedEffect(Unit) {
         runCatching { withContext(Dispatchers.Default) { DeckCatalog.fetchIndex() } }
+            .logged("Load deck catalog")
             .onSuccess { entries = it.decks }
             .onFailure { error = "Could not load the deck list. Check your internet connection." }
     }
@@ -107,7 +109,7 @@ fun GetDecksDialog(
                                                 withContext(Dispatchers.Default) {
                                                     DeckCatalog.download(graph, entry) { status = it }
                                                 }
-                                            }.fold(
+                                            }.logged("Download deck ${entry.id}").fold(
                                                 { n -> "${entry.name}: $n cards added or updated." },
                                                 { "Download failed: ${it.message}" },
                                             )

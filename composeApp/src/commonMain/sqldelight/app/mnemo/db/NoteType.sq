@@ -3,8 +3,15 @@ CREATE TABLE note_type (
     name TEXT NOT NULL,
     kind TEXT NOT NULL,              -- basic | reversed | cloze | type | vocab | occlusion | custom
     fields_json TEXT NOT NULL,       -- ["Front","Back"]
-    templates_json TEXT NOT NULL     -- [{"name":"Card 1","front":"{{Front}}","back":"{{Back}}"}]
+    templates_json TEXT NOT NULL,    -- [{"name":"Card 1","front":"{{Front}}","back":"{{Back}}"}]
+    uid TEXT,                        -- stable identity across devices (sync); filled by note_type_uid
+    updated_at INTEGER NOT NULL DEFAULT 0 -- last edit (ms); the newer side wins in a sync
 );
+
+CREATE TRIGGER note_type_uid AFTER INSERT ON note_type WHEN new.uid IS NULL
+BEGIN
+    UPDATE note_type SET uid = lower(hex(randomblob(16))) WHERE id = new.id;
+END;
 
 selectAll:
 SELECT * FROM note_type ORDER BY id;
@@ -18,6 +25,9 @@ SELECT * FROM note_type WHERE kind = ? LIMIT 1;
 insert:
 INSERT INTO note_type(name, kind, fields_json, templates_json) VALUES (?, ?, ?, ?);
 
+insertSynced:
+INSERT INTO note_type(name, kind, fields_json, templates_json, uid, updated_at) VALUES (?, ?, ?, ?, ?, ?);
+
 lastInsertId:
 SELECT last_insert_rowid();
 
@@ -25,7 +35,11 @@ count:
 SELECT count(*) FROM note_type;
 
 update:
-UPDATE note_type SET name = ?, fields_json = ?, templates_json = ? WHERE id = ?;
+UPDATE note_type SET name = ?, fields_json = ?, templates_json = ?, updated_at = ? WHERE id = ?;
+
+-- A sync adopting the other device's identity for a type both sides already had.
+setUid:
+UPDATE note_type SET uid = ? WHERE id = ?;
 
 delete:
 DELETE FROM note_type WHERE id = ?;

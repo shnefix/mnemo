@@ -1,0 +1,10 @@
+-- Note types get a stable identity and an edit time, so template edits sync between devices.
+ALTER TABLE note_type ADD COLUMN uid TEXT;
+ALTER TABLE note_type ADD COLUMN updated_at INTEGER NOT NULL DEFAULT 0;
+
+UPDATE note_type SET uid = lower(hex(randomblob(16))) WHERE uid IS NULL;
+
+CREATE TRIGGER note_type_uid AFTER INSERT ON note_type WHEN new.uid IS NULL
+BEGIN
+    UPDATE note_type SET uid = lower(hex(randomblob(16))) WHERE id = new.id;
+END;

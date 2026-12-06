@@ -1,14 +1,17 @@
 # Mnemo
 
-A spaced-repetition app that keeps Anki's proven scheduling and adds AI that creates,
-grades and connects your cards. Kotlin + Compose Multiplatform, one codebase for Android
-and desktop, local-first SQLite, OLED-dark UI.
+A spaced-repetition app built on Anki's proven scheduling (FSRS). Kotlin + Compose
+Multiplatform, one codebase for Android and desktop, local-first SQLite, OLED-dark UI.
 
-**Status: Phase 2 (Anki import + polish).** Decks, four note types, FSRS scheduling with
-learning steps, review with undo/keyboard shortcuts/swipe, Browse with search, Today
-dashboard, Stats, a manual knowledge graph, `.apkg` import with media and review history,
-CSV import, JSON backup, onboarding, OLED dark / light themes. See
-[PROGRESS.md](PROGRESS.md) for what's next.
+**What it does today:** decks with sub-decks and six note types (plus your own), FSRS
+scheduling with learning steps, review with swipe-to-grade in four directions, undo,
+keyboard shortcuts, Type / Speak / dictation modes and choice buttons; study modes (a
+saved set of decks) and stealth reading; Today with a daily goal, weekly recap and
+reminders; Browse, Stats and a knowledge graph; decks downloaded from a catalog
+(`catalog/`); `.apkg` import and export with media and review history, CSV and Markdown
+import; Google sync between phones, daily automatic backups, a zip backup file, an error
+log and self-updates from GitHub releases. One AI feature, Photo to cards, uses your own
+Anthropic API key. See [PROGRESS.md](PROGRESS.md) for the details and known gaps.
 
 ## Run it
 

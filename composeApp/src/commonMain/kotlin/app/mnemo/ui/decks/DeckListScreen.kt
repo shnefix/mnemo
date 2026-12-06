@@ -55,6 +55,7 @@ import app.mnemo.LocalAppGraph
 import app.mnemo.data.io.ApkgImporter
 import app.mnemo.domain.review.StudyModes
 import app.mnemo.platform.Prefs
+import app.mnemo.platform.logged
 import app.mnemo.platform.rememberFilePicker
 import app.mnemo.ui.components.EmptyState
 import app.mnemo.ui.components.IconActionButton
@@ -119,7 +120,7 @@ fun DeckListScreen(
             message = "Importing ${file.name}…"
             scope.launch {
                 message =
-                    runCatching { ApkgImporter.import(graph, file.bytes) }.fold(
+                    runCatching { ApkgImporter.import(graph, file.bytes) }.logged("Import .apkg").fold(
                         { r -> "Imported ${r.notes} notes and ${r.cards} cards into ${r.decks} decks" },
                         { "Import failed: ${it.message}" },
                     )

@@ -147,6 +147,9 @@ SELECT due FROM card WHERE state != 0 AND suspended = 0;
 deleteByTypeTemplate:
 DELETE FROM card WHERE template_index = :index AND note_id IN (SELECT id FROM note WHERE note_type_id = :typeId);
 
+setTemplateIndex:
+UPDATE card SET template_index = ? WHERE id = ?;
+
 shiftTemplatesDown:
 UPDATE card SET template_index = template_index - 1
 WHERE template_index > :index AND note_id IN (SELECT id FROM note WHERE note_type_id = :typeId);

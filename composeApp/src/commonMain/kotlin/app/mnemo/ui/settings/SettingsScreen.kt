@@ -1,9 +1,6 @@
 package app.mnemo.ui.settings
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -19,16 +16,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -37,12 +31,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.mnemo.LocalAppGraph
 import app.mnemo.data.io.ApkgExporter
@@ -58,6 +48,7 @@ import app.mnemo.domain.reminder.Reminder
 import app.mnemo.domain.stats.DayStart
 import app.mnemo.platform.ReminderScheduler
 import app.mnemo.platform.appDataDir
+import app.mnemo.platform.logged
 import app.mnemo.platform.refreshWidgets
 import app.mnemo.platform.rememberFilePicker
 import app.mnemo.platform.rememberFolderPicker
@@ -147,7 +138,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
             busy = true
             message = "Importing ${file.name}…"
             scope.launch {
-                val result = runCatching { ApkgImporter.import(graph, file.bytes) }
+                val result = runCatching { ApkgImporter.import(graph, file.bytes) }.logged("Import .apkg")
                 message =
                     result.fold(
                         { r ->
@@ -184,7 +175,15 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                     message = "Importing ${folder.files.size} files from ${folder.name}…"
                     scope.launch {
                         val docs = folder.files.map { MarkdownImporter.Doc(it.path, it.text) }
-                        val result = runCatching { MarkdownImporter.import(graph, deck.id, docs, titleFallback = titleFallback) }
+                        val result =
+                            runCatching {
+                                MarkdownImporter.import(
+                                    graph,
+                                    deck.id,
+                                    docs,
+                                    titleFallback = titleFallback,
+                                )
+                            }.logged("Import Markdown")
                         message =
                             result.fold(
                                 { r ->
@@ -215,7 +214,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                     runCatching {
                         app.mnemo.data.io.FullBackup
                             .restore(graph, file.bytes)
-                    }
+                    }.logged("Restore backup file")
                 message = n.fold({ "Restored $it notes" }, { "Restore failed: ${it.message}" })
                 refresh()
             }
@@ -229,7 +228,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
             }
             busy = true
             scope.launch {
-                val n = runCatching { JsonBackup.merge(graph, file.text) }
+                val n = runCatching { JsonBackup.merge(graph, file.text) }.logged("Sync from file")
                 message = n.fold({ "Synced: $it notes added or updated" }, { "Sync failed: ${it.message}" })
                 busy = false
                 refreshWidgets()
@@ -511,7 +510,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                                         } else {
                                             "Exported ${r.notes} notes, ${r.cards} cards, ${r.reviews} reviews and ${r.media} media files to $path"
                                         }
-                                    }.getOrElse { "Export failed: ${it.message}" }
+                                    }.logged("Export .apkg").getOrElse { "Export failed: ${it.message}" }
                                 busy = false
                             }
                         })
@@ -552,7 +551,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                                                 .export(graph),
                                             "application/zip",
                                         )
-                                    }
+                                    }.logged("Save backup file")
                                 message =
                                     path.fold(
                                         { if (it != null) "Backup written to $it" else "Export cancelled" },
@@ -591,7 +590,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                             MnemoButton("Restore", height = 36.dp, enabled = !busy, onClick = {
                                 busy = true
                                 scope.launch {
-                                    val n = runCatching { AutoBackup.restore(graph, b.name) }
+                                    val n = runCatching { AutoBackup.restore(graph, b.name) }.logged("Restore daily backup")
                                     message = n.fold({ "Restored $it notes from ${b.label}" }, { "Restore failed: ${it.message}" })
                                     busy = false
                                     refresh()
@@ -602,9 +601,13 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                     Spacer(Modifier.height(8.dp))
                     MnemoButton("Back up now", icon = MnemoIcons.Export, enabled = !busy, onClick = {
                         scope.launch {
-                            val name = runCatching { AutoBackup.runIfDue(graph, force = true) }.getOrNull()
+                            val result = runCatching { AutoBackup.runIfDue(graph, force = true) }.logged("Back up now")
                             backups = AutoBackup.list()
-                            message = if (name != null) "Backup written: $name" else "Nothing to back up yet"
+                            message =
+                                result.fold(
+                                    { name -> if (name != null) "Backup written: $name" else "Nothing to back up yet" },
+                                    { "Backup failed: ${it.message}" },
+                                )
                         }
                     })
                 }
@@ -636,7 +639,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                             MnemoButton("Restore", height = 36.dp, enabled = !busy, onClick = {
                                 busy = true
                                 scope.launch {
-                                    val n = runCatching { DeckTrash.restore(graph, t) }
+                                    val n = runCatching { DeckTrash.restore(graph, t) }.logged("Restore deleted deck")
                                     message = n.fold({ "Restored “${t.deckPath}” ($it notes)" }, { "Restore failed: ${it.message}" })
                                     trash = runCatching { DeckTrash.list(graph.clock.now()) }.getOrDefault(emptyList())
                                     busy = false
@@ -720,298 +723,6 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                 }
             }
             Spacer(Modifier.height(16.dp))
-        }
-    }
-}
-
-/** A titled group of rows on one rounded surface. */
-@Composable
-private fun SettingsGroup(
-    title: String,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Column {
-        Box(Modifier.padding(start = 4.dp)) { Eyebrow(title) }
-        Spacer(Modifier.height(8.dp))
-        Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(MnemoColors.surface2),
-            content = content,
-        )
-    }
-}
-
-/** One setting: icon, name, one-line hint and current value; tapping it opens its controls underneath. */
-@Composable
-private fun SettingRow(
-    title: String,
-    hint: String,
-    icon: ImageVector,
-    tint: Color,
-    value: String,
-    first: Boolean,
-    open: Boolean,
-    onToggle: () -> Unit,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    if (!first) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .padding(start = 60.dp)
-                .height(1.dp)
-                .background(MnemoColors.outline),
-        )
-    }
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 60.dp)
-            .clickable(role = Role.Button, onClick = onToggle)
-            .padding(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            Modifier.size(32.dp).clip(RoundedCornerShape(10.dp)).background(tint),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(icon, contentDescription = null, tint = MnemoColors.onLime, modifier = Modifier.size(18.dp))
-        }
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleSmall, color = MnemoColors.text)
-            Text(
-                hint,
-                style = MaterialTheme.typography.bodySmall,
-                color = MnemoColors.text2,
-                // Two lines, so the hint reads in full next to a value.
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-        if (value.isNotEmpty()) {
-            Spacer(Modifier.width(8.dp))
-            Text(value, style = MaterialTheme.typography.labelLarge, color = MnemoColors.text2, maxLines = 1)
-        }
-        Spacer(Modifier.width(6.dp))
-        Icon(
-            MnemoIcons.Chevron,
-            contentDescription = if (open) "Close" else "Open",
-            tint = MnemoColors.text3,
-            modifier = Modifier.size(16.dp).rotate(if (open) 90f else 0f),
-        )
-    }
-    if (open) {
-        Column(Modifier.fillMaxWidth().padding(start = 60.dp, end = 16.dp, bottom = 16.dp), content = content)
-    }
-}
-
-@Composable
-private fun Hint(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = MnemoColors.text2)
-    Spacer(Modifier.height(10.dp))
-}
-
-/** Google account: the same decks and progress on every phone signed in to it. */
-@Composable
-private fun AccountSection(graph: app.mnemo.di.AppGraph) {
-    if (!app.mnemo.platform.Cloud.supported) return
-    val scope = rememberCoroutineScope()
-    val status by app.mnemo.domain.sync.CloudSync.status
-        .collectAsState()
-    var email by remember {
-        mutableStateOf(
-            app.mnemo.platform.Cloud
-                .userEmail(),
-        )
-    }
-    var error by remember { mutableStateOf<String?>(null) }
-    Text(
-        if (email == null) {
-            "Sign in with Google on each phone to keep the same decks and progress on all of them. " +
-                "Syncs by itself when you open and leave the app."
-        } else {
-            "Signed in as $email. " +
-                when (val st = status) {
-                    is app.mnemo.domain.sync.CloudSync.Status.Syncing -> "Syncing…"
-                    is app.mnemo.domain.sync.CloudSync.Status.Done ->
-                        "Synced${if (st.changed > 0) " — ${st.changed} notes updated from your other phone" else ""}."
-                    is app.mnemo.domain.sync.CloudSync.Status.Failed -> "Last sync failed: ${st.message}"
-                    else -> ""
-                }
-        },
-        style = MaterialTheme.typography.bodySmall,
-        color = MnemoColors.text2,
-    )
-    error?.let {
-        Spacer(Modifier.height(4.dp))
-        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
-    }
-    Spacer(Modifier.height(8.dp))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (email == null) {
-            MnemoButton("Sign in with Google", onClick = {
-                scope.launch {
-                    error = null
-                    app.mnemo.domain.sync.CloudSync
-                        .signIn(graph)
-                        .onSuccess { email = it }
-                        .onFailure { error = "Sign-in failed: ${it.message}" }
-                }
-            })
-        } else {
-            MnemoButton(
-                "Sync now",
-                enabled = status !is app.mnemo.domain.sync.CloudSync.Status.Syncing,
-                onClick = {
-                    scope.launch {
-                        app.mnemo.domain.sync.CloudSync
-                            .sync(graph)
-                    }
-                },
-            )
-            MnemoButton("Sign out", onClick = {
-                scope.launch {
-                    app.mnemo.domain.sync.CloudSync
-                        .signOut()
-                    email = null
-                }
-            })
-        }
-    }
-    if (email != null) CloudHistory(graph)
-}
-
-/** The daily cloud copies: a way back when a deletion has already synced to every phone. */
-@Composable
-private fun CloudHistory(graph: app.mnemo.di.AppGraph) {
-    val scope = rememberCoroutineScope()
-    var days by remember { mutableStateOf<List<String>?>(null) }
-    var note by remember { mutableStateOf<String?>(null) }
-    var busy by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        days =
-            runCatching {
-                app.mnemo.domain.sync.CloudSync
-                    .history()
-            }.getOrDefault(emptyList())
-    }
-    Spacer(Modifier.height(16.dp))
-    Eyebrow("Cloud copies")
-    Spacer(Modifier.height(6.dp))
-    Text(
-        "One copy a day, the last ${app.mnemo.domain.sync.CloudSync.HISTORY_KEEP} kept. Restoring brings back what that day had " +
-            "and this phone has lost; nothing here is duplicated or undone." + (note?.let { " $it" } ?: ""),
-        style = MaterialTheme.typography.bodySmall,
-        color = MnemoColors.text2,
-    )
-    Spacer(Modifier.height(8.dp))
-    when (val d = days) {
-        null -> Text("Loading…", style = MaterialTheme.typography.bodySmall, color = MnemoColors.text3)
-        emptyList<String>() ->
-            Text(
-                "No cloud copy yet; the first is made at the next sync.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MnemoColors.text3,
-            )
-        else ->
-            d.forEach { day ->
-                Row(
-                    Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(
-                        "${day.substring(6, 8)}.${day.substring(4, 6)}.${day.substring(0, 4)}",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MnemoColors.text,
-                        modifier = Modifier.weight(1f),
-                    )
-                    MnemoButton("Restore", height = 36.dp, enabled = !busy, onClick = {
-                        busy = true
-                        scope.launch {
-                            note =
-                                runCatching {
-                                    app.mnemo.domain.sync.CloudSync
-                                        .restoreFromHistory(graph, day)
-                                }.fold({ "Restored $it notes." }, { "Restore failed: ${it.message}" })
-                            busy = false
-                        }
-                    })
-                }
-            }
-    }
-}
-
-@Composable
-private fun UpdatesSection() {
-    if (!app.mnemo.platform.Updater.supported) return
-    val scope = rememberCoroutineScope()
-    var note by remember { mutableStateOf<String?>(null) }
-    Text(
-        "Version ${app.mnemo.platform.Updater.currentVersionName()}. New versions are checked for each time the app opens." +
-            (note?.let { " $it" } ?: ""),
-        style = MaterialTheme.typography.bodySmall,
-        color = MnemoColors.text2,
-    )
-    Spacer(Modifier.height(8.dp))
-    MnemoButton("Check for updates", onClick = {
-        scope.launch {
-            note = "Checking…"
-            val u =
-                app.mnemo.platform.Updater
-                    .check()
-            note =
-                if (u == null) {
-                    "You have the latest version."
-                } else {
-                    app.mnemo.ui.update.UpdateCenter
-                        .show(u, manual = true)
-                    null
-                }
-        }
-    })
-}
-
-/** Settings › AI: the user's own Anthropic API key, used only for Photo to cards. */
-@Composable
-private fun AiKeySection(onChanged: () -> Unit) {
-    var entered by remember { mutableStateOf("") }
-    var saved by remember { mutableStateOf(app.mnemo.platform.Ai.apiKey) }
-    Hint(
-        "Photo to cards sends the photo to Claude (Anthropic) with your own API key. " +
-            "Create a key at console.anthropic.com › API keys and paste it here. It stays on this device; " +
-            "everything else in Mnemo works offline without it.",
-    )
-    saved?.let { k ->
-        Text(
-            "Saved key: ${k.take(10)}…${k.takeLast(4)}",
-            style = MaterialTheme.typography.bodyMedium,
-            color = MnemoColors.text,
-        )
-        Spacer(Modifier.height(8.dp))
-    }
-    MnemoTextField(
-        value = entered,
-        onValueChange = { entered = it },
-        placeholder = if (saved == null) "sk-ant-…" else "Paste a new key to replace it",
-        singleLine = true,
-    )
-    Spacer(Modifier.height(8.dp))
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        MnemoButton("Save key", primary = true, enabled = entered.isNotBlank(), onClick = {
-            app.mnemo.platform.Ai
-                .saveKey(entered)
-            saved = app.mnemo.platform.Ai.apiKey
-            entered = ""
-            onChanged()
-        })
-        if (saved != null) {
-            MnemoButton("Remove key", danger = true, onClick = {
-                app.mnemo.platform.Ai
-                    .saveKey("")
-                saved = null
-                onChanged()
-            })
         }
     }
 }

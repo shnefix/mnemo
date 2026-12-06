@@ -4,6 +4,7 @@ import app.mnemo.di.AppGraph
 import app.mnemo.platform.appFileSize
 import app.mnemo.platform.deleteAppFile
 import app.mnemo.platform.listAppFiles
+import app.mnemo.platform.logged
 import app.mnemo.platform.readAppFile
 import app.mnemo.platform.saveSharedBackup
 import app.mnemo.platform.writeAppFile
@@ -67,7 +68,7 @@ object AutoBackup {
             list().drop(KEEP).forEach { deleteAppFile("$DIR/${it.name}") }
         }
         // A second copy outside the app, which survives uninstalling it.
-        runCatching { saveSharedBackup(name, text, PREFIX, KEEP) }
+        runCatching { saveSharedBackup(name, text, PREFIX, KEEP) }.logged("Backup copy outside the app")
         return name
     }
 
