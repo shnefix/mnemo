@@ -41,6 +41,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
@@ -227,7 +228,11 @@ fun TodayScreen(
                     state.decks.forEach { d ->
                         Box(Modifier.fillMaxWidth().height(1.dp).background(MnemoColors.outline))
                         Row(
-                            Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp),
+                            Modifier
+                                .fillMaxWidth()
+                                .alpha(
+                                    if (d.inMode) 1f else OUT_OF_MODE_ALPHA,
+                                ).padding(horizontal = 20.dp, vertical = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
@@ -462,6 +467,8 @@ private fun DeckStrip(
                 Modifier
                     // Narrow enough that the third card clearly peeks in: the row scrolls.
                     .width(150.dp)
+                    // Decks outside the current mode: still there, but quieter than the mode's own.
+                    .alpha(if (d.inMode) 1f else OUT_OF_MODE_ALPHA)
                     .height(92.dp)
                     .clip(RoundedCornerShape(20.dp))
                     .background(MnemoColors.surface2)
@@ -827,3 +834,6 @@ private fun RecapNumber(
         Text(label, style = MaterialTheme.typography.labelSmall, color = MnemoColors.text2, maxLines = 1)
     }
 }
+
+/** How faint a deck outside the current study mode is drawn on Today. */
+private const val OUT_OF_MODE_ALPHA = 0.55f

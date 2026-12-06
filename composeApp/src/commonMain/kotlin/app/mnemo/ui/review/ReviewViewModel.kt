@@ -63,11 +63,13 @@ data class ReviewUiState(
     val leechThreshold: Int = 8,
     /** A preview (custom study without rescheduling): grades change nothing. */
     val previewOnly: Boolean = false,
+    /** Stealth: the answer shows at once, no grades; Next and Back page through the deck. */
+    val stealth: Boolean = false,
 ) {
     val progress: Float get() = if (total == 0) 0f else done.toFloat() / total
 
     /** Typing the answer: in Type mode, and always on dictation cards (there is nothing else to do). */
-    val typing: Boolean get() = rendered?.expected != null && (mode == ReviewMode.Type || rendered.listen != null)
+    val typing: Boolean get() = !stealth && rendered?.expected != null && (mode == ReviewMode.Type || rendered.listen != null)
 }
 
 /** The card states a Today layer ("review", "learning", "new") stands for. */
@@ -143,7 +145,9 @@ class ReviewViewModel(
                             else -> (deck?.path ?: "All decks") + (layer?.let { " · $it only" } ?: "")
                         },
                     previewOnly = !session.reschedule,
-                    mode = deck?.settings?.mode ?: ReviewMode.Classic,
+                    stealth = study == CustomStudy.Stealth,
+                    // Stealth only reads cards: no typing, no questions read out.
+                    mode = if (study == CustomStudy.Stealth) ReviewMode.Classic else deck?.settings?.mode ?: ReviewMode.Classic,
                     language = deck?.let { d -> languageOf(d.id) },
                 )
             }
@@ -181,7 +185,7 @@ class ReviewViewModel(
                 loading = false,
                 view = view,
                 rendered = rendered,
-                revealed = false,
+                revealed = it.stealth,
                 previews = previews,
                 done = session.done,
                 total = session.total,
@@ -330,6 +334,35 @@ class ReviewViewModel(
                         }.getOrDefault(0)
                     _state.update { it.copy(streak = streak) }
                 }
+            } finally {
+                grading = false
+            }
+        }
+    }
+
+    /** Stealth: on to the next card (nothing is graded or saved). */
+    fun next() {
+        val s = _state.value
+        if (grading || !s.stealth || s.view == null) return
+        grading = true
+        viewModelScope.launch {
+            try {
+                session.answer(Rating.Good, 0)
+                showNext()
+            } finally {
+                grading = false
+            }
+        }
+    }
+
+    /** Stealth: back to the card before. */
+    fun back() {
+        if (grading || !_state.value.stealth || !session.canUndo) return
+        grading = true
+        viewModelScope.launch {
+            try {
+                session.undo()
+                showNext()
             } finally {
                 grading = false
             }

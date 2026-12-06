@@ -28,6 +28,8 @@ data class TodayDeck(
     val due: DueCounts,
     val mastery: Double,
     val cards: Int,
+    /** False for a deck outside the current study mode (shown after the mode's own decks, dimmed). */
+    val inMode: Boolean = true,
 )
 
 data class ConceptMastery(
@@ -161,10 +163,18 @@ class TodayViewModel(
                 // Top-level decks only (their numbers include their sub-decks): the built-in decks have
                 // hundreds of small packs, and a tile for each made Today slow to draw. The Decks tab
                 // has the whole tree.
+                // In a mode its decks come first; the other decks stay reachable after them.
                 val rows =
-                    decks
-                        .filter { if (modeRoots != null) it.id in modeRoots else it.parentId == null }
-                        .map { d -> TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), 0) }
+                    if (modeRoots == null) {
+                        decks
+                            .filter { it.parentId == null }
+                            .map { d -> TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), 0) }
+                    } else {
+                        val inMode = decks.filter { it.id in modeRoots }
+                        val others = decks.filter { it.parentId == null && it.id !in modeRoots }
+                        inMode.map { d -> TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), 0) } +
+                            others.map { d -> TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), 0, inMode = false) }
+                    }
                 val daily = graph.reviewLogs.dailyCounts(now - 400 * DAY_MS)
                 val byDate = reviewsByLocalDate(daily)
                 val days = byDate.keys

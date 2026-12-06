@@ -226,6 +226,26 @@ class AnkiFeaturesTest {
             assertEquals(before, ids.map { g.cards.byId(it)!! })
             assertEquals(logs, g.reviewLogs.countAll())
 
+            // Stealth: every card of the deck (studied or not), in the order made; pages back and
+            // forth without touching the schedule or the log.
+            val all = CustomStudy.cardIds(g, deck, CustomStudy.Stealth)
+            assertEquals(6, all.size)
+            assertEquals(all.map { g.cards.byId(it)!!.noteId }.sorted(), all.map { g.cards.byId(it)!!.noteId })
+            assertEquals(CustomStudy.Stealth, CustomStudy.decode(CustomStudy.Stealth.encode()))
+            assertEquals(false, CustomStudy.Stealth.reschedules)
+            val stealthBefore = all.map { g.cards.byId(it)!! }
+            val stealth = ReviewSession(g, deck, all, reschedule = false)
+            assertEquals(6, stealth.load())
+            assertEquals(all[0], stealth.current()!!.card.id)
+            stealth.answer(Rating.Good, 0)
+            assertEquals(all[1], stealth.current()!!.card.id)
+            stealth.undo()
+            assertEquals(all[0], stealth.current()!!.card.id, "Back shows the card before")
+            repeat(6) { stealth.answer(Rating.Good, 0) }
+            assertNull(stealth.current())
+            assertEquals(stealthBefore, all.map { g.cards.byId(it)!! })
+            assertEquals(logs, g.reviewLogs.countAll())
+
             val spec = CustomStudy.Cram("tag:verb is:new", 25, true)
             assertEquals(spec, CustomStudy.decode(spec.encode()))
             assertEquals(CustomStudy.Ahead(3), CustomStudy.decode("ahead:3"))

@@ -273,6 +273,14 @@ fun DeckScreen(
             Spacer(Modifier.height(8.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 ActionTile("Custom study", MnemoIcons.Target, MnemoColors.lime, Modifier.weight(1f)) { customStudy = true }
+                // Every card with its answer showing, no grading: for checking what the cards say.
+                ActionTile("Stealth mode", MnemoIcons.Bulb, MnemoColors.coral, Modifier.weight(1f)) {
+                    onCustomStudy(
+                        deckId,
+                        app.mnemo.domain.review.CustomStudy.Stealth
+                            .encode(),
+                    )
+                }
             }
             Spacer(Modifier.height(32.dp))
         }

@@ -39,8 +39,14 @@ sealed class CustomStudy {
         val reschedule: Boolean,
     ) : CustomStudy()
 
+    /**
+     * Stealth: every card of the deck with its answer already showing, no grading, nothing
+     * scheduled. For reading through a deck to check its content.
+     */
+    data object Stealth : CustomStudy()
+
     /** False when answers in this session must not change the cards. */
-    val reschedules: Boolean get() = this !is PreviewNew && (this !is Cram || reschedule)
+    val reschedules: Boolean get() = this !is PreviewNew && this !is Stealth && (this !is Cram || reschedule)
 
     val title: String
         get() =
@@ -50,6 +56,7 @@ sealed class CustomStudy {
                 is ExtraNew -> "Extra new cards"
                 is PreviewNew -> "Preview new cards"
                 is Cram -> if (reschedule) "Custom study" else "Custom study · practice"
+                Stealth -> "Stealth"
             }
 
     /** A short text form for navigation routes. */
@@ -60,6 +67,7 @@ sealed class CustomStudy {
             is ExtraNew -> "new:$count"
             is PreviewNew -> "preview:$count"
             is Cram -> "cram:$limit:${if (reschedule) 1 else 0}:$query"
+            Stealth -> "stealth:0"
         }
 
     companion object {
@@ -71,6 +79,7 @@ sealed class CustomStudy {
                 "ahead" -> Ahead(n)
                 "new" -> ExtraNew(n)
                 "preview" -> PreviewNew(n)
+                "stealth" -> Stealth
                 "cram" -> Cram(parts.getOrNull(3).orEmpty(), n, parts.getOrNull(2) != "0")
                 else -> null
             }
@@ -86,12 +95,8 @@ sealed class CustomStudy {
             val decks = graph.decks.all()
             val subtree = DailyQueue.Tree(decks).subtree(deckId)
             val deckPath = deckId?.let { id -> decks.firstOrNull { it.id == id }?.path }
-            val inDecks =
-                graph.cards
-                    .decksAndTags()
-                    .filter { it.deckId in subtree }
-                    .map { it.cardId }
-                    .toHashSet()
+            val placements = graph.cards.decksAndTags().filter { it.deckId in subtree }
+            val inDecks = placements.mapTo(HashSet()) { it.cardId }
             val cards = graph.cards.all().filter { it.id in inDecks && !it.suspended }
             val ids = cards.mapTo(HashSet()) { it.id }
             return when (spec) {
@@ -112,6 +117,17 @@ sealed class CustomStudy {
                 is ExtraNew, is PreviewNew -> {
                     val count = if (spec is ExtraNew) spec.count else (spec as PreviewNew).count
                     newInOrder(graph, decks, subtree, now).take(count.coerceAtLeast(0))
+                }
+                // Deck by deck in the tree's order, each deck's cards in the order they were made.
+                Stealth -> {
+                    val order = subtree.withIndex().associate { (i, id) -> id to i }
+                    val deckOf = placements.associate { it.cardId to it.deckId }
+                    cards
+                        .sortedWith(
+                            compareBy<app.mnemo.domain.model.Card> { order[deckOf[it.id]] ?: Int.MAX_VALUE }
+                                .thenBy { it.noteId }
+                                .thenBy { it.templateIndex },
+                        ).map { it.id }
                 }
                 is Cram -> {
                     val q = listOfNotNull(deckPath?.let { "deck:\"$it\"" }, spec.query.ifBlank { null }).joinToString(" ")

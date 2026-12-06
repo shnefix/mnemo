@@ -214,6 +214,21 @@ fun ReviewScreen(
                         return@onPreviewKeyEvent true
                     }
                 }
+                // Stealth pages through the deck: no grades.
+                if (state.stealth) {
+                    when (e.key) {
+                        Key.Spacebar, Key.Enter, Key.DirectionRight -> {
+                            vm.next()
+                            return@onPreviewKeyEvent true
+                        }
+                        Key.DirectionLeft, Key.Backspace -> {
+                            vm.back()
+                            return@onPreviewKeyEvent true
+                        }
+                        Key.One, Key.Two, Key.Three, Key.Four, Key.U -> return@onPreviewKeyEvent true
+                        else -> {}
+                    }
+                }
                 when (e.key) {
                     Key.I -> {
                         state.view?.let { infoCard = it.card.id }
@@ -285,7 +300,13 @@ fun ReviewScreen(
             }
             when {
                 state.loading -> Box(Modifier.fillMaxSize())
-                state.finished -> FinishedView(state, onExit, onUndo = vm::undo, onMissed = vm::reviewMissed)
+                state.finished ->
+                    FinishedView(
+                        state,
+                        onExit,
+                        onUndo = if (state.stealth) vm::back else vm::undo,
+                        onMissed = vm::reviewMissed,
+                    )
                 else ->
                     Box(Modifier.fillMaxSize()) {
                         Column(
@@ -299,7 +320,7 @@ fun ReviewScreen(
                                     state = state,
                                     compact = compact,
                                     onReveal = vm::reveal,
-                                    onSwipe = vm::grade,
+                                    onSwipe = { if (state.stealth) vm.next() else vm.grade(it) },
                                     onTyped = vm::setTyped,
                                     onSpoken = vm::setSpoken,
                                     onSpokenMore = vm::addSpoken,
@@ -328,8 +349,12 @@ fun ReviewScreen(
                                 ) {
                                     Column {
                                         Spacer(Modifier.height(14.dp))
-                                        GradeBar(state = state, onGrade = vm::grade)
-                                        if (isMobilePlatform) {
+                                        if (state.stealth) {
+                                            StealthBar(state, onBack = vm::back, onNext = vm::next)
+                                        } else {
+                                            GradeBar(state = state, onGrade = vm::grade)
+                                        }
+                                        if (isMobilePlatform && !state.stealth) {
                                             Spacer(Modifier.height(10.dp))
                                             Text(
                                                 "Or swipe: ← Again · ↓ Hard · → Good · ↑ Easy",
@@ -424,46 +449,54 @@ private fun ReviewTopBar(
                 )
             }
         }
-        Box {
-            Row(
-                Modifier
-                    .height(36.dp)
-                    .clip(RoundedCornerShape(999.dp))
-                    .border(1.dp, MnemoColors.outline, RoundedCornerShape(999.dp))
-                    .clickable(role = Role.Button) { modeMenu = true }
-                    .semantics { contentDescription = "How you answer: ${state.mode.label}" }
-                    .padding(start = 12.dp, end = 8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    state.mode.label,
-                    style = MaterialTheme.typography.labelLarge,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MnemoColors.text2,
-                )
-                Spacer(Modifier.width(2.dp))
-                Icon(MnemoIcons.Chevron, contentDescription = null, tint = MnemoColors.text2, modifier = Modifier.size(16.dp).rotate(90f))
-            }
-            DropdownMenu(expanded = modeMenu, onDismissRequest = { modeMenu = false }) {
-                ReviewMode.entries.forEach { m ->
-                    DropdownMenuItem(
-                        text = {
-                            Column {
-                                Text(m.label, color = MnemoColors.text, fontWeight = if (m == state.mode) FontWeight.Bold else null)
-                                Text(modeHint(m), style = MaterialTheme.typography.bodySmall, color = MnemoColors.text2)
-                            }
-                        },
-                        trailingIcon =
-                            if (m == state.mode) {
-                                { Icon(MnemoIcons.Check, contentDescription = "Selected", tint = MnemoColors.text) }
-                            } else {
-                                null
-                            },
-                        onClick = {
-                            modeMenu = false
-                            onMode(m)
-                        },
+        // Stealth only shows cards: there is no way of answering to choose.
+        if (!state.stealth) {
+            Box {
+                Row(
+                    Modifier
+                        .height(36.dp)
+                        .clip(RoundedCornerShape(999.dp))
+                        .border(1.dp, MnemoColors.outline, RoundedCornerShape(999.dp))
+                        .clickable(role = Role.Button) { modeMenu = true }
+                        .semantics { contentDescription = "How you answer: ${state.mode.label}" }
+                        .padding(start = 12.dp, end = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        state.mode.label,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = MnemoColors.text2,
                     )
+                    Spacer(Modifier.width(2.dp))
+                    Icon(
+                        MnemoIcons.Chevron,
+                        contentDescription = null,
+                        tint = MnemoColors.text2,
+                        modifier = Modifier.size(16.dp).rotate(90f),
+                    )
+                }
+                DropdownMenu(expanded = modeMenu, onDismissRequest = { modeMenu = false }) {
+                    ReviewMode.entries.forEach { m ->
+                        DropdownMenuItem(
+                            text = {
+                                Column {
+                                    Text(m.label, color = MnemoColors.text, fontWeight = if (m == state.mode) FontWeight.Bold else null)
+                                    Text(modeHint(m), style = MaterialTheme.typography.bodySmall, color = MnemoColors.text2)
+                                }
+                            },
+                            trailingIcon =
+                                if (m == state.mode) {
+                                    { Icon(MnemoIcons.Check, contentDescription = "Selected", tint = MnemoColors.text) }
+                                } else {
+                                    null
+                                },
+                            onClick = {
+                                modeMenu = false
+                                onMode(m)
+                            },
+                        )
+                    }
                 }
             }
         }
@@ -601,7 +634,8 @@ private fun FocusCard(
     val dx = offsetX.value
     val dy = offsetY.value
     val pull = (maxOf(kotlin.math.abs(dx), kotlin.math.abs(dy)) / SWIPE_PX).coerceIn(0f, 1f)
-    val heading = swipeDirection(dx, dy)
+    // Stealth: a swipe is just "next", so the grade names stay hidden.
+    val heading = if (state.stealth) null else swipeDirection(dx, dy)
     val (headFg, headBg) = heading?.let { gradeColors(it) } ?: (MnemoColors.text2 to MnemoColors.surface2)
     Box(modifier.fillMaxWidth()) {
         Box(
@@ -938,6 +972,17 @@ private fun CardMeta(state: ReviewUiState) {
                     CardState.Review -> "Review"
                 } to Layers.dot(card.state)
         }
+    if (state.stealth) {
+        // Stealth is about the content: only the kind of card, no learning state or recall.
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Text(state.view.noteKind.displayName, style = MaterialTheme.typography.labelLarge, color = MnemoColors.text2)
+            if (card.flag != 0) {
+                Spacer(Modifier.width(8.dp))
+                FlagMark(card.flag)
+            }
+        }
+        return
+    }
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(8.dp).clip(CircleShape).background(dot))
         Spacer(Modifier.width(8.dp))
@@ -1318,6 +1363,33 @@ private fun diffText(diff: List<AnswerMatcher.Segment>): AnnotatedString =
         }
     }
 
+/** Stealth's buttons in place of the grades: page back and forth through the deck. */
+@Composable
+private fun StealthBar(
+    state: ReviewUiState,
+    onBack: () -> Unit,
+    onNext: () -> Unit,
+) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        MnemoButton(
+            "Back",
+            onClick = onBack,
+            enabled = state.canUndo,
+            height = if (isMobilePlatform) 60.dp else 56.dp,
+            kbd = if (isMobilePlatform) null else "←",
+            modifier = Modifier.weight(1f),
+        )
+        MnemoButton(
+            "Next",
+            onClick = onNext,
+            primary = true,
+            height = if (isMobilePlatform) 60.dp else 56.dp,
+            kbd = if (isMobilePlatform) null else "→",
+            modifier = Modifier.weight(2f),
+        )
+    }
+}
+
 @Composable
 private fun GradeBar(
     state: ReviewUiState,
@@ -1422,6 +1494,34 @@ private fun FinishedView(
         verticalArrangement = Arrangement.Center,
     ) {
         Column(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (state.stealth) {
+                Text(
+                    if (state.total == 0) "No cards" else "All ${state.total} cards seen",
+                    style = MaterialTheme.typography.displaySmall,
+                    color = MnemoColors.text,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    if (state.total ==
+                        0
+                    ) {
+                        "${state.deckName.substringBefore(" · ").replace("::", " › ")} has no cards to show."
+                    } else {
+                        "Nothing was graded or rescheduled."
+                    },
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MnemoColors.text2,
+                    textAlign = TextAlign.Center,
+                )
+                Spacer(Modifier.height(28.dp))
+                if (state.canUndo) {
+                    MnemoButton("Back to the last card", onClick = onUndo, height = 52.dp, modifier = Modifier.fillMaxWidth())
+                    Spacer(Modifier.height(10.dp))
+                }
+                MnemoButton("Done", onClick = onExit, primary = true, height = 52.dp, modifier = Modifier.fillMaxWidth())
+                return@Column
+            }
             if (state.total == 0) {
                 Box(
                     Modifier.size(72.dp).clip(RoundedCornerShape(36.dp)).background(MnemoColors.lime),
