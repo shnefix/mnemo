@@ -103,6 +103,8 @@ fun TodayScreen(
             current = state.mode,
             modes = state.modes,
             decks = state.allDecks,
+            deckStats = state.decks,
+            msPerCard = state.msPerCard,
             onSelect = {
                 vm.selectMode(it)
                 modeSheet = false

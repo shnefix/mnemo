@@ -283,6 +283,31 @@ class ScreenshotTest {
                     }
             }
         }
+        // The mode editor sheet, with two decks switched on.
+        val modeDecks = runBlocking { g.decks.all() }
+        val roots = modeDecks.filter { it.parentId == null }.sortedBy { it.name.lowercase() }
+        render("mode-editor-phone", phone.first, phone.second, g) {
+            app.mnemo.ui.today.ModeEditor(
+                mode =
+                    app.mnemo.domain.review
+                        .StudyMode(0, "Exam week", roots.take(2).map { it.id }, reminderHour = 9),
+                decks = modeDecks,
+                deckStats =
+                    roots.mapIndexed { i, d ->
+                        app.mnemo.ui.today.TodayDeck(
+                            d,
+                            app.mnemo.data.repo
+                                .DueCounts(i * 3, 0, i * 4),
+                            0.5,
+                            40 + i * 25,
+                        )
+                    },
+                msPerCard = 8_000L,
+                onSave = {},
+                onDelete = null,
+                onDismiss = {},
+            )
+        }
         render("today-light", desktop.first, desktop.second, g, ThemeMode.Light) { Shell(NavSection.Today) { TodayScreen({}, {}, {}, {}) } }
         render("review-light", phone.first, phone.second, g, ThemeMode.Light) { ReviewScreen(null, onExit = {}, onEdit = {}) }
         render("review-answer-light", phone.first, phone.second, g, ThemeMode.Light, tapAt = Offset(195f, 280f)) {

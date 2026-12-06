@@ -58,6 +58,8 @@ data class TodayUiState(
     val modes: List<app.mnemo.domain.review.StudyMode> = emptyList(),
     /** Every deck, for picking a mode's decks. */
     val allDecks: List<Deck> = emptyList(),
+    /** Average time a review takes lately, for "about N min" estimates. */
+    val msPerCard: Long = 8_000L,
     /** A top-level deck whose recall has dropped, offered as a focus (General only). */
     val slipping: SlippingDeck? = null,
     /** Reviews a day to aim for, or null for no goal. */
@@ -168,12 +170,14 @@ class TodayViewModel(
                     if (modeRoots == null) {
                         decks
                             .filter { it.parentId == null }
-                            .map { d -> TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), 0) }
+                            .map { d -> TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), overview.cardCount(d)) }
                     } else {
                         val inMode = decks.filter { it.id in modeRoots }
                         val others = decks.filter { it.parentId == null && it.id !in modeRoots }
-                        inMode.map { d -> TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), 0) } +
-                            others.map { d -> TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), 0, inMode = false) }
+                        inMode.map { d -> TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), overview.cardCount(d)) } +
+                            others.map { d ->
+                                TodayDeck(d, queue.counts(d.id), overview.mastery(graph, d, now), overview.cardCount(d), inMode = false)
+                            }
                     }
                 val daily = graph.reviewLogs.dailyCounts(now - 400 * DAY_MS)
                 val byDate = reviewsByLocalDate(daily)
@@ -231,6 +235,7 @@ class TodayViewModel(
                             app.mnemo.domain.review.StudyModes
                                 .all(),
                         allDecks = decks,
+                        msPerCard = avgMs.coerceIn(3_000, 30_000),
                         recap =
                             runCatching {
                                 app.mnemo.domain.stats.WeeklyRecap
