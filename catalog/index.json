@@ -69,6 +69,16 @@
             "sizeKb": 102,
             "file": "decks/polite-english.json",
             "image": "covers/polite-english.png"
+        },
+        {
+            "id": "hands-on-llm",
+            "name": "Hands-On LLMs (Alammar & Grootendorst)",
+            "description": "Question cards on Alammar and Grootendorst's Hands-On Large Language Models, one sub-deck per chapter.",
+            "version": 1,
+            "notes": 218,
+            "sizeKb": 178,
+            "file": "decks/hands-on-llm.json",
+            "image": "covers/hands-on-llm.png"
         }
     ]
 }

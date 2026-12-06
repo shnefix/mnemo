@@ -17,6 +17,7 @@ import app.mnemo.data.seed.EnglishB2Deck
 import app.mnemo.data.seed.EnglishDeck
 import app.mnemo.data.seed.GermanA0Deck
 import app.mnemo.data.seed.GermanA1Deck
+import app.mnemo.data.seed.HandsOnLlmBook
 import app.mnemo.data.seed.PoliteEnglishDeck
 import app.mnemo.data.seed.SeedMedia
 import app.mnemo.di.AppGraph
@@ -95,6 +96,12 @@ class CatalogExportTest {
                 PoliteEnglishDeck.VERSION,
                 "Polite requests, opinions, apologies, small talk and work English: what to say, and when.",
             ) { PoliteEnglishDeck.install(it) },
+            Source(
+                "hands-on-llm",
+                HandsOnLlmBook.ROOT,
+                HandsOnLlmBook.VERSION,
+                "Question cards on Alammar and Grootendorst's Hands-On Large Language Models, one sub-deck per chapter.",
+            ) { HandsOnLlmBook.install(it) },
         )
 
     private val pretty =
