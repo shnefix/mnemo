@@ -44,6 +44,9 @@ class ReviewSession(
     val reschedule: Boolean = true,
 ) {
     private val queue = ArrayDeque<Card>()
+
+    /** The cards [load] queued, in order (for [seek]). */
+    private var loaded: List<Card> = emptyList()
     private val undoStack = ArrayDeque<UndoEntry>()
     private val settingsByDeck = HashMap<Long, DeckSettings>()
     private val schedulers = HashMap<Long, Scheduler>()
@@ -119,6 +122,7 @@ class ReviewSession(
                     .filter { states == null || it.state in states }
             }
         queue.addAll(cards)
+        loaded = cards
         total = cards.size
         done = 0
         return total
@@ -346,6 +350,22 @@ class ReviewSession(
         val next = if (current == flag) 0 else flag
         graph.cards.setFlag(listOf(card.id), next)
         return next
+    }
+
+    /**
+     * A preview session (no rescheduling) jumps to card [index] of the loaded list (0-based).
+     * The cards before it count as seen, so Back still reaches them one by one.
+     */
+    fun seek(index: Int) {
+        check(!reschedule) { "Only a preview can jump" }
+        if (loaded.isEmpty()) return
+        val i = index.coerceIn(0, loaded.size - 1)
+        queue.clear()
+        undoStack.clear()
+        loaded.take(i).forEach { undoStack.addLast(UndoEntry.Previewed(it, Rating.Good, false)) }
+        queue.addAll(loaded.drop(i))
+        total = loaded.size
+        done = i
     }
 
     /** Re-reads the current card after an edit so the displayed text is fresh. */

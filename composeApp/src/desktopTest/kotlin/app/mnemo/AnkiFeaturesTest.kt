@@ -252,6 +252,35 @@ class AnkiFeaturesTest {
         }
 
     @Test
+    fun stealthChaptersAndJump() =
+        runBlocking {
+            val g = graph(FeatureClock(start))
+            val root = g.decks.createByPath("Book")
+            val ch1 = g.decks.createByPath("Book::1 Start")
+            val ch2 = g.decks.createByPath("Book::2 Next")
+            val basic = g.notes.noteTypeOf(NoteKind.Basic)
+            g.notes.create(root, basic, mapOf("Front" to "intro", "Back" to "a"), emptyList())
+            repeat(3) { g.notes.create(ch1, basic, mapOf("Front" to "one$it", "Back" to "a"), emptyList()) }
+            repeat(2) { g.notes.create(ch2, basic, mapOf("Front" to "two$it", "Back" to "a"), emptyList()) }
+            val ids = CustomStudy.cardIds(g, root, CustomStudy.Stealth)
+            val chapters = CustomStudy.chapters(g, root, ids)
+            assertEquals(listOf(root, ch1, ch2), chapters.map { it.deckId })
+            assertEquals(listOf(0, 1, 4), chapters.map { it.start })
+            assertEquals(listOf(1, 3, 2), chapters.map { it.count })
+            assertEquals("2 Next", chapters[2].name)
+
+            val s = ReviewSession(g, root, ids, reschedule = false)
+            s.load()
+            s.seek(4)
+            assertEquals(ids[4], s.current()!!.card.id)
+            assertEquals(4, s.done)
+            s.undo()
+            assertEquals(ids[3], s.current()!!.card.id, "Back after a jump goes to the card before")
+            s.seek(99)
+            assertEquals(ids.last(), s.current()!!.card.id)
+        }
+
+    @Test
     fun templatesAndCustomNoteTypes() =
         runBlocking {
             val r =

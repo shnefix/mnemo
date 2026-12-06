@@ -65,6 +65,10 @@ data class ReviewUiState(
     val previewOnly: Boolean = false,
     /** Stealth: the answer shows at once, no grades; Next and Back page through the deck. */
     val stealth: Boolean = false,
+    /** Stealth: the decks (chapters) the cards come from, in order. */
+    val chapters: List<app.mnemo.domain.review.Chapter> = emptyList(),
+    /** Stealth: the chapter and card-number picker is open. */
+    val jumpOpen: Boolean = false,
 ) {
     val progress: Float get() = if (total == 0) 0f else done.toFloat() / total
 
@@ -119,9 +123,10 @@ class ReviewViewModel(
             val mode =
                 app.mnemo.domain.review.StudyModes
                     .byId(studyMode)
+            val studyIds = study?.let { CustomStudy.cardIds(graph, deckId, it) }
             session =
                 when {
-                    study != null -> ReviewSession(graph, deckId, CustomStudy.cardIds(graph, deckId, study), reschedule = study.reschedules)
+                    study != null -> ReviewSession(graph, deckId, studyIds, reschedule = study.reschedules)
                     weak -> ReviewSession(graph, null, WeakSpots.sessionCards(graph, graph.clock.now()))
                     mode != null ->
                         ReviewSession(
@@ -135,6 +140,8 @@ class ReviewViewModel(
                     else -> ReviewSession(graph, deckId, states = layerStates(layer))
                 }
             session.load()
+            val chapters =
+                if (study == CustomStudy.Stealth && studyIds != null) CustomStudy.chapters(graph, deckId, studyIds) else emptyList()
             _state.update {
                 it.copy(
                     deckName =
@@ -146,6 +153,9 @@ class ReviewViewModel(
                         },
                     previewOnly = !session.reschedule,
                     stealth = study == CustomStudy.Stealth,
+                    chapters = chapters,
+                    // A deck with chapters starts by asking where to begin.
+                    jumpOpen = chapters.size > 1,
                     // Stealth only reads cards: no typing, no questions read out.
                     mode = if (study == CustomStudy.Stealth) ReviewMode.Classic else deck?.settings?.mode ?: ReviewMode.Classic,
                     language = deck?.let { d -> languageOf(d.id) },
@@ -348,6 +358,24 @@ class ReviewViewModel(
         viewModelScope.launch {
             try {
                 session.answer(Rating.Good, 0)
+                showNext()
+            } finally {
+                grading = false
+            }
+        }
+    }
+
+    /** Stealth: opens or closes the chapter and card-number picker. */
+    fun showJump(open: Boolean) = _state.update { it.copy(jumpOpen = open) }
+
+    /** Stealth: jumps to card [index] (0-based); the cards before count as seen. */
+    fun jumpTo(index: Int) {
+        if (grading || !_state.value.stealth) return
+        grading = true
+        viewModelScope.launch {
+            try {
+                session.seek(index)
+                _state.update { it.copy(jumpOpen = false) }
                 showNext()
             } finally {
                 grading = false

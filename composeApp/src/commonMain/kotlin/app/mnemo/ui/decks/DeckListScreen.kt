@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.mnemo.LocalAppGraph
 import app.mnemo.data.io.ApkgImporter
+import app.mnemo.domain.review.StudyModes
 import app.mnemo.platform.Prefs
 import app.mnemo.platform.rememberFilePicker
 import app.mnemo.ui.components.EmptyState
@@ -127,13 +128,39 @@ fun DeckListScreen(
             }
         }
 
+    // In a study mode only the mode's decks (and their sub-decks) show, unless you ask for all.
+    // Read on every visit: the mode may have changed on Today meanwhile.
+    val mode = StudyModes.current()
+    var showAll by remember(mode?.id) { mutableStateOf(false) }
+    val rows =
+        remember(state.rows, mode, showAll) {
+            if (mode == null || showAll) {
+                state.rows
+            } else {
+                val roots = StudyModes.roots(mode, state.rows.map { it.deck }).toSet()
+                val byId = state.rows.associateBy { it.deck.id }
+
+                fun inMode(id: Long?): Boolean {
+                    var cur = id
+                    var hops = 0
+                    while (cur != null && hops++ < 32) {
+                        if (cur in roots) return true
+                        cur = byId[cur]?.deck?.parentId
+                    }
+                    return false
+                }
+                state.rows.filter { inMode(it.deck.id) }
+            }
+        }
     // Numbered packs show as tiles inside their parent instead of ~100 rows of their own.
-    val packs = remember(state.rows) { packsByParent(state.rows) }
+    val packs = remember(rows) { packsByParent(rows) }
     val packIds = remember(packs) { packs.values.flatten().mapTo(HashSet()) { it.deck.id } }
-    val children = remember(state.rows, packIds) { state.rows.filter { it.deck.id !in packIds }.groupBy { it.deck.parentId } }
+    val children = remember(rows, packIds) { rows.filter { it.deck.id !in packIds }.groupBy { it.deck.parentId } }
     val top =
-        remember(state.rows, sort) {
-            val roots = state.rows.filter { it.deck.parentId == null }
+        remember(rows, sort) {
+            // A mode can hold a sub-deck (today's focus): it is a top card here.
+            val shown = rows.mapTo(HashSet()) { it.deck.id }
+            val roots = rows.filter { it.deck.parentId == null || it.deck.parentId !in shown }
             when (sort) {
                 DeckSort.Due -> roots.sortedWith(compareByDescending<DeckRow> { it.due.total }.thenBy { it.deck.name.lowercase() })
                 DeckSort.Name -> roots.sortedBy { it.deck.name.lowercase() }
@@ -142,7 +169,7 @@ fun DeckListScreen(
             }
         }
     val matches =
-        remember(state.rows, query) { searchDecks(state.rows, query) }
+        remember(rows, query) { searchDecks(rows, query) }
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
@@ -154,7 +181,7 @@ fun DeckListScreen(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text("Decks", style = MaterialTheme.typography.displaySmall, color = MnemoColors.text)
-                        val subs = state.rows.size - top.size
+                        val subs = rows.size - top.size
                         Text(
                             "${top.size} decks" + (if (subs > 0) " · $subs sub-decks" else "") +
                                 " · ${top.sumOf { it.cardCount }} cards",
@@ -175,6 +202,19 @@ fun DeckListScreen(
                     IconActionButton(MnemoIcons.Settings, "Settings", onClick = onAppSettings, tint = MnemoColors.text)
                 }
                 Spacer(Modifier.height(6.dp))
+            }
+            if (mode != null) {
+                item(key = "mode") {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            if (showAll) "All decks · you are in ${mode.name}" else "Only the decks in ${mode.name}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MnemoColors.text2,
+                            modifier = Modifier.weight(1f),
+                        )
+                        SortChip(if (showAll) "Only ${mode.name}" else "Show all", selected = false) { showAll = !showAll }
+                    }
+                }
             }
             if (searching) {
                 item(key = "search") {

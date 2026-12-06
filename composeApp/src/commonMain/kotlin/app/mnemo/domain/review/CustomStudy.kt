@@ -140,6 +140,35 @@ sealed class CustomStudy {
             }
         }
 
+        /**
+         * The chapters of a stealth session over [ids] (in [cardIds] order): one per deck that
+         * has cards, named by its path under [deckId], with where its cards start (0-based).
+         */
+        suspend fun chapters(
+            graph: AppGraph,
+            deckId: Long?,
+            ids: List<Long>,
+        ): List<Chapter> {
+            val decks = graph.decks.all().associateBy { it.id }
+            val deckOf = graph.cards.decksAndTags().associate { it.cardId to it.deckId }
+            val rootPath = deckId?.let { decks[it]?.path }
+            val out = mutableListOf<Chapter>()
+            ids.forEachIndexed { i, id ->
+                val d = deckOf[id] ?: return@forEachIndexed
+                val last = out.lastOrNull()
+                if (last != null && last.deckId == d) {
+                    out[out.lastIndex] = last.copy(count = last.count + 1)
+                } else {
+                    val path = decks[d]?.path.orEmpty()
+                    val rel = if (rootPath != null && path.startsWith("$rootPath::")) path.removePrefix("$rootPath::") else path
+                    val name = if (rootPath != null && path == rootPath) "${decks[d]?.name.orEmpty()} (own cards)" else rel
+                    val depth = if (rootPath != null && path == rootPath) 0 else rel.split("::").size - 1
+                    out += Chapter(d, name.replace("::", " › "), depth, i, 1)
+                }
+            }
+            return out
+        }
+
         /** New cards of the subtree in each deck's own order, one deck after the other. */
         private suspend fun newInOrder(
             graph: AppGraph,
@@ -155,3 +184,12 @@ sealed class CustomStudy {
         }
     }
 }
+
+/** A deck's run of cards in a stealth session: cards [start] until [start] + [count] (0-based). */
+data class Chapter(
+    val deckId: Long,
+    val name: String,
+    val depth: Int,
+    val start: Int,
+    val count: Int,
+)
