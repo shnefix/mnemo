@@ -1,0 +1,2059 @@
+{
+    "id": "vector-databases",
+    "version": 1,
+    "root": "Vector Databases (Borwankar)",
+    "decks": [
+        {
+            "path": "",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "01 Introduction to Vector Databases",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "02 Embeddings",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "03 Similarity Search with FAISS",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "04 Semantic Search with SQLite3",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "08 Building a Complete Conversation Search and RAG System",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "09 Vector Query Language",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        }
+    ],
+    "notes": [
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Why vector databases exist**\n\nWhat problem do vector databases solve that SQL databases can't?",
+                "Back": "SQL databases match on **syntax** (exact values, keywords). Unstructured data (text, images, audio, video) used to be stored as opaque **BLOBs** or files, searchable only by **metadata** (date, size, author).\n\nA vector database stores data as **vectors** and supports **similarity search**, so you can search by **meaning** (semantics): \"find a paragraph that means the same as this one\", \"find images like this one\"."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**The VECTOR data type**\n\nIn Postgres, what is the VECTOR type and how is it added?",
+                "Back": "A new column type added by the **pgvector extension** (Postgres's extension system can add new types).\n\nA VECTOR value looks like a **list of floats**, e.g. `[0.12, -0.03, ..., 0.77]`. What makes it more than an array is the **similarity search operator** that comes with it."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Keyword vs semantic search**\n\nA user types \"How do I get my money back?\". How do keyword search and semantic search behave differently?",
+                "Back": "| | Keyword search | Semantic search |\n|---|---|---|\n| Matches | the literal words \"money\", \"back\" | the **intent** (refund) |\n| Finds | \"money-back guarantee\", but also noise like \"cash-back rewards\" | \"Refunds and Returns\", \"How to request a refund\" |\n| Misses | pages saying \"refund\", \"reimbursement\" | - |\n\n- Keyword: *\"Find pages that contain these words.\"*\n- Semantic: *\"Find pages that answer this question, even if worded differently.\"*"
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Embedding (verb and noun)**\n\nWhat does \"embedding\" mean, and why is the word confusing?",
+                "Back": "It's used two ways:\n- **Verb / process:** mapping a chunk of unstructured data (or a whole corpus) to vectors in a vector space.\n- **Noun / output:** the resulting vector(s). \"An embedding\" can be one vector or the whole collection.\n\nLike painting: the process of painting produces *a painting*.\n\nKey property: items **close in meaning** end up **close in vector space** (meaning is tied to the context a word appears in, e.g. \"apple\" near orchards vs near computers)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Cosine similarity**\n\nWhat is cosine similarity, and what values mean \"similar\"?",
+                "Back": "The **cosine of the angle** between two vectors.\n\n```\n      B\n     /\n    / θ        cos θ ≈ 1  → same direction → similar meaning\n   /____ A     cos θ ≈ 0  → unrelated\n```\n\nClose in meaning → value near **1** (identical vectors = 1, the maximum). Far apart → low value."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Approximate nearest neighbours**\n\nWhat is ANN search, and why is \"approximate\" good enough for GenAI?",
+                "Back": "**Nearest-neighbour search** finds the k vectors closest to a query vector. **ANN** (Approximate Nearest Neighbours) returns results that are *probably* the closest, much faster than an exact scan.\n\nIt's sufficient because GenAI apps are **probabilistic**: an exact match is neither required nor desirable; the generation process benefits from flexibility among several good candidates."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Vector arithmetic**\n\nWhat does `Vec(\"King\") - Vec(\"Man\") + Vec(\"Woman\")` show about embeddings?",
+                "Back": "It lands near `Vec(\"Queen\")` (Mikolov et al., 2013).\n\nEmbeddings encode **relationships as directions** in vector space, so addition and subtraction can discover relationships or build new representations. It's one of the three core vector operations, with similarity comparison and nearest-neighbour search."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Vector DB use cases**\n\nName five applications of vector databases (many predate GenAI).",
+                "Back": "- **Semantic search** (meaning, not keywords)\n- **Recommendation systems** (e-commerce)\n- **Image/video retrieval** (e.g. Google Image Search)\n- **Anomaly detection** (fraud, cybersecurity)\n- **Chatbots / conversational AI** (interpreting intent)\n\nAlso: NLP classification and sentiment, bioinformatics, computer vision, audio fingerprinting, drug discovery, financial analysis."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Why SQL fits business data**\n\nWhy have SQL databases dominated business data management?",
+                "Back": "They are built on **accounting arithmetic**, the maths of business:\n- **Tables** of rows and columns, like ledgers.\n- **Simple types**: integers, floats, strings, **BCD** decimals for exact currency.\n- **CRUD** operations map to business processes.\n- **Aggregations and joins** for financial reporting (also star/snowflake schemas for decision support)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Vectors as FLOAT[] in plain SQL**\n\nWhat's wrong with storing embeddings as `FLOAT[]` in an ordinary SQL table?",
+                "Back": "```sql\nCREATE TABLE vector_data (id INT PRIMARY KEY, vector FLOAT[]);\n```\nIt works for storage, but:\n- **Performance:** traditional indexes (B-trees) aren't built for vector search, so queries are slow in high dimensions.\n- **No vector operations:** no native similarity or nearest-neighbour search.\n- **Scalability:** performance degrades fast as vector count and dimensions grow."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**What vector-specific databases add**\n\nWhat four capabilities does a real vector database provide?",
+                "Back": "1. **High-dimensional indexes**: LSH (locality-sensitive hashing) or **HNSW** graphs.\n2. **Native vector operations**: cosine similarity, Euclidean distance, k-NN.\n3. **ANN optimisation**: approximate search is far faster than exact.\n4. **Sparse vector support**: efficient storage of vectors with many zeros."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**NoSQL with vector extensions**\n\nWhen does a NoSQL database with a vector extension (Redis, MongoDB Atlas, Elasticsearch, Cassandra) make sense?",
+                "Back": "**Good fit:**\n- Mixed data, with vectors as a **secondary** concern.\n- You **already run** that NoSQL system.\n- **Moderate scale.**\n\n**Limits** (they're retrofits): less optimised vector ops, fewer index types, trouble at billions of vectors, and awkward queries mixing vector and non-vector data."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Why keep metadata out of vectors**\n\nWhy not store metadata (title, author, date) as vectors too?",
+                "Back": "- **Query flexibility:** filtering/sorting works on structured columns, not in vector stores.\n- **Storage:** encoding simple values as vectors is wasteful.\n- **Indexing:** vector indexes are for similarity, not for subsetting by arbitrary predicates.\n- **Integrity:** constraints and transactions come from relational databases."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Hybrid architecture**\n\nWhat are the three parts of a hybrid vector database architecture?",
+                "Back": "```\n            ┌─────────── Integration layer ───────────┐\n            │  one query: similarity + filters + sort  │\n            └──────────┬───────────────────┬──────────┘\n         Vector component          Metadata component\n     (embeddings, ANN index)     (relational/NoSQL table)\n                 └──── foreign key id ────┘\n```\nUsually the metadata table is separate from the vector table, joined by a **foreign key**."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Hybrid query**\n\nWrite (informally) a query that finds the 10 most similar science articles published after 2023.",
+                "Back": "```\nFIND TOP 10 SIMILAR VECTORS TO [0.1, 0.2, ..., 0.5]\nWHERE metadata.category = 'science'\n  AND metadata.publish_date > '2023-01-01'\nORDER BY similarity DESC, metadata.views DESC\n```\nPseudo-syntax: it combines **vector similarity** with **metadata filtering and sorting**. In Postgres you do this with pgvector plus normal SQL."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Introduction to Vector Databases",
+            "fields": {
+                "Front": "**Benefits of the hybrid approach**\n\nWhy is the hybrid model (e.g. Postgres + pgvector) a good choice for small and midsize systems, and when isn't it?",
+                "Back": "- **Flexibility:** filter by SQL, then by similarity, or the other way round.\n- **Performance:** separate, tuned indexes for tabular and vector columns.\n- **Data management:** familiar backup, restore, partitioning, access control.\n\nFor **billions of objects**, a pure vector database may be more appropriate. The book uses Postgres + pgvector for department-level apps."
+            },
+            "tags": [
+                "vector-databases",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**What an embedding is learned from**\n\nHow do learned embeddings differ from traditional hand-crafted feature vectors?",
+                "Back": "Traditional feature vectors come from **hand-crafted statistics**. Embeddings are **learned** from large corpora, so that **proximity in vector space reflects semantic similarity**.\n\nThat's why a search for \"sunset by the ocean\" can find a photo labelled differently, and \"renewable energy solutions\" can surface documents about solar and wind."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Before Word2Vec**\n\nWhat was wrong with bag-of-words and TF-IDF representations of words?",
+                "Back": "Words were **discrete symbols with no relationship** to each other: \"king\" was as far from \"queen\" as from \"bicycle\".\n\nMeaning had to come from hand-written rules and lexical databases like **WordNet**, which made NLP systems brittle."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**How Word2Vec works**\n\nHow does Word2Vec produce word vectors?",
+                "Back": "It trains a **shallow neural network** on a large unlabeled corpus to predict:\n- the **context from a word** (skip-gram), or\n- a **word from its context** (CBOW, continuous bag of words).\n\nThe prediction itself is thrown away; the **hidden-layer weights** become the embeddings. Words that appear in similar contexts (\"coffee\", \"tea\") get similar vectors.\n\n*\"You shall know a word by the company it keeps.\"* (J.R. Firth)"
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Word2Vec's legacy**\n\nWhich later techniques descend from Word2Vec?",
+                "Back": "- **GloVe:** explicit co-occurrence modelling.\n- **fastText:** adds **subword** information.\n- Embeddings for sentences, paragraphs, documents (Doc2Vec, Universal Sentence Encoder).\n- **Transformers (GPT, BERT):** learning contextual representations through prediction, scaled up.\n\nKey idea it proved: useful language representations can be learned **without labels or rules**."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Doc2Vec**\n\nHow does Doc2Vec represent a whole document, and why is that better than averaging word vectors?",
+                "Back": "Alongside word vectors, it learns **one extra vector per document** that's fed in like another context word, a persistent **\"memory\"** of the document's topic.\n\n```\n[doc vector] + [the] [cat] [sat] → predict \"on\"\n     ↑ same for every window in this document\n```\n\nAveraging word vectors loses order and context; Doc2Vec can tell that \"The cat sat on the mat\" ≈ \"A kitten rested on the rug\" despite few shared words."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Sparse vs dense embeddings**\n\nCompare sparse and dense embeddings.",
+                "Back": "| | Sparse (one-hot, TF-IDF) | Dense (Word2Vec, transformers) |\n|---|---|---|\n| Size | = vocabulary (e.g. 100,000), mostly zeros | ~100-1,000 dims, all meaningful |\n| Interpretable | yes, one dim per word | no |\n| Relationships | weak | strong, vector arithmetic works |\n| Cost | cheap to compute | needs lots of data and compute to train |\n\nModern search (Elasticsearch, Vespa) often **combines** both: dense for meaning, sparse for exact keywords."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Static vs contextual embeddings**\n\nWhy does \"bank\" get one vector in Word2Vec but different vectors in BERT?",
+                "Back": "Word2Vec embeddings are **static**: one vector per word, whatever the sentence.\n\nEncoder models like **BERT** read the whole sequence **bidirectionally** and refine the embedding layer by layer, so \"river bank\" and \"bank account\" produce **different, contextual** vectors."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Three transformer families**\n\nWhat are the three transformer architectures and what is each good at?",
+                "Back": "| Type | Examples | Attention | Good at |\n|---|---|---|---|\n| **Encoder-only** | BERT | bidirectional | classification, NER, sentiment, QA, features |\n| **Decoder-only** | GPT | each position sees only **previous** ones | generation, code, chat |\n| **Encoder-decoder** | T5, BART | decoder uses **cross-attention** on encoder output | translation, summarisation |"
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Embeddings inside a transformer**\n\nWhich kinds of embeddings flow through a transformer?",
+                "Back": "- **Input (token) embeddings:** tokens → vectors.\n- **Positional embeddings:** sequence order.\n- **Layer embeddings:** increasingly abstract features in each layer.\n- **Output embeddings** (generative models): mapped back to **next-token probabilities**."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Dedicated embedding models**\n\nHow does a dedicated embedding model (e.g. all-MiniLM-L6-v2) differ from an LLM's internal embeddings?",
+                "Back": "- **Architecture:** transformer-based but **without the generation part**.\n- **Consistency:** same input → same vector, ideal for search.\n- **Efficiency:** much smaller and faster than an LLM.\n- **Training target:** vectors useful for **similarity**, usually via **contrastive learning** (pull similar pairs together, push different ones apart)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Embeddings in the RAG pattern**\n\nWhere does the embedding model appear in a RAG pipeline?",
+                "Back": "```\nIndexing:  docs → chunks → embed → vector DB\nQuery:     question → embed (same model!) → top-k similar chunks\n                                              ↓\n           LLM(question + retrieved chunks) → answer\n```\nThe **same embedding model** must be used for documents and queries so both live in the same vector space."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Minimal semantic search with ChromaDB**\n\nSketch storing documents and querying them with sentence-transformers and ChromaDB.",
+                "Back": "```python\nmodel = SentenceTransformer('all-MiniLM-L6-v2')       # 384 dims\ncol = chromadb.Client().create_collection(\"climate_docs\")\nemb = model.encode(documents)                          # (n, 384) numpy\ncol.add(embeddings=[e.tolist() for e in emb],\n        documents=documents,\n        ids=[f\"doc_{i}\" for i in range(len(documents))])\nq = model.encode(\"How does climate change affect weather?\")\nres = col.query(query_embeddings=[q.tolist()], n_results=2)\n```\nNote `.tolist()`: ChromaDB expects lists, not NumPy arrays. Production additions: chunking, batching, persistence, distance thresholds, metadata, error handling."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Choosing a sentence-transformers model**\n\nWhen would you choose all-MiniLM-L6-v2, all-mpnet-base-v2, or paraphrase-multilingual-mpnet-base-v2?",
+                "Back": "| Model | Dims | Size | Choose when |\n|---|---|---|---|\n| all-MiniLM-L6-v2 | 384 | ~80 MB | **speed** matters, general use (the book's default) |\n| all-mpnet-base-v2 | 768 | ~420 MB | **accuracy** is critical |\n| paraphrase-multilingual-mpnet-base-v2 | 768 | ~970 MB | **50+ languages**, cross-lingual comparison |"
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**How sentence embedding models are trained**\n\nName three training techniques behind sentence-transformers models.",
+                "Back": "- **Knowledge distillation:** a small model (MiniLM) learns to mimic a big one.\n- **Contrastive learning:** pairs of similar (positive) and dissimilar (negative) sentences.\n- **Multiple objectives:** NLI data, paraphrase detection, STS benchmarks, question-answer pairs."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "hard"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Batch your encodes**\n\nWhat's wrong with this code, and how do you fix it?",
+                "Back": "`embeddings = [model.encode(s) for s in sentences]`\nA:\nIt encodes **one sentence at a time**: no parallelism, poor GPU use, more overhead. Batching can be **10-100x faster**.\n\n```python\nembeddings = model.encode(sentences, batch_size=32)\n```"
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Respect max sequence length**\n\nWhat happens if you embed a text longer than the model's `max_seq_length`, and what should you do?",
+                "Back": "The input is **silently truncated**: the end of the text never reaches the vector, so information is lost and results are inconsistent.\n\nFix: **chunk** long texts and embed each chunk.\n\n*Note (added context):* `max_seq_length` counts **tokens**, so the book's quick character-slicing example `text[i:i+max_length]` gives chunks much shorter than the limit. Token-aware or sentence-based chunking fits better."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Normalise embeddings**\n\nWhy normalise embeddings (`normalize_embeddings=True`)?",
+                "Back": "Normalising scales every vector to **length 1**. Then:\n- cosine similarity is just a **dot product** (cheaper),\n- scores are **consistent** and free of **text-length bias**.\n\n```python\nemb = model.encode(sentences, normalize_embeddings=True)\n# or: sklearn.preprocessing.normalize(emb)\n```"
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**GPU and memory for embedding**\n\nHow do you use a GPU safely when embedding a large corpus?",
+                "Back": "```python\ndevice = 'cuda' if torch.cuda.is_available() else 'cpu'   # 'mps' on Apple\nmodel = SentenceTransformer('all-MiniLM-L6-v2', device=device)\nfor i in range(0, len(texts), 32):\n    out.extend(model.encode(texts[i:i+32]))\n    torch.cuda.empty_cache(); gc.collect()\n```\nGPU: **10-50x faster**. Processing in batches and freeing cache prevents **out-of-memory** crashes on long runs."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Robust encoding**\n\nWhat edge cases should a `safe_encode()` wrapper handle before encoding a big corpus?",
+                "Back": "- Empty or non-list input → return `None`.\n- **Empty / whitespace strings** and non-strings → filter out (`str(t).strip()`).\n- Exceptions during `encode` → catch and log instead of crashing a long, expensive job."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Transformer input embedding layer**\n\nWhich three embeddings are summed in a BERT-style input layer, and what comes after?",
+                "Back": "```python\nx = token_emb(input_ids)        # word meaning\n  + position_emb(position_ids)  # order 0,1,2,...\n  + segment_emb(segment_ids)    # part A/B (question vs context)\nx = dropout(layer_norm(x))\n```\nAll three are `nn.Embedding` lookup tables of the same `embedding_dim`."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "hard"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Zero-shot classification with embeddings**\n\nHow can you classify text into labels the model was never trained on, using only an embedding model?",
+                "Back": "1. Embed the text.\n2. Embed one prompt per label: `\"This text is about {label}\"`.\n3. Pick the label with the highest **cosine similarity**.\n\nWorks because embeddings place related concepts close together in a **shared semantic space**, and new concepts can be understood as **compositions** of known ones."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Embedding limitations**\n\nWhat are three limitations of embeddings to keep in mind?",
+                "Back": "- **Quality:** rare, highly specialised domains have few examples, so search quality drops; you may need more explanatory text.\n- **Cost:** more dimensions = more memory and compute. Don't use high-dimensional models unless needed (e.g. multilingual).\n- **Bias:** embeddings inherit training-data bias; validate across domains and get human feedback."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Analogy with gensim**\n\nParis : France :: Berlin : ? How do you compute it with vector arithmetic?",
+                "Back": "```python\nv = model[\"France\"] - model[\"Paris\"] + model[\"Berlin\"]\nmodel.similar_by_vector(v, topn=5)    # → Germany ...\n```\nWeights: −1 for the first term, +1 for the other two. Filter the input words out of the results. Other patterns: gender, verb tense (walked/ran), comparatives (better/worse)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Embeddings",
+            "fields": {
+                "Front": "**Limits of vector arithmetic**\n\nWhy is word-vector arithmetic \"necessary but not sufficient\" for language understanding?",
+                "Back": "Static word vectors can't represent **words with several meanings** or how meaning **shifts with grammar and context**. Arithmetic is a conceptual building block; contextual models (transformers) build on it."
+            },
+            "tags": [
+                "vector-databases",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**What FAISS is**\n\nWhat is FAISS and why was it built?",
+                "Back": "**Facebook AI Similarity Search**: Meta's open source C++ library (with Python API) for **similarity search and clustering of dense vectors**.\n\nBrute force (compare the query with every vector) was infeasible at Meta's scale (millions to billions of vectors). FAISS uses **index structures** and **quantization** to shrink the search space and memory, on CPU or GPU."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "easy"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**FAISS's three core ideas**\n\nWhat three ideas make FAISS fast?",
+                "Back": "1. **Indexing:** organise vectors (clusters, graphs) so most candidates are skipped.\n2. **Quantization:** store vectors in fewer bits (PQ, SQ) to save memory and speed up distances.\n3. **Search optimisation:** approximate traversal strategies (nprobe, efSearch)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "easy"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Vector quantization vs LLM quantization**\n\nHow does quantization in FAISS differ from quantization of an LLM?",
+                "Back": "- **FAISS:** compresses the **stored vectors** (e.g. float32 → 8-bit codes) to save RAM and speed up search.\n- **LLM:** reduces the precision of the **model weights** to shrink the model.\n\nCommon ground: lower precision in exchange for less memory and disk."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**L2, inner product, cosine**\n\nWhen should you use L2 distance, inner product, or cosine similarity?",
+                "Back": "| Metric | Formula | Use when |\n|---|---|---|\n| **L2** | √Σ(xᵢ−yᵢ)² | absolute magnitudes matter; k-means (squared L2) |\n| **Inner product** | Σxᵢyᵢ | direction **and** magnitude matter (recommenders: norm = strength of preference) |\n| **Cosine** | x·y / (‖x‖‖y‖) | only **direction** matters (text embeddings, mixed-length docs) |\n\nSquared L2 gives the same ranking as L2 and is cheaper."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**L2 and feature scale**\n\nWhat happens to L2 distance if one dimension is age (0-100) and another is height in cm (150-200)?",
+                "Back": "Dimensions with larger **scale or spread** dominate the distance, so the result mostly reflects one feature. **Normalise features** before using L2."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Cosine via inner product in FAISS**\n\nFAISS has IndexFlatIP but no cosine index. How do you do cosine search?",
+                "Back": "**Normalise the vectors to unit length first**, then use inner product: for unit vectors, inner product = cosine similarity.\n\n```python\nfaiss.normalize_L2(xb); faiss.normalize_L2(xq)\nindex = faiss.IndexFlatIP(d)\n```"
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Flat indexes**\n\nWhat is a flat index (IndexFlatL2 / IndexFlatIP) and when is it the right choice?",
+                "Back": "**Brute force:** compares the query with **every** vector.\n\n- ✅ **Exact** results, simple, no training.\n- ❌ Slow on large datasets, stores full vectors (4·d bytes each).\n\nRight for **small datasets** or when exact results are required. Also used as the coarse quantizer inside IVF."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "easy"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Inverted list**\n\nWhat is an inverted list (inverted index), and how does IVF use the idea?",
+                "Back": "It flips \"document **has** terms\" into \"term **has** documents\": a vocabulary plus, for each term, a **posting list** of document IDs (a concordance).\n\nIVF does the same with clusters: **centroid → list of vectors in that cluster**."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**How IVF search works**\n\nHow does an IVF index find nearest neighbours, and what does `nprobe` control?",
+                "Back": "```\ntrain:  k-means → nlist centroids (Voronoi cells)\nadd:    each vector goes into its nearest cell's list\nsearch: query → nprobe nearest centroids\n               → compare only with vectors in those cells → top k\n```\n**nprobe** = number of cells searched: higher → more accurate but slower. Results are approximate: the true neighbour may sit in an unvisited cell."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**IVF needs training**\n\nWhat's wrong with calling `index.add(xb)` right after creating an `IndexIVFFlat`?",
+                "Back": "IVF (and PQ/SQ) indexes must be **trained first** to learn cluster centroids / codebooks:\n\n```python\nquantizer = faiss.IndexFlatL2(d)\nindex = faiss.IndexIVFFlat(quantizer, d, nlist)\nindex.train(xb)      # required\nindex.add(xb)\nindex.nprobe = 10\nD, I = index.search(xq, k)   # D: distances, I: indices\n```"
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**IVF index family**\n\nHow do IndexIVFFlat, IndexIVFPQ, IndexIVFScalarQuantizer and IndexIVFPQR differ?",
+                "Back": "All use IVF for coarse partitioning; they differ in **how vectors inside a cell are stored**:\n- **IVFFlat:** full vectors, exhaustive search within cells.\n- **IVFPQ:** product-quantized codes; strong speed/accuracy/memory balance (most popular). FastScan variant: cache-friendly, faster.\n- **IVFScalarQuantizer:** each dimension quantized separately.\n- **IVFPQR:** IVFPQ + a **refinement / re-ranking** step for accuracy."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "hard"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Scalar quantization**\n\nHow does scalar quantization (SQ) compress a vector?",
+                "Back": "Each **component** is encoded independently with fewer bits, e.g. float32 → 8-bit integer (0-255) via a per-dimension codebook.\n\nModes: `QT_8bit`, `QT_4bit` (0-15), `QT_fp16` (milder), uniform variants (faster training), direct variants (no codebook lookup).\n\nSQ8 uses d bytes per vector instead of 4·d: **4x smaller**, at some accuracy cost."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Product quantization step by step**\n\nWalk through product quantization (PQ) for a 128-dim vector with m = 4 and k = 256.",
+                "Back": "1. **Split** each vector into m = 4 subvectors of 128/4 = 32 dims.\n2. **Learn a codebook per subspace**: k-means with k = 256 centroids.\n3. **Encode:** replace each subvector with the **index** of its nearest centroid (0-255 → 1 byte).\n4. The vector becomes a **PQ code** of 4 bytes (vs 512 bytes of float32).\n5. **Search:** distances come from **precomputed lookup tables** of centroid distances.\n\n```\n[ 32 dims | 32 dims | 32 dims | 32 dims ]  →  [ 17 | 203 | 5 | 88 ]\n```"
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "hard"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Asymmetric distance computation**\n\nWhat is ADC in FAISS's PQ search?",
+                "Back": "**Asymmetric distance computation:** the database vectors are quantized, but the **query is not**. Distances are computed between the exact query and the compressed codes, which is **more accurate** than quantizing both sides."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "hard"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**PQ vs SQ**\n\nWhen is PQ a better choice than SQ?",
+                "Back": "PQ shines with **high-dimensional** vectors and **very large datasets** when a small accuracy loss is acceptable for big speed and memory gains (much higher compression than SQ).\n\nSQ is **simpler** and quicker to train. Variants: **OPQ** adds a learned rotation before PQ; **IVFPQ** combines PQ with IVF."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**ANN with epsilon**\n\nWhat does ANN(q) = { x : d(q,x) ≤ (1+ε) · min d(q,y) } mean?",
+                "Back": "Accept any vector x whose distance to the query is at most **(1+ε) times** the distance to the **true** nearest neighbour.\n\nWith ε = 0.2, you accept results up to **20% farther** than the exact nearest neighbour. ε is the approximation factor: bigger ε → faster, less exact.\n\n*(The book's example writes ε = 2 for 20%; the 20% figure corresponds to ε = 0.2.)*"
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "hard"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Why exact search doesn't scale**\n\nWhy is exact nearest-neighbour search impractical on large high-dimensional data?",
+                "Back": "Cost grows **linearly with dataset size** and badly with dimensionality (the **curse of dimensionality**).\n\nANN algorithms fix this by **building an index** in advance and **avoiding exhaustive comparisons**, possibly missing a few true neighbours."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**LSH**\n\nHow does locality-sensitive hashing (IndexLSH) search?",
+                "Back": "Hash vectors with **random projections** so that similar vectors tend to land in the **same bucket**; at query time, only compare with vectors in the same or nearby buckets.\n\nLess common in FAISS: sensitive to parameters and usually **less accurate than IVF** on high-dimensional data."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**HNSW as a highway map**\n\nExplain HNSW (hierarchical navigable small world) with an analogy.",
+                "Back": "A multilevel **road network**:\n```\nLayer 2:  A ─────────────── F          highways (few nodes, long links)\nLayer 1:  A ──── C ──── F ──── H       main roads\nLayer 0:  A─B─C─D─E─F─G─H─I─J          local streets (every vector)\n```\n**Search:** start at the top entry point, greedily move toward the query; when no closer neighbour exists, **drop a layer**; repeat down to layer 0.\n\nFits language well, whose concepts are hierarchically clustered."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**HNSW parameters**\n\nWhat do M, efConstruction and efSearch control in an HNSW index?",
+                "Back": "| Param | Meaning | Higher → |\n|---|---|---|\n| **M** (default 16) | links per node | better recall, more RAM (~d·4 + M·2·4 bytes/vector), slower build |\n| **efConstruction** | candidates considered while building | better graph, slower build |\n| **efSearch** | candidates considered per query | more accurate, slower search |\n\n```python\nindex = faiss.IndexHNSWFlat(d, 16)\nindex.hnsw.efConstruction = 40\nindex.add(xb)\nindex.hnsw.efSearch = 16\n```\nBest practice: start at M = 16, tune efSearch; use smaller M for very large datasets."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "hard"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Bug in an HNSW snippet**\n\nWhat's wrong with this code?",
+                "Back": "```python\nvectors = np.random.random((10000, dimension)).astype('float32')\ndimension = 128\nindex = faiss.IndexHNSWFlat(dimension, 16)\n```\nA:\n`dimension` is used **before it's defined**: NameError. Define `dimension = 128` first.\n\nAlso remember FAISS wants **float32** arrays (hence `.astype('float32')`), and returns index **-1** for missing results, which you should skip."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "easy"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**IndexIVFPQ arguments**\n\nIn `faiss.IndexIVFPQ(quantizer, d, nlist, m, nbits)`, what do the arguments mean?",
+                "Back": "- `quantizer`: coarse index for assigning cells (e.g. `IndexFlatL2(d)`)\n- `d`: dimension, `nlist`: number of Voronoi cells\n- `m`: number of subvectors (d must be divisible by m)\n- `nbits`: bits **per sub-code**; 8 bits → 256 centroids per subspace\n\n*Added context:* the book's example passes `k = 256` in the last slot as \"codebook size\", but FAISS expects the **number of bits** there (8 for 256 centroids)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "hard"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Choosing a FAISS index**\n\nHow do you choose between Flat, IVF, PQ/SQ and HNSW?",
+                "Back": "- **Small data or exact results needed** → Flat.\n- **Medium to very large data** → IVF (+PQ/SQ).\n- **Tight memory** → PQ or SQ compression.\n- **Best speed and accuracy, RAM available** → HNSW (longer build, more memory).\n- **Build time:** Flat none < IVF moderate < HNSW longest."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**Composite indexes**\n\nWhat do IndexPreTransform, IndexIDMap, IndexRefineFlat and IndexShards add?",
+                "Back": "- **IndexPreTransform:** applies a transform (e.g. **PCA**, normalisation) before another index.\n- **IndexIDMap:** lets you store your **own IDs** instead of insertion positions.\n- **IndexRefineFlat:** re-ranks another index's candidates with exact distances.\n- **IndexShards:** splits an index across several CPUs/GPUs."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "hard"
+            ]
+        },
+        {
+            "deck": "03 Similarity Search with FAISS",
+            "fields": {
+                "Front": "**FAISS workflow**\n\nWhat is the common FAISS workflow?",
+                "Back": "1. **Choose** an index type for your data and requirements.\n2. **Train** it if needed (IVF centroids, PQ codebooks).\n3. **Add** vectors.\n4. **Search** for k nearest neighbours.\n5. **Evaluate** recall and query time.\n6. **Tune** parameters (nprobe, efSearch, M...) and repeat.\n\nAll indexes share the `Index` base API: `train()`, `add()`, `search()`; indexes can be saved/loaded (serialisation)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch03",
+                "easy"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**What sqlite-vss is**\n\nWhat is sqlite-vss and when is it a good fit?",
+                "Back": "A SQLite extension that **wraps FAISS**, adding vector storage and similarity search to SQLite.\n\nGood for **personal-scale** data (thousands to low millions of vectors): one portable file, no server, familiar SQL. For massive data or high throughput, use a dedicated vector DB (Pinecone, Weaviate). Check whether it's still maintained before starting a new project."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "easy"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**vector0 and vss0**\n\nWhat are the two sqlite-vss extension modules, and how must they be loaded?",
+                "Back": "- **vector0:** vector types and helpers, e.g. `vector_from_json('[1.0, 0.0]')`.\n- **vss0:** the **virtual table** that builds and queries the FAISS index.\n\nLoad **both, in that order**, then turn extension loading off:\n```python\nconn.enable_load_extension(True)\nconn.load_extension(\"./vector0\")\nconn.load_extension(\"./vss0\")\nconn.enable_load_extension(False)   # security: native code\n```"
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Verifying the install**\n\nWhat L2 distance should `vss_distance_l2([1,0,0], [0,1,0])` return, and why test it?",
+                "Back": "**√2 ≈ 1.414**: the distance between two orthogonal unit vectors.\n\nIt's a quick smoke test that both extensions load and compute correctly (along with `vss_version()`)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "easy"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Two-table pattern**\n\nDescribe the two-table pattern used with sqlite-vss.",
+                "Back": "```\nposts (regular table)                 posts_vss (vss0 virtual table)\nid INTEGER PRIMARY KEY  ──rowid──▶    rowid\ntitle, selftext, subreddit, ...       embedding(384)  → FAISS index\nembedding BLOB, embedding_model\n```\nContent + metadata + raw BLOB live in `posts`; the index lives in `posts_vss`. Queries **join on rowid** to combine similarity with metadata filters."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**INSERT OR REPLACE breaks the index**\n\nWhy must you never use `INSERT OR REPLACE` on the posts table with sqlite-vss?",
+                "Back": "SQLite implements REPLACE as **DELETE + INSERT**, which gives the row a **new rowid**. The VSS index is keyed by rowid, so its vectors now point to the wrong (or no) rows.\n\nUse **UPSERT**, which updates in place and keeps the rowid:\n```sql\nINSERT INTO posts (...) VALUES (...)\nON CONFLICT(post_id) DO UPDATE SET title = excluded.title, ...\nRETURNING id;\n```\n(`RETURNING` needs a recent SQLite; otherwise SELECT the id afterwards.)"
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "hard"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**INTEGER PRIMARY KEY**\n\nWhy declare `id INTEGER PRIMARY KEY` in the posts table?",
+                "Back": "In SQLite it's an **alias for the implicit rowid**, so you get a stable, explicit identifier you control, the same value the VSS virtual table uses for joins."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Why keep the embedding BLOB**\n\nThe VSS index already holds the vectors. Why also store `embedding BLOB` and `embedding_model` in the posts table?",
+                "Back": "- **BLOB:** lets you **rebuild or migrate** the index (new index type, corruption) **without re-embedding** everything.\n- **embedding_model:** switching models **invalidates** old embeddings; this column tells you which rows to regenerate."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Serialising embeddings**\n\nHow do you store a NumPy embedding as a BLOB and read it back?",
+                "Back": "```python\nblob = emb.astype(np.float32).tobytes()\nemb  = np.frombuffer(blob, dtype=np.float32).reshape(dim)\n```\nAlways fix the dtype (**float32**) on both sides, or the bytes decode to garbage."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**SQLite pragmas for ingestion**\n\nWhich four PRAGMAs does the chapter set, and why?",
+                "Back": "| PRAGMA | Effect |\n|---|---|\n| `journal_mode=WAL` | better concurrent reads |\n| `synchronous=NORMAL` | faster writes, still crash-safe with WAL |\n| `temp_store=MEMORY` | temp tables in RAM |\n| `foreign_keys=ON` | actually enforce FK constraints (off by default) |"
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Overfetch then filter**\n\nWhy does the search query fetch `limit × 10` candidates before applying metadata filters?",
+                "Back": "In sqlite-vss, metadata predicates are **not pushed down** into the FAISS search. If you ask for the top 10 and then filter by subreddit, you might get only 2 results.\n\nSo: get k = limit × multiplier nearest candidates, **then** filter and re-rank in SQL:\n```sql\nWITH candidates AS (\n  SELECT rowid, distance FROM posts_vss\n  WHERE vss_search(embedding, vector_from_json(?))\n  ORDER BY distance LIMIT ?)          -- k = limit * 10\nSELECT p.*, c.distance FROM candidates c\nJOIN posts p ON p.id = c.rowid\nWHERE p.subreddit IN (...) AND p.score >= ?\nORDER BY c.distance LIMIT ?;\n```"
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "hard"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Distance to similarity score**\n\nHow does the chapter turn an L2 distance into a 0-1 \"similarity\" for display, and what's the caveat?",
+                "Back": "`similarity = 1 / (1 + distance)`: distance 0 → 1.0; larger distance → closer to 0.\n\nIt's a **presentation heuristic**, not a rigorous measure. Raw L2 scale depends on the model and content. Lower distance = more similar."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Cleaning text before embedding**\n\nWhat preprocessing does the chapter apply to Reddit posts before embedding?",
+                "Back": "- Markdown: keep link text, strip bold/italic/code/headers/quotes.\n- URLs → `[URL]` placeholder.\n- Remove `[deleted]`, `/r/...`, `/u/...`; decode HTML entities (`&amp;`).\n- Collapse whitespace.\n- Title first, then body; drop very short or low-quality posts.\n\n**Consistent** preprocessing (same for documents and queries) improves embedding quality."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**URL placeholder**\n\nWhy replace URLs with `[URL]` instead of deleting them?",
+                "Back": "The **presence** of a link carries meaning (\"here's a tutorial\"), but long unique URLs would **dominate** the embedding with noise. The placeholder keeps the signal without the noise."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Index factory strings**\n\nIn a vss0 virtual table, what do the factory strings \"Flat\", \"IVF100,Flat\" and \"HNSW16\" give you?",
+                "Back": "```sql\nCREATE VIRTUAL TABLE posts_vss USING vss0(\n  embedding(384) factory=\"HNSW16\");\n```\n- **Flat** (default): exact brute force; fine below ~100k vectors.\n- **IVF100,Flat:** 100 clusters, approximate, **needs training**.\n- **HNSW16:** graph with 16 links per node, fast approximate.\n\nSyntax varies by version: check the docs for yours."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Rebuild vs incremental indexing**\n\nWhen should you rebuild the VSS index from stored BLOBs, and when index incrementally?",
+                "Back": "- **Rebuild** (drop, recreate, repopulate in batches): simple; good for **periodic** ingestion, e.g. weekly.\n- **Incremental:** after each UPSERT, `DELETE FROM posts_vss WHERE rowid = ?` then `INSERT INTO posts_vss (rowid, embedding) VALUES (?, vector_from_json(?))`; good for **continuous** ingestion, more complexity."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Reddit API etiquette**\n\nWhat does the chapter treat as mandatory when fetching from the Reddit API with PRAW?",
+                "Back": "- **Read-only** credentials from a \"script\" app.\n- User agent: `<platform>:<app_id>:<version> (by /u/<username>)`.\n- A **rate limiter** (≥1 s between requests) and **exponential backoff** on HTTP 429 (`min(2**attempt * 10, 300)` s), slowing future requests.\n- **Caching** locally to avoid refetching.\n- Credentials from **environment variables**, not code."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "easy"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Find similar posts**\n\nHow do you implement \"more like this post\" with this schema?",
+                "Back": "1. Read the post's stored `embedding` BLOB and deserialise it.\n2. Run `vss_search` with that vector.\n3. Exclude the post itself (`p.id != ?`), optionally its own subreddit.\n4. Order by distance, limit.\n\nNo re-embedding needed, another payoff of storing the BLOB."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Semantic Search with SQLite3",
+            "fields": {
+                "Front": "**Semantic + relational in one SQL workflow**\n\nWhat's the main advantage of doing semantic search inside SQLite instead of a separate vector store?",
+                "Back": "You **rank by meaning** and **filter by metadata** (subreddit, date, score) in one SQL query, with facets, joins and ad hoc queries for free, all in one file with no server. Pure vector DBs would need to duplicate these relational features."
+            },
+            "tags": [
+                "vector-databases",
+                "ch04",
+                "easy"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Why semantic search for papers**\n\nWhy does keyword search fail researchers looking for \"neural network optimization techniques\"?",
+                "Back": "Relevant papers may say \"gradient descent improvements\" or \"backpropagation efficiency\": same idea, **different words**. Scientific concepts have many valid expressions; embeddings bridge that **semantic gap**, and also enable serendipitous cross-field discoveries."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "easy"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Why Postgres + pgvector**\n\nWhy use PostgreSQL with pgvector instead of a separate vector database for a personal research tool?",
+                "Back": "- Familiar, reliable, **ACID**, rich SQL.\n- Vector operators are integrated into the **query planner**: similarity + date/author/category filters in **one query**.\n- **One source of truth**: no syncing two databases.\n- Mature tooling for backup and monitoring; scales from hundreds to tens of thousands of papers unchanged."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "easy"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Six components of the ArXiv system**\n\nName the six components of the ArXiv search system and the data flow between them.",
+                "Back": "```\nArXiv API ─▶ PDF download queue ─▶ Text extraction (PyMuPDF)\n                                         │ chunks (overlap)\nSearch UI ◀── Postgres + pgvector ◀── Embedding service (MiniLM)\n```\n1. ArXiv API integration (metadata, rate limits, pagination)\n2. PDF download & management (retries, validation)\n3. PDF text extraction (reading order, cleanup)\n4. PostgreSQL + pgvector (metadata, chunks, HNSW index)\n5. Embedding generation (batched, singleton model)\n6. Search & retrieval (hybrid search, results aggregated per paper)"
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Enabling pgvector**\n\nHow do you enable pgvector in a database and check it's installed?",
+                "Back": "```sql\nCREATE EXTENSION IF NOT EXISTS vector;\nSELECT * FROM pg_extension WHERE extname = 'vector';\n```\npgvector is often built from source (`make && make install`) to match your Postgres version; Postgres 13+ recommended. Docker image: `pgvector/pgvector:pg15`."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "easy"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**can't adapt type numpy.ndarray**\n\nInserting an embedding with psycopg2 fails with \"can't adapt type 'numpy.ndarray'\". Why, and what's the fix?",
+                "Back": "psycopg2 doesn't know how to convert a Python list / NumPy array to Postgres's **vector** type.\n\nRegister pgvector's adapter on the connection:\n```python\nfrom pgvector.psycopg2 import register_vector\nregister_vector(conn)\n```"
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Papers schema design**\n\nWhy does the schema split `papers` from `paper_chunks`?",
+                "Back": "Vector search returns **chunks**, but users want **papers**.\n- `papers`: normalised metadata (title, abstract, `authors TEXT[]`, `categories TEXT[]`, dates) + **processing flags** (`pdf_downloaded`, `pdf_processed`, `embedding_generated`, `processing_error`).\n- `paper_chunks`: `paper_id` FK `ON DELETE CASCADE`, `chunk_index`, `chunk_text`, `embedding vector(384)`, section, page, has_math/has_code.\n\nChunk text and vector sit in the **same row** (denormalised) to avoid joins during search. `UNIQUE (paper_id, chunk_index)`."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**HNSW index in pgvector**\n\nWrite the pgvector index for cosine search over chunk embeddings, and explain its parameters.",
+                "Back": "```sql\nCREATE INDEX idx_chunks_embedding ON paper_chunks\nUSING hnsw (embedding vector_cosine_ops)\nWITH (m = 16, ef_construction = 64);\n```\n- `vector_cosine_ops`: the index serves **cosine** distance queries.\n- `m = 16`: links per node (size vs quality).\n- `ef_construction = 64`: build-time search breadth.\n\nThese give recall > 0.95 with reasonable build time. HNSW is chosen over IVFFlat for better query performance (up to ~10M vectors)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**GIN and trigram indexes**\n\nWhat are the GIN indexes on `authors`/`categories` and the `gin_trgm_ops` index on chunk text for?",
+                "Back": "- **GIN on arrays:** fast **containment** queries, e.g. papers whose `categories` contain `cs.LG`.\n- **Trigram (pg_trgm):** **fuzzy** text matching (typos, partial names).\n\nWith the HNSW index they enable hybrid queries like \"neural network papers by Bengio after 2020\"."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Chunk size for papers**\n\nWhat chunk size and overlap does the chapter recommend for academic papers, and why?",
+                "Back": "**512-1,024 tokens** (~1-3 paragraphs) with a **sliding window and ~20% overlap**, respecting sentence boundaries and keeping section context.\n\nBig enough for meaningful context, focused enough to match specific queries; the overlap keeps ideas that straddle a boundary.\n\n*Added context:* all-MiniLM-L6-v2 truncates input at **256 word pieces** by default, so with this model, longer chunks are silently cut; pick a model with a longer limit or smaller chunks."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Processing flags as a state machine**\n\nHow do the `pdf_downloaded` / `pdf_processed` / `embedding_generated` flags and the `processing_queue` table drive the pipeline?",
+                "Back": "They're the pipeline's **gears**: workers query for rows whose next step isn't done, process them, and flip the flag.\n\n`processing_queue` rows have `operation` (download_pdf, extract_text, generate_embedding), `status` (pending → processing → completed / failed), `priority`, `retry_count`. A single failure doesn't stop the pipeline, and work **resumes after interruptions**."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Upserting paper metadata**\n\nHow does `_upsert_paper` keep `papers.authors` and the `authors`/`paper_authors` tables in sync?",
+                "Back": "1. UPSERT into `papers` with `ON CONFLICT (arxiv_id) DO UPDATE ... RETURNING id`.\n2. For each author: `INSERT ... ON CONFLICT DO NOTHING RETURNING id`; if nothing is returned (author existed), `SELECT id`.\n3. Insert the link into `paper_authors` with `ON CONFLICT DO NOTHING`.\n\n*Added context:* `ON CONFLICT (name)` needs a unique constraint **on name**; the schema declares `UNIQUE (normalized_name)`, so the conflict target must match whichever column is actually unique."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Academic PDF extraction challenges**\n\nWhy is extracting text from academic PDFs hard, and how does the pipeline cope?",
+                "Back": "Problems: **multi-column** layouts, equations as images/special fonts, figures and tables interrupting flow, references, headers/footers/page numbers, odd encodings.\n\nCoping: PyMuPDF block **positions** to detect columns and reading order, noise filters, section detection, a per-page **confidence** score, and skipping content that extracts badly so garbage doesn't pollute search."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Singleton embedding model**\n\nWhy make the EmbeddingGenerator a singleton, and how is it implemented?",
+                "Back": "Loading a model is slow and memory-hungry; every component should **share one instance**.\n\n```python\nclass EmbeddingGenerator:\n    _instance = None\n    def __new__(cls, *a, **kw):\n        if cls._instance is None:\n            cls._instance = super().__new__(cls)\n            cls._instance._initialized = False\n        return cls._instance\n    def __init__(self, model_name='all-MiniLM-L6-v2'):\n        if self._initialized: return     # __init__ runs on every call!\n        self.model = SentenceTransformer(model_name)\n        self._initialized = True\n```\nThe `_initialized` flag matters because Python calls `__init__` each time, even when `__new__` returns the existing object."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "hard"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Three search modes**\n\nWhat are the three search modes of the PaperSearchEngine?",
+                "Back": "- **VECTOR:** pure semantic similarity on chunk embeddings.\n- **KEYWORD:** Postgres full-text / trigram search.\n- **HYBRID:** run both, **combine and re-rank** with weights (`vector_weight`, `keyword_weight`).\n\nAll can apply metadata filters (authors, categories, date range, min score). Chunk hits are **aggregated per paper**."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Docker Compose for pgvector apps**\n\nIn the chapter's docker-compose file, how does the app wait for the database, and where does the schema come from?",
+                "Back": "- The postgres service has a **healthcheck** (`pg_isready`); the app uses `depends_on: postgres: condition: service_healthy`.\n- SQL files mounted into `/docker-entrypoint-initdb.d` run on first start (extensions, schema, triggers).\n- A named volume keeps data; the embedding model is downloaded **at build time** so containers start offline-ready."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**updated_at trigger**\n\nHow does the schema keep `updated_at` current automatically?",
+                "Back": "```sql\nCREATE FUNCTION update_updated_at() RETURNS TRIGGER AS $$\nBEGIN NEW.updated_at = CURRENT_TIMESTAMP; RETURN NEW; END;\n$$ LANGUAGE plpgsql;\n\nCREATE TRIGGER update_papers_updated_at\nBEFORE UPDATE ON papers\nFOR EACH ROW EXECUTE FUNCTION update_updated_at();\n```\nA **BEFORE UPDATE** row trigger sets the column on every update."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**Design philosophy**\n\nWhat design priorities does the chapter set for a personal research tool?",
+                "Back": "- **Simplicity and reliability** over raw performance: maintainable by one person.\n- **Data quality** over speed: validate extraction, skip garbage.\n- **Graceful errors:** a bad PDF or timeout doesn't halt the pipeline.\n- **Incremental growth:** tuned for 1,000-10,000 papers."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "easy"
+            ]
+        },
+        {
+            "deck": "05 Building an ArXiv Paper Search System with PostgreSQL pgvector",
+            "fields": {
+                "Front": "**ArXiv query syntax**\n\nHow do you query arXiv for machine-learning papers with \"attention\" or \"transformer\" in the title?",
+                "Back": "`cat:cs.LG AND (ti:attention OR ti:transformer)`\n\nPrefixes: `cat:` category, `au:` author, `ti:` title. Respect ~3 s between API requests."
+            },
+            "tags": [
+                "vector-databases",
+                "ch05",
+                "easy"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**What RAG fixes**\n\nWhat fundamental LLM limitation does RAG address?",
+                "Back": "An LLM's knowledge is **frozen at training time**: it can't see private, specialised or recent information.\n\nRAG **retrieves** relevant content at query time and gives it to the LLM as context, so answers are **grounded** in real data. This reduces (but doesn't eliminate) hallucinations."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "easy"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Four steps of RAG question answering**\n\nWhat are the four steps when the RAG system answers a question?",
+                "Back": "1. **Search** the stored content for relevant information.\n2. **Retrieve** the best-matching chunks.\n3. **Provide** them as context to the LLM.\n4. **Generate** an answer based only on that context."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "easy"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Local RAG stack**\n\nWhat are the five components of the chapter's fully local RAG system?",
+                "Back": "| Component | Tool |\n|---|---|\n| Vector DB | SQLite + sqlite-vss |\n| Embeddings | SentenceTransformers (all-MiniLM-L6-v2) |\n| Hybrid search | VSS (semantic) + **FTS5** (keyword) |\n| LLM | **Ollama** (e.g. llama3.1:8b) on localhost:11434 |\n| Orchestrator | the RAG pipeline code |\n\nPrivate, no API costs, runs on one desktop. (sqlite-vss isn't supported on Windows: use WSL2.)"
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "easy"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**FTS5 virtual table**\n\nHow does the chapter add keyword search next to vector search in SQLite?",
+                "Back": "An **FTS5** full-text virtual table over the chunks:\n```sql\nCREATE VIRTUAL TABLE chunks_fts USING fts5(\n  content, content='content_chunks', content_rowid='chunk_id');\n```\nEach chunk is inserted into **both** `chunk_vss` (vectors) and `chunks_fts` (text) under the same id. Flat VSS search works well up to roughly **100,000 vectors**."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Word-count chunking with overlap**\n\nPredict the chunk start positions for a 500-word text with `chunk_size=200, overlap=50`.",
+                "Back": "```python\nfor i in range(0, len(words), chunk_size - overlap):   # step 150\n    chunk = ' '.join(words[i:i + chunk_size])\n```\nStarts: **0, 150, 300, 450** → chunks cover words 0-199, 150-349, 300-499, 450-499.\n\nEach consecutive pair shares 50 words so ideas aren't cut at a boundary. Too small → lost context; too large → diluted relevance. Upgrade path: sentence-aware / **semantic chunking**."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Bugs in the ingestion code**\n\nThis chapter's code loads `vss0` before `vector0` and stores posts with `INSERT OR REPLACE`. What's wrong (based on Chapter 4)?",
+                "Back": "- **Load order:** `vector0` must be loaded **before** `vss0`.\n- **INSERT OR REPLACE** deletes and reinserts, giving a **new rowid**; anything keyed on rowid (the VSS index) breaks. Prefer **UPSERT** (`ON CONFLICT ... DO UPDATE`)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "hard"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Why hybrid search**\n\nWhy isn't pure vector search always enough for RAG?",
+                "Back": "Embeddings can **\"blur\" exact terms**: a specific technical term, product code or exact phrase may not be retrieved by meaning alone.\n\n**Hybrid search**: semantic search for meaning + keyword search so specific terms aren't missed."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "easy"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Cosine distance vs similarity**\n\nsqlite-vss's `vss_cosine_distance` returns 0 for identical vectors. How do you get a \"higher is better\" score?",
+                "Back": "**similarity = 1 − distance**.\n\nDistance: 0 = identical, larger = less similar. Similarity: 1 = identical. Ranking/fusion code needs every score pointing the same way."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**BM25**\n\nWhat does BM25 (used by FTS5) improve over plain term frequency?",
+                "Back": "- **Saturation:** mentioning a word 100 times doesn't make a document 100x more relevant.\n- **Length normalisation:** shorter documents aren't penalised for being concise.\n\nGotcha: SQLite's `bm25()` returns **negative** values (lower = better), so the code negates it: `score = -bm25(...)`."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Score fusion**\n\nHow does the chapter fuse semantic and keyword results, and why normalise first?",
+                "Back": "BM25 is **unbounded** (0-20+), cosine similarity is in **[0, 1]**: without normalising, BM25 would dominate (**score dominance**).\n\n```python\nmax_key = max(r['score'] for r in key_res)\nfor r in key_res: r['score'] /= max_key          # now 0..1\nmerged = {r['id']: 0.7 * r['score'] for r in sem_res}\nfor r in key_res:\n    merged[r['id']] = merged.get(r['id'], 0) + 0.3 * r['score']\ntop = sorted(merged.items(), key=lambda x: x[1], reverse=True)[:limit]\n```\n70/30 is a common starting point; raise the keyword weight if results feel too vague."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "hard"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Overfetch for fusion**\n\nWhy does each search fetch `limit * 2` candidates before the merge?",
+                "Back": "The two methods may return **different documents**. A larger **candidate pool** from each still leaves enough good items to fill the final top-k after merging and re-ranking."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Ollama call settings**\n\nWhich Ollama settings does the chapter use for RAG, and what's the silent context pitfall?",
+                "Back": "```python\npayload = {\"model\": \"llama3.1:8b\", \"prompt\": prompt, \"stream\": False,\n           \"options\": {\"temperature\": 0.1, \"top_p\": 0.9, \"num_ctx\": 4096}}\nrequests.post(\"http://localhost:11434/api/generate\", json=payload)\n```\n- **Low temperature (0.1):** faithful, consistent answers, not creative ones.\n- **Pitfall:** Ollama's default context is **2,048 tokens**; a longer prompt + chunks is **truncated silently**. Raise `num_ctx`.\n- Health check: `GET /api/tags` lists models (`ollama serve`, `ollama pull`)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Grounded RAG prompt**\n\nWhat instructions does the chapter's RAG prompt give the LLM?",
+                "Back": "- Answer using **ONLY** the retrieved information.\n- If it's not in the context, **say you don't know**.\n- **No outside knowledge.**\n- **Cite** the source number for every claim, e.g. `[Source 1]`.\n\nContext is formatted as numbered `SOURCE i` blocks with subreddit, author, score and title, then the question."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Popularity bias in context**\n\nThe context includes each Reddit post's score. What's the risk?",
+                "Back": "High scores reflect **popularity, not factual accuracy**. The LLM may favour popular answers. In critical domains, consider leaving scores out."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Where the time goes in RAG**\n\nIn a typical local RAG query, which step is slow?",
+                "Back": "**Retrieval** is fast (tens of ms); **generation** dominates (hundreds of ms to seconds). Time each step separately to find bottlenecks."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "easy"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Retrieval enhancements**\n\nName three retrieval improvements suggested beyond the basic system.",
+                "Back": "- **Semantic chunking:** keep related ideas together using sentence embeddings and paragraph boundaries.\n- **Query expansion:** let the LLM rephrase the query several ways to improve recall.\n- **Cross-encoder reranking:** rescore query-chunk pairs after retrieval for much better precision.\n\nPlus metadata filtering (subreddit, date, score) before search."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Data-integrity pitfalls**\n\nWhat three data problems does the chapter warn about in this RAG store?",
+                "Back": "- **Dimension mismatch** after switching embedding models: check the dimension before inserting.\n- **Duplicate insertions:** add unique indexes.\n- **Deletion orphans:** deleting a post but not its chunks leaves junk; delete from both tables **in one transaction**."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Performance and production upgrades**\n\nList performance and production improvements for this RAG prototype.",
+                "Back": "**Performance:** embedding **cache** keyed by text hash, connection pooling, batching, async pipelines.\n\n**Production:** incremental indexing, embedding **version management**, query logging and feedback loops, and moving to Postgres + pgvector / API LLMs for scale."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Building a Retrieval-Augmented Generation System with SQLite VSS and Ollama",
+            "fields": {
+                "Front": "**Advanced RAG patterns**\n\nWhat are multihop reasoning, source diversity, confidence scoring and fact verification in RAG?",
+                "Back": "- **Multihop:** iterative retrieval; the LLM can ask for more searches for complex questions.\n- **Source diversity:** retrieve from different posts/authors to avoid echo chambers.\n- **Confidence scoring:** the LLM rates its confidence based on retrieval quality.\n- **Fact verification:** check each claim in the answer against the sources."
+            },
+            "tags": [
+                "vector-databases",
+                "ch06",
+                "hard"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Why scientific RAG is different**\n\nWhat makes RAG over scientific literature harder than general RAG?",
+                "Back": "- **Technical terminology** needing semantic understanding.\n- **Structured content** (abstract, methods, results) that can guide retrieval.\n- **Citation networks** that add context.\n- **Mathematical notation**, which plain text extraction misses (needs LaTeX OCR).\n- **Evidence quality** varies (peer review, venue, citations)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Multilevel (hierarchical) embeddings**\n\nWhy does the scientific RAG system embed abstracts and section chunks separately?",
+                "Back": "```\npapers.abstract_embedding        → \"what is this paper about?\" (theme)\npaper_sections.embedding (chunks) → \"where is this specific detail?\" (evidence)\n```\nFind papers by **overall theme** or by a **specific technical detail** (methodology, results). Multilevel indexing is a key difference from simple document search."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Postgres arrays for authors**\n\nHow does the schema store multiple authors without a join table, and how do you query it?",
+                "Back": "`authors TEXT[]` in the papers table. Query with the **contains** operator:\n```sql\nSELECT * FROM papers WHERE authors @> ARRAY['Einstein'];\n```"
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**ON DELETE CASCADE**\n\nWhat does `paper_id ... REFERENCES papers(paper_id) ON DELETE CASCADE` do in paper_sections?",
+                "Back": "Deleting a paper **automatically deletes its sections**, so no orphaned chunks remain (referential integrity)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "easy"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Schema bugs to spot**\n\nWhat's wrong with this schema pair?",
+                "Back": "```sql\nCREATE TABLE papers (paper_id TEXT PRIMARY KEY, ...);\nCREATE TABLE paper_sections (\n  paper_id INTEGER REFERENCES papers(paper_id), embedding vector(384), ...);\nCREATE INDEX ON paper_sections USING hnsw (section_embedding vector_cosine_ops);\n```\nA:\n- **Type mismatch:** the FK is `INTEGER` but the referenced key is `TEXT` (arXiv IDs like `2401.01234`), so the FK can't be created. Make both TEXT.\n- **Column name mismatch:** the table has `embedding`, but the index and inserts use `section_embedding`. Use one name everywhere."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "hard"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**pgvector operator for cosine**\n\nWhat does `<=>` compute in pgvector, and how do you turn it into a similarity filter?",
+                "Back": "`<=>` is **cosine distance** (0 = identical, range 0-2).\n```sql\nSELECT title, 1 - (abstract_embedding <=> %s::vector) AS similarity\nFROM papers\nWHERE 1 - (abstract_embedding <=> %s::vector) > 0.7\nORDER BY similarity DESC LIMIT 3;\n```\n*Added context:* pgvector's other operators are `<->` (L2) and `<#>` (negative inner product). An HNSW index built with `vector_cosine_ops` is used when the query orders by `<=>` directly."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Similarity thresholds**\n\nHow should you interpret cosine similarity thresholds of 0.8, 0.7 and 0.6 for scientific papers?",
+                "Back": "- **0.8+:** very high; probably the same method or paper.\n- **~0.7:** the \"sweet spot\": relevant but diverse.\n- **≤ 0.6:** risky; papers may share **vocabulary but not concepts** (\"hallucinated\" relevance).\n\nRetrieval can use a lower threshold (0.6) than display to cast a wider net and let the LLM judge."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Bulk loading with HNSW**\n\nYou're importing thousands of papers into a table with an HNSW index. What's the faster approach?",
+                "Back": "**DROP the index → bulk INSERT → CREATE the index** afterwards. Building HNSW once is 10-100x faster than maintaining it row by row during a big import."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Domain embedding models**\n\nall-MiniLM-L6-v2 was trained on general data (Quora, Reddit). What does the chapter suggest for specialised science?",
+                "Back": "A **domain-specific** model such as **allenai/specter2**, at the cost of more VRAM and compute. MiniLM remains a strong general baseline on consumer hardware."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**PDF parsing limits**\n\nWhere does simple PyMuPDF extraction fail on scientific papers, and what do production systems use?",
+                "Back": "Fails on **multi-column layouts, equations/figures, nested tables**, nonstandard structure.\n\nProduction: **Grobid** or Meta's **Nougat**, which use ML to rebuild the paper's logical structure.\n\nThe chapter's fallbacks: heuristic header detection (Introduction, Methods, \"1. Introduction\"...), page-based splitting if no sections found, drop sections under 100 characters, cap at 20 sections."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Section numbering scheme**\n\nWhat does `section_number = i * 100 + j` encode?",
+                "Back": "Section **i** and chunk **j** within it: e.g. 302 = section 3, chunk 2. It preserves both orders, so the document can be reconstructed."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "easy"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Idempotent, atomic paper storage**\n\nHow does `store_paper_with_embeddings` stay consistent if a paper is reprocessed or fails midway?",
+                "Back": "- **Idempotent:** `INSERT ... ON CONFLICT (paper_id) DO UPDATE` updates instead of duplicating.\n- **Atomic:** one transaction for the paper and all its chunks: `commit()` at the end, `rollback()` on any exception. Either the whole paper is stored or nothing."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Balanced context assembly**\n\nHow does `get_balanced_context` build the LLM context from abstract and section results?",
+                "Back": "1. Add the top **abstracts** first (up to 2), skipping duplicate papers.\n2. Fill the rest (up to 5) with **section excerpts**, even from papers already represented (sections add unique detail).\n\nResult: **broad context + specific evidence**, most relevant first."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Lost in the middle**\n\nWhy put the most relevant contexts first in the prompt?",
+                "Back": "LLMs tend to weight **earlier** content more and can miss information in the middle of long contexts (**primacy bias / \"lost in the middle\"**, Liu et al., 2023)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Token budget**\n\nWhy are chunks capped at 500 characters, and what's missing in the chapter's pipeline?",
+                "Back": "Scientific text is **token-heavy**; dumping whole papers would overflow a local LLM's context (often ~4,096 tokens). Short, prioritised snippets fit.\n\nMissing: **token counting**. Monitor prompt size and truncate before hitting the limit."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Scientific RAG prompt**\n\nWhat four things does the scientific prompt tell the model to do?",
+                "Back": "1. Act as a **scientific assistant** (tone, expertise).\n2. Answer **only** from the provided excerpts (anti-hallucination).\n3. **Cite** the papers.\n4. Show sources with type (Abstract/Section), title and **similarity** score, so relevance can be judged."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "easy"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Is HNSW O(log n)?**\n\nIs HNSW search really O(log n)?",
+                "Back": "Only as a **practical average-case heuristic**, not a theorem. Real cost is between O(log n) and O(n):\n\nT(n) ≈ O(log n · f(efSearch, M, d, data))\n\n- **More log-like:** low intrinsic dimension, clear clusters, good M/efConstruction, moderate recall targets.\n- **More linear:** very high intrinsic dimension (distance concentration), near-duplicates/hubness, poor construction, recall ~0.99+ forcing large efSearch."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "hard"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Spot-checking scientific RAG**\n\nHow can you spot-check whether your scientific RAG system works?",
+                "Back": "- **Retrieval depth (recall):** does it find a paper you know exists?\n- **Context relevance:** does the answer name the papers, or is it generic?\n- **Faithfulness:** is every claim actually in the retrieved snippets?\n\nMore rigorous: **RAGAS** or **LLM-as-a-judge**, plus IR metrics (precision, recall, F1) on a ground-truth Q&A set."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Building a Scientific RAG System with PostgreSQL and pgvector",
+            "fields": {
+                "Front": "**Timing expectations**\n\nWhat latencies does the chapter expect for local scientific RAG?",
+                "Back": "Retrieval **50-200 ms** with indexes; generation **0.5-5 s**; under 5 s total is good. Hardware (HDD vs SSD, busy CPU) changes this a lot. Index at least **50-100 papers** for a meaningful evaluation."
+            },
+            "tags": [
+                "vector-databases",
+                "ch07",
+                "easy"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Why conversations are hard to search**\n\nWhat makes conversation history harder to search than documents?",
+                "Back": "- **Contextual dependencies:** \"That approach works but watch performance\" means nothing alone.\n- **Conversational flow:** ideas develop over several exchanges.\n- **Personal language:** shorthand and references unique to the user.\n- **Privacy:** needs local storage and processing.\n- **Temporal relevance:** recent often matters more, but old insights shouldn't vanish."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Three-table conversation schema**\n\nSketch the three-table schema for conversation search.",
+                "Back": "```\nconversations (uuid PK, name, created_at)\n      │ 1..n\nmessages (uuid PK, conversation_uuid FK, sender, text,\n          created_at, message_index)\n      │ 1..1\nmessage_embeddings (message_uuid PK/FK, embedding vector(384))\n      └─ HNSW (embedding vector_cosine_ops)\n```\nUUID keys match Claude's export format. `message_index` preserves order for context windows."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Why separate the embeddings table**\n\nWhy store embeddings in `message_embeddings` instead of a column on `messages`?",
+                "Back": "Normalisation by access pattern:\n- **Text** is bulky and read for display.\n- **Vectors** are fixed-width and used only for maths.\n\nKeeping them apart keeps `messages` lean and makes it easy to **re-embed with a new model** (drop/rebuild one table)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Idempotent import**\n\nHow does the importer make re-running the same export file safe, and how does it count real inserts?",
+                "Back": "`INSERT ... ON CONFLICT (uuid) DO NOTHING` skips duplicates, and `cursor.rowcount > 0` tells you whether a row was actually inserted.\n\nEach conversation runs in its own transaction; on error: log the UUID, `rollback()`, `continue`, so one bad conversation doesn't block the rest."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Parsing Z timestamps**\n\nHow do you parse `\"2024-01-15T10:00:00Z\"` with `datetime.fromisoformat`?",
+                "Back": "```python\ndatetime.fromisoformat(s.replace('Z', '+00:00'))\n```\nPython **3.11+** accepts `Z` directly; older versions need the replace (or `dateutil.parser.parse`)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Fragile export formats**\n\nWhich part of the conversation system is the most brittle, and why?",
+                "Back": "The **JSON importer**: vendors change export formats with little warning. Expect to redesign the ingester occasionally, ideally without touching the database schema."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "easy"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Embedding only new messages**\n\nHow does `generate_message_embeddings` find messages that still need embeddings?",
+                "Back": "An **anti-join**:\n```sql\nSELECT m.uuid, m.text FROM messages m\nLEFT JOIN message_embeddings me ON m.uuid = me.message_uuid\nWHERE me.message_uuid IS NULL\nORDER BY m.created_at;\n```\nThen encode in batches of 100 and insert with `executemany(... ON CONFLICT DO NOTHING)`. This makes updates **incremental**: new conversations get embedded, old ones are skipped."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**executemany**\n\nWhy insert embedding batches with `cursor.executemany` rather than one `execute` per row?",
+                "Back": "Fewer database round trips: the chapter cites **10-50x** faster ingestion than individual inserts. Remember `.tolist()` on NumPy vectors for the `vector` type (or register pgvector's adapter)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "easy"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Bugs in search_messages**\n\nWhat's wrong with this code?",
+                "Back": "```python\ncursor.execute(\"\"\"SELECT m.uuid, m.text, s.score FROM ... LIMIT %s;\"\"\"\n               (emb.tolist(), threshold, limit))\nfor row in cursor.fetchall():\n    out.append({'text': row[1], 'sender': row[2],\n                'conversation_name': row[4], 'similarity': row[5]})\n```\nA:\n- **Missing comma** between the SQL string and the parameter tuple: Python tries to *call* the string → `TypeError: 'str' object is not callable`.\n- The query returns **3 columns**, but the code reads `row[2]` as sender and `row[4]`, `row[5]` → wrong values / `IndexError`. Select `sender`, `created_at` and join `conversations` for `name`, or index the columns you actually select."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "hard"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Context window around a hit**\n\nHow do you retrieve the conversation around a matching message?",
+                "Back": "1. Look up the hit's `conversation_uuid` and `message_index`.\n2. Fetch neighbours:\n```sql\nSELECT uuid, text, sender, message_index FROM messages\nWHERE conversation_uuid = %s\n  AND message_index BETWEEN %s - 3 AND %s + 3\nORDER BY message_index;\n```\n3. Mark the hit with `is_target`.\n\ncontext_size 3 → up to **7 messages**. Windows are **asymmetric** at conversation edges."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Conversation RAG prompt**\n\nWhat elements does the conversation-history RAG prompt include?",
+                "Back": "- **Framing:** \"answering questions based on the user's conversation history\".\n- **Constraint:** use ONLY the contexts; say so if the answer isn't there.\n- **Attribution:** each context labelled with conversation name and sender.\n- **Similarity score** per context, to help weight information."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "easy"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Ollama timeout**\n\nYour RAG endpoint keeps failing with timeouts on long questions. What should you change?",
+                "Back": "Raise the Ollama request **timeout** (e.g. 30 → 60-90 s): bigger prompts take longer to generate. Also check the context size (`num_ctx`)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "easy"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**FastAPI endpoints**\n\nWhat endpoints does the conversation API expose, and how are requests validated?",
+                "Back": "- `POST /search` (`SearchRequest`: query, limit=10, threshold=0.7)\n- `POST /ask` (`RAGRequest`: question, max_contexts=5, threshold=0.7) → answer, contexts, timing stats\n- `GET /stats` → counts + **embedding coverage %**\n- `/docs`: auto-generated OpenAPI UI\n\n**Pydantic** models validate and document the request bodies; errors become `HTTPException(500)`."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**Sync handlers with psycopg2**\n\nWhy are the FastAPI endpoints defined with `def` instead of `async def`?",
+                "Back": "psycopg2 is **synchronous (blocking)**. FastAPI runs plain `def` endpoints in a **thread pool**, so one slow search doesn't block the event loop. A blocking call inside `async def` would freeze every request."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "hard"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**CORS and host binding**\n\nWhat do `allow_origins=[\"*\"]` and `host=\"0.0.0.0\"` do, and what should change in production?",
+                "Back": "- `allow_origins=[\"*\"]`: any website can call the API from a browser. Fine for development; **restrict to known domains** in production.\n- `host=\"0.0.0.0\"`: listens on all interfaces, so other machines/containers can reach it. Only expose it where intended."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Building a Complete Conversation Search and RAG System",
+            "fields": {
+                "Front": "**POST for search**\n\nWhy does the API use POST for search instead of GET?",
+                "Back": "POST bodies can carry **complex, structured parameters** and avoid **URL length limits** (and keep queries out of URLs/logs)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch08",
+                "easy"
+            ]
+        },
+        {
+            "deck": "09 Vector Query Language",
+            "fields": {
+                "Front": "**What VQL is**\n\nWhat is VQL, and does it exist?",
+                "Back": "**Vector Query Language**: a SQL-inspired query language for vector databases **proposed** by the author as a prototype for community discussion and, eventually, a standards body (like SQL's). It **has no implementation** yet; the chapter is a hypothetical spec focused on vector-specific operations (no DDL/indexing yet)."
+            },
+            "tags": [
+                "vector-databases",
+                "ch09",
+                "easy"
+            ]
+        },
+        {
+            "deck": "09 Vector Query Language",
+            "fields": {
+                "Front": "**Why a standard vector query language**\n\nWhich three communities does VQL aim to serve, and what problem does each have?",
+                "Back": "- **Application developers:** each vector DB's metaphors **leak into the app**; there's no common abstraction layer like SQL gives relational DBs.\n- **DB operators** (DevOps, SREs, data engineers): scripts must be **rewritten per vendor**, and mistakes are destructive.\n- **ML researchers:** must write programs just to manipulate data; VQL would be a **macro language** for in-database transforms and experiments."
+            },
+            "tags": [
+                "vector-databases",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Vector Query Language",
+            "fields": {
+                "Front": "**VQL data model**\n\nWhat are the elements of VQL's data model?",
+                "Back": "- **Collection** (≈ database) → **Table** (vectors + metadata) → **Vector** (fixed-dimension array).\n- **Embedding:** a vector encoding an entity.\n- **Field:** one dimension's value (like a column).\n- **Metadata:** non-vector, **heterogeneous** data (author, create_date).\n- **Distance metric:** must be defined on the vector space."
+            },
+            "tags": [
+                "vector-databases",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Vector Query Language",
+            "fields": {
+                "Front": "**VQL query template**\n\nWhat is VQL's general query template?",
+                "Back": "```sql\nSELECT subspace\nFROM collection_name.table_name\nVECTOR_OPERATION operation_parameters\nWHERE metadata_filters\nUSING METRIC distance_metric\nLIMIT top_k\n```\nSQL's clauses plus a new **VECTOR_OPERATION** clause for vector-space operations."
+            },
+            "tags": [
+                "vector-databases",
+                "ch09",
+                "easy"
+            ]
+        },
+        {
+            "deck": "09 Vector Query Language",
+            "fields": {
+                "Front": "**Similarity search in VQL**\n\nWrite a VQL query for the 5 electronics products under 1000 closest to a vector (Euclidean, threshold 0.8).",
+                "Back": "```sql\nSELECT * FROM ecommerce.product_vectors\nSIMILARITY SEARCH [1.2, 0.8, -0.2, 0.5]\nTHRESHOLD 0.8\nUSING METRIC euclidean\nWHERE category = 'electronics' AND price < 1000\nTOP K 5;\n```"
+            },
+            "tags": [
+                "vector-databases",
+                "ch09",
+                "easy"
+            ]
+        },
+        {
+            "deck": "09 Vector Query Language",
+            "fields": {
+                "Front": "**Hybrid search in VQL**\n\nHow does VQL express hybrid search, and how are scores fused?",
+                "Back": "```sql\nHYBRID SEARCH (\n  VECTOR [1.2, 0.8, -0.2] WEIGHT 0.7,\n  TEXT \"machine learning\"  WEIGHT 0.3 )\nFROM research.paper_vectors\nWHERE publication_year > 2020;\n```\nfinal_score = w₁·norm(vector_score) + w₂·norm(text_score). Weights are non-negative and sum to 1; text search defaults to **BM25**."
+            },
+            "tags": [
+                "vector-databases",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Vector Query Language",
+            "fields": {
+                "Front": "**Range search vs top-k**\n\nWhat's the difference between RANGE SEARCH and SIMILARITY SEARCH ... TOP K?",
+                "Back": "- **Top-k:** exactly k nearest results, however far they are.\n- **Range search:** **all** vectors within a distance threshold, however many.\n\n```sql\nSELECT * FROM user_data.behavior_vectors\nRANGE SEARCH [user_vector] THRESHOLD 0.5 USING METRIC cosine;\n```\nUse range search when you need every relevant item, not just the best few."
+            },
+            "tags": [
+                "vector-databases",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Vector Query Language",
+            "fields": {
+                "Front": "**Batch similarity search**\n\nWhat does a VQL batch similarity search return?",
+                "Back": "Top-k results **for each** query vector from a subquery, grouped per query:\n\n`(query_id, result_rank, matched_vector, similarity_score)`\n\nExecution may be parallel, but ordering **within** each query is preserved."
+            },
+            "tags": [
+                "vector-databases",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Vector Query Language",
+            "fields": {
+                "Front": "**VQL vector functions**\n\nName the VQL vector functions and arithmetic shown in the chapter.",
+                "Back": "- `DIMENSION(v)`: number of components\n- `DISTANCE(a, b, 'cosine')`\n- `DOT(a, b)`: dot product\n- `CONCAT(a, b)`: longer vector\n- `a + b` (element-wise), `v * scalar`"
+            },
+            "tags": [
+                "vector-databases",
+                "ch09",
+                "easy"
+            ]
+        },
+        {
+            "deck": "09 Vector Query Language",
+            "fields": {
+                "Front": "**Centroid vs geometric median**\n\nHow do `AVG(vector)` (centroid) and `GEOMETRIC_MEDIAN(vector)` differ?",
+                "Back": "| | Centroid | Geometric median |\n|---|---|---|\n| Minimises | Σ‖x − vᵢ‖² (squared) | Σ‖x − vᵢ‖ (not squared) |\n| Computation | closed form: average | **iterative** |\n| Outliers | dragged toward them | barely moves |\n\nLike scalar mean vs median. Related: the **medoid** is an actual data point minimising total distance."
+            },
+            "tags": [
+                "vector-databases",
+                "ch09",
+                "hard"
+            ]
+        }
+    ]
+}

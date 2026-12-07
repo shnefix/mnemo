@@ -1,0 +1,2817 @@
+{
+    "id": "rag-cookbook",
+    "version": 1,
+    "root": "RAG with Python Cookbook (Polzer)",
+    "decks": [
+        {
+            "path": "",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "01 Getting Started with RAG",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "02 Foundation Models",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "03 Loading Data",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "04 Data Preparation",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "05 Embeddings",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "06 Vector Databases and Similarity Searches",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "07 Retrieval",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "08 Agentic RAG",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "09 Graph RAG",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "10 Evaluating RAG Systems",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        },
+        {
+            "path": "11 RAG Web Apps",
+            "settings": {
+                "newPerDay": 10,
+                "language": "en"
+            }
+        }
+    ],
+    "notes": [
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Three LLM limitations RAG addresses**\n\nWhich three structural limitations of LLMs does RAG address?",
+                "Back": "1. **No access to private data** unless you provide it.\n2. **Limited context windows**: long documents are expensive or impossible in one pass.\n3. **Hallucination** when the right information is missing.\n\nRAG gives controlled access to external knowledge, works with more data than fits in a prompt, and **grounds** answers in retrieved evidence."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Basic RAG architecture**\n\nWhat are the two parts of the simplest RAG system?",
+                "Back": "```\nquestion ─▶ Retriever ──search──▶ knowledge source (vector store / DB)\n                │ relevant passages\n                ▼\n            Generator (LLM) ─▶ grounded answer\n```\nThe vector store is like a search engine over **your** documents rather than the whole web."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Multiple retrievers**\n\nHow do more advanced RAG systems use multiple retrievers?",
+                "Back": "Separate retrievers/tools for documents (vector DB), structured data (SQL), the web, calculations, Notion, etc. The **model decides** which to call per question and combines the results."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**RAG is not just chat**\n\nIs a chatbot always the best interface for RAG?",
+                "Back": "No. Chat suits exploration and understanding intent, but workflows often move to **dashboards, forms or automated reports**, and many RAG systems run entirely **in the background** (APIs, scheduled reports, integrations)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**High-value RAG use cases**\n\nRate these RAG ideas: \"chat with my quarterly report\" vs \"find auto-renewal clauses in 10,000 contracts\".",
+                "Back": "- Quarterly report: **1/5**: one document, low volume; ChatGPT/Claude already handles it.\n- 10,000 contracts: **5/5**: high volume makes manual review impractical; clear extraction task with verifiable output.\n\nThe two high-value areas: **data extraction** (unstructured → structured) and **process automation**."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**When not to use RAG**\n\nWhen does RAG add unnecessary cost and complexity?",
+                "Back": "Simple lookups, **fixed-format** extraction, unchanging rules. If a **regex or SQL query** handles ~95% of cases, use that.\n\nRAG trades simplicity for flexibility: rule-based flows are faster, cheaper and fail predictably; LLMs handle varied, unstructured inputs (\"delayed due to weather\" ≈ \"shipment rescheduled\")."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Picking a first RAG project**\n\nWhat makes a good first RAG project?",
+                "Back": "- **High volume** where manual review is a bottleneck (1,000 docs/day justifies it; 10/day may not).\n- **Focused** scope: avoid complex multi-system integrations first.\n- Not **high-stakes** automated decisions without human-in-the-loop, auditing and fail-safes."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Notebooks pros and cons**\n\nWhy are Jupyter notebooks good for RAG experiments but bad for production?",
+                "Back": "**Good:** cells run independently; data and models stay **in memory**; inline outputs and charts.\n\n**Bad:** cells run in any order → **hidden dependencies**; stored as **JSON** → hard diffs, merges and audits.\n\nPattern: put reusable logic in `.py` modules, import into notebooks with `%load_ext autoreload` / `%autoreload 2`."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Secrets in .env files**\n\nHow do you load an API key from a .env file, and what must you never forget?",
+                "Back": "```python\n# .env\nOPENAI_API_KEY=sk-...\n\nfrom dotenv import load_dotenv\nimport os\nload_dotenv()                       # once at startup\nkey = os.getenv(\"OPENAI_API_KEY\")\n```\nAdd `.env` to **.gitignore**. SDKs expect specific variable names (OpenAI reads `OPENAI_API_KEY`)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**.env vs managed secret stores**\n\nWhy are .env files only for local development?",
+                "Back": "They're **plain text** on disk: no encryption, access control, auditing or rotation. In production use AWS Secrets Manager, Azure Key Vault or HashiCorp Vault; they inject secrets as environment variables, so code still uses `os.getenv`. Never share .env files over email/Slack."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Three RAG components**\n\nWhat three components does every RAG system need, and what are the ingestion and query steps?",
+                "Back": "Components: **embedding model**, **vector store**, **LLM**.\n\n- **Ingestion:** split into chunks → embed each chunk → store vectors.\n- **Query:** embed the question → search nearest vectors → select top chunks → send chunks + question to the LLM."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Chunk with overlap**\n\nWhat does this chunker do at each step?",
+                "Back": "```python\nend = min(start + size, len(text))\nif end < len(text):\n    bp = text.rfind(\"\\n\\n\", start, end)\n    if bp == -1:\n        bp = text.rfind(\". \", start, end)\n    if bp > start:\n        end = bp + 1\n...\nstart = end - overlap if end < len(text) else end\n```\nA:\n- Takes up to `size` (1000) characters.\n- Moves the end back to the last **paragraph break**, else the last **sentence end**, so chunks split at natural boundaries.\n- Next chunk starts `overlap` (200) characters **before** the end, preserving context across chunks."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Batching embedding calls**\n\nWhy does `embed_and_store` call the embeddings API in slices of 100, and what error do you get re-running it?",
+                "Back": "```python\nfor i in range(0, len(chunks), 100):\n    res = client.embeddings.create(model=m, input=chunks[i:i+100])\n```\nBatches reduce API calls while staying within request limits.\n\nRe-running `collection.add` with the same ids (`chunk_0`...) on a persisted Chroma collection causes **ID conflicts**: delete the `chroma_db` folder or use a new collection name."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Minimal grounded prompt**\n\nWhat prompt does the first RAG app send to the LLM?",
+                "Back": "```python\ncontext = \"\\n\\n---\\n\\n\".join(docs)\nprompt = f\"\"\"Answer the question using only the context below.\nContext:\n{context}\nQuestion:\n{question}\nAnswer:\"\"\"\n```\n\"Using **only** the context\" grounds the answer; `---` separators mark chunk boundaries."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Debug retrieval first**\n\nYour RAG answers are generic and don't reflect your documents. Where do you look first?",
+                "Back": "**Retrieval.** Test the retriever independently: if it returns irrelevant chunks, fix that before touching prompts or LLM parameters. Generic answers usually mean poor retrieval, not a bad LLM."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Limits of basic RAG**\n\nWhen does the basic single-vector-store RAG pattern fail?",
+                "Back": "- Queries requiring **multistep reasoning** (\"compare X and Y, then recommend Z\").\n- Different data types needing **different retrieval** (e.g. SQL + document search), which needs orchestration beyond vector similarity."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Frameworks vs direct implementation**\n\nWhen should you use LangChain/LlamaIndex instead of plain OpenAI + Chroma?",
+                "Back": "**Use frameworks** when you need several patterns: conversational memory, multistep retrieval, tool calling, reranking.\n\n**Skip them** for simple search + generate: 2-3 dependencies instead of 50+. Each dependency brings breaking changes and conflicts.\n\nStart simple; migrating **to** a framework later is easy, simplifying **away** from one is hard."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "medium"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**RAG library categories**\n\nName a library for each RAG layer: orchestration, vector storage, evaluation, UI.",
+                "Back": "| Layer | Examples |\n|---|---|\n| Orchestration | LangChain, LangGraph, LlamaIndex |\n| LLM / embeddings | OpenAI, Anthropic, Sentence Transformers |\n| Vector storage | Chroma, FAISS, Pinecone, Milvus, Weaviate |\n| Data processing | pandas, pypdf, Unstructured |\n| Evaluation | Ragas, Phoenix, LangSmith |\n| UI / deploy | Streamlit, Gradio (prototype); Flask, Django (production) |"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "01 Getting Started with RAG",
+            "fields": {
+                "Front": "**Per-chapter virtual environments**\n\nWhy does the book use one virtual environment and a per-chapter requirements file?",
+                "Back": "Virtual environments isolate dependencies from system Python; installing only `requirements_chXX.txt` keeps environments **light** and reduces version **conflicts** between chapters."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch01",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Two roles of foundation models in RAG**\n\nIn which two phases of a RAG system are foundation models used?",
+                "Back": "- **Preparation / ingestion:** extract text from images (vision), transcribe audio (speech-to-text), summarise, enrich with metadata.\n- **Generation:** interpret retrieved context + question to produce the answer, report or other output."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Four-part prompt template**\n\nWhat are the four components of a RAG prompt template?",
+                "Back": "```\n[Role]          You are a procurement analyst who explains policies simply.\n[Instruction]   Answer using ONLY the retrieved context. If not covered,\n                say the information is not available.\n[Context]       <<context>>        ← inserted at runtime\n[User Question] ...\n[Output Requirements] Short answer, clear wording, ≤120 words.\n```\nExplicit \"only the context\" makes answers **traceable** to sources."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Loose vs strict templates**\n\nWhat goes wrong when a prompt template is too loose or too strict?",
+                "Back": "- **Too loose:** the model injects **training data** and fabricates citations.\n- **Too strict:** it **refuses** edge cases only partly covered by the context.\n\nTune with real queries. Templates also add tokens to every call, so keep them concise."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Model tiers**\n\nName the four model tiers and a typical use for each.",
+                "Back": "| Tier | Use | ~$ / 1M input tokens |\n|---|---|---|\n| Ultra-efficient | classification, quick Q&A, edge | 0.05-0.20 |\n| Efficient | chatbots, summarisation | 0.25-0.60 |\n| Flagship | complex analysis, code, customer-facing | 1-5 |\n| Reasoning | multistep logic, agents, proofs | 2-30 |\n\n(Prices as of the book, early 2026.)"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Why output tokens cost more**\n\nWhy are output tokens usually priced higher than input tokens?",
+                "Back": "Input tokens are processed **in parallel** in one forward pass; output tokens are generated **one at a time**, each attending to all previous tokens."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Choosing the model size**\n\nWhat's the rule for picking a model, and how do chatbots and batch jobs differ?",
+                "Back": "Pick the **smallest model that meets requirements** for each step.\n\n- **Real-time chat:** latency first (users rarely wait >10 s); with 3-4 retrieved chunks, efficient models are often enough.\n- **Batch jobs** (e.g. complex contract review): latency tolerant; a reasoning model may pay off if it prevents costly errors.\n\nTier choice matters far more than provider choice within a tier. Ultra-efficient models may handle ~80% of queries; route only ambiguous ones up."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Chat message format**\n\nWhat are the two mandatory fields in an OpenAI chat message, and the valid roles?",
+                "Back": "```python\n{\"role\": \"user\", \"content\": \"What is RAG?\"}\n```\nRoles: **system** (instructions), **user**, **assistant** (model replies, appended to keep history)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**OpenAI call with context**\n\nWrite a minimal OpenAI chat call that answers from context.",
+                "Back": "```python\nclient = OpenAI()   # reads OPENAI_API_KEY\nresp = client.chat.completions.create(\n    model=\"gpt-5-mini\",\n    messages=[\n        {\"role\": \"system\", \"content\": \"Answer based only on the provided context.\"},\n        {\"role\": \"user\", \"content\": f\"Context:\\n{context}\\n\\nQuestion:\\n{question}\"},\n    ],\n)\nprint(resp.choices[0].message.content)\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Speech-to-text for ingestion**\n\nHow do you transcribe an audio file with OpenAI before indexing it?",
+                "Back": "```python\nwith open(\"call.wav\", \"rb\") as f:\n    t = client.audio.transcriptions.create(model=\"gpt-4o-transcribe\", file=f)\nprint(t.text)\n```\nUsed for meetings, calls and recordings, which then get chunked and embedded."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "easy"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Gemini via the OpenAI SDK**\n\nHow do you call Gemini with the OpenAI Python SDK?",
+                "Back": "Change only the **API key** and **base URL**:\n```python\nclient = OpenAI(\n    api_key=os.getenv(\"GOOGLE_API_KEY\"),\n    base_url=\"https://generativelanguage.googleapis.com/v1beta/openai/\",\n)\nclient.chat.completions.create(model=\"gemini-3-flash\", messages=[...])\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Gemini vs OpenAI**\n\nWhen does the book recommend Gemini over OpenAI models, and vice versa?",
+                "Back": "- **Gemini:** documents **>100k tokens** (2.5 Pro ~1M context) or **multimodal** requests (images, audio, text together); Flash/Flash-Lite for cheap, high-throughput pipelines.\n- **OpenAI:** low-latency, short-context work (chat, retrieval steps, agent loops): faster time-to-first-token; high rate limits."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Anthropic SDK**\n\nWhy can't you call Claude with the OpenAI SDK like Gemini, and what does the call look like?",
+                "Back": "Anthropic uses its **own protocol**, so use the `anthropic` SDK:\n```python\nfrom anthropic import Anthropic\nclient = Anthropic()          # reads ANTHROPIC_API_KEY\nr = client.messages.create(\n    model=\"claude-sonnet-4-5\", max_tokens=200,\n    messages=[{\"role\": \"user\", \"content\": \"Explain vector DBs simply.\"}])\nprint(r.content[0].text)\n```\n`max_tokens` is **required**; text is at `content[0].text`. (Added: model IDs use hyphens, e.g. `claude-sonnet-4-5`; the book's `claude-sonnet-4.5` would be rejected.)"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**When to choose Claude**\n\nFor which tasks does the book recommend Claude, and when not?",
+                "Back": "**Use:** explicit **edge-case** handling and conservative reasoning: legal review, compliance, code generation; extended thinking for multistep maths and logic. Claude tends to flag ambiguities instead of guessing.\n\n**Avoid:** high-throughput chatbots needing instant replies, or the fastest batch inference.\n\nFamily: Haiku (volume) → Sonnet (all-round) → Opus (deep reasoning)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Ollama setup**\n\nWhat is Ollama and how do you call a local model from Python?",
+                "Back": "A **system tool** (not a Python package) running a local server on `localhost:11434`. Pull models with `ollama pull mistral`.\n```python\nclient = OpenAI(base_url=\"http://localhost:11434/v1\",\n                api_key=\"ollama\")     # dummy: SDK needs one\nclient.chat.completions.create(model=\"qwen3:4b\", messages=[...])\n```\nSwitching back to a cloud provider means changing only `base_url` and `api_key`."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Local model hardware**\n\nWhich local model sizes fit on typical hardware?",
+                "Back": "- **8B** models: at least **8 GB VRAM**.\n- **13B:** **16 GB+**.\n- **70B:** too big for most laptops.\n\nLocally, expect slower responses than APIs."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**When to self-host**\n\nWhen should you run models locally, and when not?",
+                "Back": "**Local:** regulated health or financial data that can't leave your network; **millions** of calls/month where hosting beats API fees.\n\n**Not:** when you need the latest reasoning capabilities, or development speed matters more than cost: setup and maintenance eat engineering time."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Leaderboard caveats**\n\nWhy treat public LLM leaderboards only as screening tools?",
+                "Back": "- **Benchmark leakage:** test questions in training data inflate scores.\n- **Goodhart's law:** tuning for the benchmark rather than general usefulness.\n- **Mismatch** with your prompts, retrieval quality, long context, languages, quantization and latency limits.\n\nEvaluate on **your own** RAG queries."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "hard"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**Structured outputs with Pydantic**\n\nHow do you get a validated, typed Invoice object from an LLM?",
+                "Back": "```python\nclass LineItem(BaseModel):\n    description: str; quantity: int; total: float\nclass Invoice(BaseModel):\n    invoice_number: str; invoice_date: date\n    supplier: str; items: list[LineItem]; total_due: float\n\nr = client.responses.parse(model=\"gpt-5-mini\",\n        input=[...], text_format=Invoice)\ninvoice: Invoice = r.output_parsed\n```\nThe API **constrains generation** to JSON matching the schema; Pydantic validates types. (Added: in current OpenAI SDKs the Responses API keyword is `text_format`; `response_format` belongs to `chat.completions.parse`.)"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "02 Foundation Models",
+            "fields": {
+                "Front": "**When to use structured outputs**\n\nWhen are structured outputs worth it, and what's the downside?",
+                "Back": "**Use** when downstream code depends on the data: DB inserts, API calls, decision logic, agent steps. Failures surface immediately instead of silently flowing on.\n\n**Avoid** for exploratory chat or creative writing. Costs: extra **latency**; a rigid schema can lose nuance (forcing yes/no when the truth is \"it depends\")."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch02",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Why convert everything to text**\n\nWhy does the loading chapter focus on turning every format into text?",
+                "Back": "About **80%** of enterprise information is unstructured (slides, docs, emails, media), and most retrievers work with **text embeddings**. A consistent text representation lets one pipeline embed and retrieve everything."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "easy"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Framework stability advice**\n\nIf you use LangChain or LlamaIndex, how do you protect yourself from their churn?",
+                "Back": "**Pin versions**, follow upgrade guides, and isolate framework code behind **small adapters**. Prefer mature general libraries (pandas, NumPy, SQLAlchemy, Pydantic, Requests) and keep RAG logic testable without framework coupling."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**python-docx vs Unstructured**\n\nWhen should you load Word files with python-docx vs Unstructured's `partition_docx`?",
+                "Back": "- **python-docx:** joins `doc.paragraphs` text into one string: fine for continuous narrative, **loses structure**.\n- **Unstructured:** returns elements with a **category** (Title, NarrativeText, ListItem) and metadata (`last_modified`).\n\nStructure enables boosting titles, hierarchical search (find section by title, then search inside), Q&A from lists, and **time filtering**. Skip it for short, homogeneous docs."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Convert to PDF first**\n\nYou must ingest many different file formats. What's a pragmatic tip from the book?",
+                "Back": "**Convert them to PDF first**: loaders like Unstructured and Docling are most mature at parsing PDFs."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "easy"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**PyPDF2 limits**\n\n`page.extract_text()` returns empty strings for some PDFs. Why, and what do you use instead?",
+                "Back": "PyPDF2 only reads **digitally generated** PDFs with selectable characters. **Scanned** or image-based PDFs contain pixels, not text.\n\nUse **OCR** (Tesseract) or a **multimodal model**. Keep page-level metadata (title, page number) for filtering and **source attribution**."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Three ways to handle tables**\n\nWhat are the three approaches for tabular data in RAG and when does each fit?",
+                "Back": "| Approach | Best for | Fails at |\n|---|---|---|\n| **Row-to-text** + embed | lookups: \"What is Sarah's job title?\" | aggregates, cross-row comparisons |\n| **Whole table in prompt** | small tables (<~100 rows) | large tables: context, cost |\n| **Text-to-SQL** | \"What % of engineers earn >$100k?\" | needs DB + query generation |\n\nProduction systems often mix them by table size and query type."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Row-to-text**\n\nHow does row-to-text work for the census dataset?",
+                "Back": "```python\ndef describe(row):\n    row[\"text_description\"] = (f\"The candidate {row['age']} years old \"\n        f\"is working in the {row['workclass']} sector... \"\n        f\"The income of the candidate is {row['income']}.\")\n    return row\ndf = df.apply(describe, axis=1)\n```\nColumn names become context labels; each sentence is embedded like any text."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "easy"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Why row-to-text can't aggregate**\n\nWhy can't a row-to-text vector index answer \"What's the average age of people earning >50K?\"",
+                "Back": "Each row is indexed **separately**; retrieval returns only the top-k most similar rows, never the whole set needed for counts, averages or percentages. Use **text-to-SQL**."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**PostgreSQL from Python**\n\nHow do you query PostgreSQL into a DataFrame with SQLAlchemy?",
+                "Back": "```python\nengine = create_engine(\n    f\"postgresql+psycopg2://{user}:{pw}@{host}:{port}/{db}\")\nwith engine.connect() as conn:\n    df = pd.read_sql(\"SELECT * FROM categories ORDER BY category_id\", conn)\n```\nNeeds `SQLAlchemy` and `psycopg2-binary`."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "easy"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Postgres vs dedicated vector DB**\n\nWhen is PostgreSQL + pgvector better than Pinecone/Qdrant/Weaviate?",
+                "Back": "**Postgres** when vector search must **join** relational data: filter by account tier, inventory status, user **permissions**; or the app already uses it (one less system).\n\n**Dedicated vector DBs** for pure similarity search at maximum throughput with simpler APIs."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Whisper options**\n\nCompare Whisper API, local Whisper and GPT-4o transcribe.",
+                "Back": "- **Whisper API** (`model=\"whisper-1\"`): quick, 80+ languages, no infra.\n- **Local Whisper:** full data control; cheaper at large scale.\n- **GPT-4o transcribe:** more accurate, better punctuation and technical terms, higher cost.\n\nNeed **real-time streaming, speaker diarisation or custom vocabularies**? Use a dedicated service (Deepgram, AssemblyAI, Google, AWS, Azure)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Tesseract OCR pipeline**\n\nHow do you OCR a scanned PDF with Tesseract?",
+                "Back": "```python\nfrom pdf2image import convert_from_path   # needs Poppler\nimport pytesseract                         # needs Tesseract binary\npages = convert_from_path(pdf_path=path)\ntext = [pytesseract.image_to_string(img) for img in pages]\n```\nStore PDF path, image path, **page number** and timestamps with each text for citations and reprocessing."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**OCR vs multimodal**\n\nHow do you choose between Tesseract and a multimodal model for document extraction?",
+                "Back": "- **Tesseract:** clean typed scans, high volume, cost-sensitive, data can't leave your infra. Local, free, fast.\n- **Multimodal:** tables, diagrams, handwriting, low-quality scans, critical docs. ~**100x** cost per page.\n- **Hybrid** at scale: classify pages, route simple ones to OCR and complex ones to multimodal.\n\nNewer local OCR (EasyOCR, PaddleOCR, docTR, TrOCR) improve handwriting and layouts."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "hard"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Image to Markdown with a vision model**\n\nHow do you send a local image to an OpenAI vision model?",
+                "Back": "```python\nb64 = base64.b64encode(open(path, \"rb\").read()).decode(\"utf-8\")\nclient.chat.completions.create(model=\"gpt-5-mini\", messages=[{\n  \"role\": \"user\", \"content\": [\n    {\"type\": \"text\", \"text\": \"Extract the text as Markdown...\"},\n    {\"type\": \"image_url\",\n     \"image_url\": {\"url\": f\"data:image/png;base64,{b64}\"}}]}])\n```\nAsking for **Markdown** preserves headings, lists, tables and code."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Vision model hallucination**\n\nHow do you reduce number hallucinations when extracting from images with multimodal models?",
+                "Back": "Give **specific extraction instructions** (\"extract product name, price and weight from each row\"), and for critical documents **cross-validate** with multiple models."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Describing images for retrieval**\n\nWhat are the two ways to make images searchable in RAG?",
+                "Back": "1. **Describe → embed text:** a multimodal model writes a description (stored with file path, page, nearby text), embedded with a text model.\n2. **Multimodal embeddings (CLIP):** images and text share one vector space: image-to-image and text-to-image search without conversion."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Why summarise tables**\n\nWhy embed an LLM summary of a table instead of the raw table string?",
+                "Back": "Raw \"Q1: 100, Q2: 120, Q3: 140\" captures numbers, not meaning. A summary (\"revenue grew 20% each quarter...\") matches queries like \"Which companies show consistent growth?\"\n\nUse for **trend/analytical** tables. Avoid for lookup tables (row-to-text), large datasets (text-to-SQL), or when exact cell values are needed. Trade-off: summaries may lose details or misinterpret."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Partitioning a mixed PDF**\n\nHow does Unstructured split a mixed PDF, and how is each element processed?",
+                "Back": "```python\nels = partition_pdf(filename=p, extract_images_in_pdf=True,\n        extract_image_block_types=[\"Image\", \"Table\"],\n        extract_image_block_output_dir=out)\n```\n| Element | Processing |\n|---|---|\n| Text, titles | chunk (recursive, semantic, agentic) |\n| Images | OCR or multimodal description |\n| Tables | plain text, or better, LLM insights |\n\nNeeds Poppler and an OCR agent (Tesseract)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Video ingestion pipeline**\n\nHow does the book load a video into a RAG system?",
+                "Back": "```\nvideo ─▶ segments (e.g. every 10 s)\n          ├─ frame at segment start ─▶ vision model ─▶ description\n          └─ audio clip (.mp3)       ─▶ speech-to-text ─▶ transcript\nboth texts ─▶ embeddings + timestamp metadata ─▶ vector store\n```\nTimestamps let answers **deep-link** to the exact moment."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**Video segmentation strategies**\n\nWhich video segmentation strategy fits which content?",
+                "Back": "- **Fixed intervals (10-30 s):** lectures, tutorials with steady pacing.\n- **Scene detection:** films, documentaries with visual cuts.\n- **Transcript topic boundaries:** meetings, interviews, podcasts.\n- **Chapter markers:** most accurate, rarely available.\n\nSlides → rely on frames; podcasts → audio; action → dense frame sampling."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "medium"
+            ]
+        },
+        {
+            "deck": "03 Loading Data",
+            "fields": {
+                "Front": "**MoviePy version bug**\n\nThis code fails with `AttributeError: 'VideoFileClip' object has no attribute 'subclip'`. Why?",
+                "Back": "```python\nfrom moviepy import VideoFileClip\nclip = VideoFileClip(path)\naudio = clip.subclip(t, t + 10).audio\n```\nA:\n(Added context.) `from moviepy import VideoFileClip` is the **MoviePy 2.x** import, and 2.x renamed `subclip` to **`subclipped`**:\n```python\naudio = clip.subclipped(t, t + 10).audio\n```\nOr pin MoviePy 1.x and import from `moviepy.editor`. Also note `range(0, int(clip.duration) - step, step)` skips the final partial segment."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch03",
+                "hard"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**The ideal chunk**\n\nWhat makes a good chunk for retrieval?",
+                "Back": "It contains **exactly one piece of information** and can be **understood on its own**, without surrounding context. Pipeline: clean text (expand abbreviations) → collect metadata (page, source, author) → split (character, recursive, semantic, agentic)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "easy"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Metadata sources**\n\nWhich three kinds of metadata can you attach to chunks?",
+                "Back": "1. **Existing** document metadata: author, title, creation date (`reader.metadata` in PyPDF2; completeness depends on the creating software).\n2. **Computed:** file path/name/size, page count, text length.\n3. **LLM-generated** (optional): e.g. author contacts extracted with structured outputs when the Author field is empty. ~$1-5 and minutes per 1,000 documents."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**How metadata filtering works**\n\nHow does metadata filtering improve retrieval, and when should you use it?",
+                "Back": "The vector DB applies constraints first (`department == \"engineering\"`, `year >= 2025`), then runs similarity search **only on that subset**: fewer semantically similar but irrelevant hits.\n\nUse when documents fall into distinct **buckets** (departments, years, manuals vs tickets) or the same words mean different things (\"release\" in product docs vs press releases)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Expanding abbreviations**\n\nWhy expand abbreviations before embedding, and in what format?",
+                "Back": "The embedding model sees **only the chunk**; \"NLP\" carries less signal than \"natural language processing\". Use **long form + abbreviation**, e.g. \"Natural Language Processing (NLP)\", so queries using either form match.\n```python\ntext = re.sub(rf\"\\b{abbr}\\b\", f\"{full} ({abbr})\", text)\n```\nLLMs can expand domain shorthand (EMEA, YoY) and explain terms."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**When not to expand abbreviations**\n\nWhen should you not expand abbreviations?",
+                "Back": "- They're the **standard** form (HTTP for web developers).\n- **Ambiguous:** \"PO\" = purchase order, post office or product owner.\n- Huge corpora (cost) or **real-time** ingestion (latency)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Idempotent abbreviation expansion**\n\nYou run the abbreviation script twice on the same file. What happens?",
+                "Back": "```python\nfor abbr, full in abbreviations.items():\n    text = re.sub(rf\"\\b{abbr}\\b\", f\"{full} ({abbr})\", text)\n```\nA:\n(Added context.) The \"(NLP)\" inserted on the first run still matches `\\bNLP\\b`, giving \"Natural Language Processing (Natural Language Processing (NLP))\". Make it **idempotent**: skip abbreviations already preceded by their full form, e.g. a negative lookbehind or a check before replacing, or always process the raw source."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "hard"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Self-contained chunk rewrites**\n\nRewrite \"It improved efficiency by 40%\" to be retrieval-friendly. Which techniques apply?",
+                "Back": "\"The new indexing algorithm improved **search** efficiency by 40%.\"\n\nTechniques: add **contextual** sentences, replace **pronouns** and implicit references, keep **full entity names** (\"Google launched **BERT** in 2019\"), avoid vague words (\"response time 500 → 200 ms\" instead of \"works better\")."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "easy"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Hypothetical questions**\n\nHow does indexing hypothetical questions work?",
+                "Back": "```\ningest: chunk ─LLM─▶ Q1, Q2... ─embed─▶ store (linked to chunk)\nquery:  user question ─embed─▶ match stored questions\n        ─▶ return the LINKED CHUNK to the LLM (full context)\n```\nQuestions are closer to how users search than raw code, logs or tables."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Hypothetical questions vs HyDE**\n\nHow do hypothetical questions differ from HyDE?",
+                "Back": "| | Hypothetical questions | HyDE |\n|---|---|---|\n| When | **indexing** time | **query** time |\n| Generates | questions from each chunk | a hypothetical answer document from the query |\n| Cost | LLM call per chunk upfront | LLM call per query |\n\nBoth close the gap between query phrasing and document phrasing; HyDE is more widely adopted since no reprocessing is needed."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "hard"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**When hypothetical questions help**\n\nFor which content are hypothetical questions worth it, and when not?",
+                "Back": "**Use:** code, configs, schemas, logs, transcripts, chat histories, tables, with users asking \"How do I...?\".\n\n**Skip:** FAQs (already Q&A), clear narrative prose, tight ingestion budgets or real-time ingestion."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Character splitting**\n\nImplement fixed-size character splitting with overlap. When is it appropriate?",
+                "Back": "```python\ndef split_by_characters(text, size, overlap):\n    step = max(1, size - overlap)\n    return [text[i:i+size] for i in range(0, len(text), step)]\n```\nIgnores structure and cuts mid-word/mid-sentence. OK for **unstructured** transcripts, log dumps, or quick prototypes; not for documents with paragraphs or headings."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "easy"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Overlap trade-off**\n\nWhat does chunk overlap buy you, and what does it cost?",
+                "Back": "Preserves context that spans chunk boundaries, at the cost of more **storage**, redundancy and possibly duplicate retrievals."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "easy"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Recursive splitting**\n\nHow does a recursive text splitter choose where to split?",
+                "Back": "It tries separators in **priority order**: paragraph breaks `\\n\\n` → newlines `\\n` → punctuation → spaces, using the highest-priority one that keeps the chunk under the size limit.\n```python\nRecursiveCharacterTextSplitter(chunk_size=200, chunk_overlap=0,\n                               length_function=len)\n```\nGood **default** for unknown formats. Customise separators for languages without spaces (Chinese, Japanese, Thai). Easy to write yourself with regexes to avoid the dependency."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Document-aware splitting**\n\nWhat does document-aware splitting do that recursive splitting doesn't?",
+                "Back": "Uses **format syntax**: Markdown headings, Python function/class definitions, LaTeX sections, HTML tags. It keeps functions and sections intact and stores **hierarchy as metadata**:\n```python\nMarkdownHeaderTextSplitter([(\"#\", \"Header 1\"), (\"##\", \"Header 2\")])\n# chunk.metadata → {\"Header 1\": \"...\", \"Header 2\": \"...\"}\n```\nNot for plain text, PDFs converted to text, chat logs."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Semantic chunking**\n\nHow does semantic chunking find breakpoints?",
+                "Back": "1. Split into sentences.\n2. Embed each sentence.\n3. Measure distance between **consecutive** sentences.\n4. Break where the distance exceeds a threshold, e.g. the **90th percentile** of all consecutive distances.\n```python\nSemanticChunker(OpenAIEmbeddings(),\n    breakpoint_threshold_type=\"percentile\",\n    breakpoint_threshold_amount=90)\n```\nFor transcripts, concatenated emails, topic shifts that don't match paragraphs."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Semantic chunking cost**\n\nWhy does semantic chunking cost more than recursive splitting?",
+                "Back": "Text is embedded **twice**: once per sentence to find boundaries, again for the final chunks. Plus latency in real-time pipelines. The book suggests reimplementing it from LangChain's source rather than depending on the Experimental package."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Agentic chunking**\n\nWhat is agentic (proposition) chunking?",
+                "Back": "An LLM rewrites text into **propositions**: atomic, self-contained statements.\n1. Split compound sentences.\n2. Separate descriptive info about entities.\n3. **Decontextualise:** replace pronouns with full names.\n\n\"Sarah bought a new book. She enjoys fantasy.\" → \"Sarah bought a new book.\" / \"**Sarah** enjoys reading fantasy novels.\"\n\nOptionally merge near-duplicates (cosine > 0.9 → LLM merge)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Agentic chunking trade-offs**\n\nWhen is agentic chunking worth its cost?",
+                "Back": "It's the only method that **resolves references**: other methods split existing text, this one transforms it.\n\n**Use:** legal contracts with cross-referencing clauses, technical specs referencing other sections.\n\n**Cost:** 2-3 LLM calls per chunk: a 500-chunk doc ≈ 30-60 min and $15-40 (GPT-4 class), **10-20x** semantic chunking. Not for real-time or well-written self-contained docs."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "hard"
+            ]
+        },
+        {
+            "deck": "04 Data Preparation",
+            "fields": {
+                "Front": "**Choosing a chunking strategy**\n\nMatch each content type to a chunking strategy.",
+                "Back": "| Content | Strategy |\n|---|---|\n| raw transcripts, log dumps | character |\n| articles, reports, unknown | recursive |\n| Markdown, code, LaTeX, HTML | document-aware |\n| unstructured with topic shifts | semantic |\n| cross-referenced contracts | agentic |"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch04",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Embedding-based retrieval flow**\n\nWhat are the four steps of embedding-based retrieval?",
+                "Back": "1. Chunk documents and embed them at **index** time.\n2. Embed each query with the **same model**.\n3. Compute distances between the query vector and stored vectors.\n4. Pass the closest chunks to the LLM.\n\nSmaller distance = more semantically similar."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "easy"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Embedding model limits**\n\nCompare max tokens and dimensions of common embedding models, and why max tokens matters.",
+                "Back": "| Model | Max tokens | Dims |\n|---|---|---|\n| text-embedding-3-small | 8,191 | 1,536 |\n| voyage-large-2-instruct | 16,000 | 1,536 |\n| Google text-embedding-005 | 2,048 | 768 |\n| all-MiniLM-L6-v2 | 512 | 384 |\n\nA chunk must not exceed the model's **max tokens**: chunk size depends on the embedding model."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Generating embeddings**\n\nHow do you embed text with OpenAI vs Sentence Transformers?",
+                "Back": "```python\n# OpenAI: list of floats per input\nv = client.embeddings.create(input=[\"The sky is blue.\"],\n        model=\"text-embedding-3-small\").data[0].embedding   # len 1536\n\n# Local\nmodel = SentenceTransformer(\"sentence-transformers/all-MiniLM-L6-v2\")\nE = model.encode([\"The sky is blue.\", \"The grass is green.\"])  # shape (2, 384)\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "easy"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Embeddings vs one-hot**\n\nHow do learned embeddings differ from one-hot encoding?",
+                "Back": "One-hot vectors treat every category as **independent**: no notion of similarity. Embeddings are **learned** from large text so similar concepts sit **close together**, and dimensions capture characteristics (e.g. age, gender, royalty)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Vector arithmetic**\n\nWith king = [0.8, 0, 1], man = [0.7, 0, 0.6], woman = [0.6, 1, 0.5] (age, gender, status), compute king − man + woman.",
+                "Back": "[0.8−0.7+0.6, 0−0+1, 1−0.6+0.5] = **[0.7, 1, 0.9]** ≈ queen.\n\nSubtracting man and adding woman flips the **gender** dimension while preserving age and status."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**When not to use embeddings**\n\nWhen should you not rely on embeddings?",
+                "Back": "- **Exact string matching** → full-text search.\n- **Structured data** queries → SQL.\n- When **interpretability** is critical: embeddings are opaque."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "easy"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Visualising with PCA**\n\nHow and why do you visualise embeddings with PCA?",
+                "Back": "```python\nreduced = PCA(n_components=2).fit_transform(embeddings)   # 1536 → 2\nplt.scatter(reduced[:, 0], reduced[:, 1])\n```\nPCA projects onto the directions of **maximum variance**. Use it during development to check that similar topics cluster (and in demos to build trust), **not** as a production diagnostic: track precision@k instead.\n\nUMAP/t-SNE preserve local structure better but are slower and can mislead if poorly tuned; PCA is fast and deterministic."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Cosine similarity in NumPy**\n\nImplement cosine similarity in NumPy.",
+                "Back": "```python\nfrom numpy.linalg import norm\ndef cosine(a, b):\n    return np.dot(a, b) / (norm(a) * norm(b))\n```\nRange −1 to 1; higher = more similar. (Added: cosine **distance** = 1 − similarity.)"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "easy"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Why cosine for RAG**\n\nWhy is cosine the default similarity for RAG, and when would you use dot product or Euclidean?",
+                "Back": "Cosine measures the **angle**, ignoring magnitude: a short query (\"reset password\") and a long paragraph about resets point the same way. Without this, long documents could dominate by magnitude.\n\n- **Dot product:** fastest; equals cosine if vectors are **normalised once at indexing**.\n- **Euclidean:** only when magnitude carries meaning (rare).\n- **Manhattan:** mostly avoid."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Choosing an embedding model**\n\nWhat's the book's process for choosing an embedding model?",
+                "Back": "1. Check **MTEB** (and MIRACL for multilingual).\n2. Decide **cloud vs local** (data sensitivity).\n3. Baseline: text-embedding-3-small (cloud) or all-MiniLM-L6-v2 (local).\n4. Test with **50-100 real queries**: are the right docs in the top results?\n5. Try a larger model only if needed.\n6. Check latency (<100 ms interactive) and monthly cost."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Avoid oversizing**\n\ntext-embedding-3-small gives 85% retrieval accuracy and -large gives 87%. Should you upgrade?",
+                "Back": "Usually **no**: 2 points rarely justifies ~double cost and latency. Better to optimise **chunking** and retrieval configuration. Embedding models change slowly; many systems still run on ada-002."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**CLIP**\n\nWhat does CLIP do, and how does zero-shot classification with it work?",
+                "Back": "Trained on image-text pairs to map both into **one shared vector space**.\n\nClassification: embed the image and candidate texts (\"a photo of a cat\", \"a photo of a dog\"), take similarities, **softmax** → probabilities. New categories = new text descriptions, **no retraining**.\n```python\nout = model(**processor(text=labels, images=imgs,\n                        return_tensors=\"pt\", padding=True))\nprobs = out.logits_per_image.softmax(dim=1)\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**CLIP vs describe-then-embed**\n\nFor most multimodal RAG, does the book prefer CLIP or text descriptions of images? Why?",
+                "Back": "**Describe then embed**: a multimodal LLM writes a description, a text embedding model indexes it, and the original image is passed to the LLM when retrieved. Text embedding models are optimised for semantic matching.\n\nCLIP fits tightly coupled image-text domains (product catalogs, scientific figures). Limitation: it can't reliably read **text inside images** (a \"No Parking\" sign), so extract that text separately."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "hard"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Classifier routing**\n\nHow does the book route queries to the right subset with embeddings?",
+                "Back": "Train a classifier (e.g. **random forest**) on chunk embeddings labelled by source/topic. At query time, embed the question, predict the domain, then search **only** that subset.\n```python\nclf = RandomForestClassifier().fit(np.vstack(df.embedding), df.label)\nclf.predict_proba([embed(\"Top football league in England?\")])\n# → [[0.06, 0.94]]  Premier_League\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**When to use classifier routing**\n\nWhen does classifier routing help, and when should you use metadata filtering instead?",
+                "Back": "**Helps:** very different domains where similarity misleads (\"market performance\" pulling sports articles); clear, stable categories with **100-200+** labelled chunks each.\n\n**Avoid:** overlapping domains (\"sports betting regulations\") → tag categories at ingestion and filter `category IN ['sports', 'legal']`; small (<10k) or homogeneous corpora.\n\nRisk: a misroute **loses** the relevant docs entirely; needs retraining as content changes."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "hard"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Hybrid search**\n\nWhat is hybrid search, and when is it worth it?",
+                "Back": "**BM25 keyword** ranking + **vector** ranking, merged with rank fusion.\n\nWorth it for **exact identifiers**: SKUs (\"SKU-4792\"), statute numbers (\"article 230\" ≠ \"section 230\"), ICD-10 codes, API paths, or mixed queries (\"configure SSL for /api/v2/users\").\n\nNot needed for natural questions (\"How do I reset my password?\"). Start semantic; add hybrid when logs show exact-match failures."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Reciprocal rank fusion**\n\nHow does reciprocal rank fusion score a document?",
+                "Back": "$$\\text{RRF}(d) = \\sum_{r \\in \\text{rankers}} \\frac{1}{k + \\text{rank}_r(d)}$$\nwith ranks starting at 1, typically **k = 60**. Documents near the top of **both** lists win.\n\nUses only ranks, so BM25 and cosine scores don't need normalising."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "medium"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**RRF prediction**\n\nWith k = 60, doc A is ranked 1 by BM25 and 3 by vectors; doc B is ranked 2 by both. Which wins?",
+                "Back": "- A: 1/61 + 1/63 ≈ 0.016393 + 0.015873 = **0.032266**\n- B: 1/62 + 1/62 ≈ **0.032258**\n\nA wins, but only barely: with large k, rank differences matter little. A smaller k (10-20) would favour top ranks much more strongly."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "hard"
+            ]
+        },
+        {
+            "deck": "05 Embeddings",
+            "fields": {
+                "Front": "**Bug in the hybrid snippet**\n\nWhat's fragile about this line from the hybrid search recipe?",
+                "Back": "```python\ndf[\"similarity\"] = cos_sim(df[\"embedding\"], query_embedding)\n```\nA:\n(Added context.) `cos_sim` expects array/tensor input, not a pandas Series of lists, and returns an **(n, 1) tensor**. Stack and flatten:\n```python\nsims = cos_sim(np.vstack(df[\"embedding\"]), np.array(query_embedding))\ndf[\"similarity\"] = sims.squeeze(1).numpy()\n```\nSimilarly, avoid `eval(x)` to parse stored embeddings; use `json.loads`."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch05",
+                "hard"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Similarity vs semantic search**\n\nWhat's the difference between similarity search and semantic search?",
+                "Back": "- **Similarity search:** the technical operation of finding nearby vectors.\n- **Semantic search:** the user-facing capability of searching by meaning, implemented with similarity search."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "easy"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Vector DB decision path**\n\nWalk through the book's four-step decision path for choosing a vector store.",
+                "Back": "1. **Not a live app** (pipelines, experiments)? → FAISS/Annoy, or Chroma for prototypes.\n2. Embeddings must live **next to business data/permissions**? → pgvector, MongoDB, Redis.\n3. **Millions of vectors**, filtering, access control, predictable latency? → Weaviate/Qdrant/Milvus (self-hosted) or Pinecone (managed).\n4. Validate: third-party cloud allowed? Need keyword + vector (Elasticsearch, OpenSearch, Weaviate)? Small team (Chroma, Pinecone)?"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Vector store pros and cons**\n\nGive one key strength and weakness each for FAISS, Chroma, pgvector, Weaviate and Pinecone.",
+                "Back": "| Store | Strength | Weakness |\n|---|---|---|\n| FAISS | very fast, GPU | no persistence, filtering, access control |\n| Chroma | instant setup | not production-grade at scale |\n| pgvector | next to business data, joins | slower at extreme scale |\n| Weaviate | large-scale, hybrid search | new ops stack |\n| Pinecone | no infra | cloud-only, lock-in, cost |"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Common selection mistake**\n\nWhat's the common mistake when choosing a vector database, and why is switching later not so bad?",
+                "Back": "Choosing by **benchmarks** instead of **workflow**: a prototype with a few thousand chunks doesn't need a distributed DB.\n\nMigration later is usually easy: you **rebuild the index** but don't need to regenerate the **embeddings** (the costly part), if you stored them."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "easy"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**FAISS basics**\n\nBuild and query a FAISS index for OpenAI embeddings.",
+                "Back": "```python\nX = np.array([embed(t) for t in chunks]).astype(\"float32\")   # FAISS needs float32\nindex = faiss.IndexFlatL2(X.shape[1])\nindex.add(X)\nq = np.array(embed(\"What color are violets?\"), dtype=\"float32\")\nD, I = index.search(q.reshape(1, -1), k=5)                   # 2D query batch\nhits = [chunks[i] for i in I[0]]\n```\n`IndexFlatL2` = exact brute-force L2 search."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**When to use FAISS**\n\nFor which jobs is FAISS the right choice?",
+                "Back": "**Temporary, single-use** analysis: build, query, discard (e.g. extract parties and dates from one contract; one-off research scripts).\n\nNot when data must survive restarts, users need different permissions, or you must filter by metadata: you'd build all that yourself."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Chroma clients**\n\nWhat are Chroma's two client modes, and which embedding model does it use by default?",
+                "Back": "- `chromadb.EphemeralClient()`: in memory, lost on exit.\n- `chromadb.PersistentClient(path=...)`: saved to disk.\n\nDefault embedding: **all-MiniLM-L6-v2**. For anything you might migrate, compute embeddings yourself and pass `embeddings=`, so switching to pgvector/Pinecone is easy."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "easy"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Chroma limits**\n\nWhen should you move off Chroma?",
+                "Back": "Beyond **a few hundred thousand** vectors, or when you need role-based access control, SQL joins with app data, or <10 ms latency at scale. It lacks advanced security, query optimisation and horizontal scaling."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**pgvector setup**\n\nHow do you create a table for 1,536-dim embeddings with pgvector?",
+                "Back": "```sql\nCREATE EXTENSION IF NOT EXISTS vector;\nCREATE TABLE IF NOT EXISTS embeddings (\n    id SERIAL PRIMARY KEY,\n    chunk TEXT NOT NULL,\n    embedding vector(1536) NOT NULL   -- must match the model's dimensions\n);\n```\nThe book runs Postgres + pgvector in Docker (`ankane/pgvector` image) via docker-compose."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Bugs in the pgvector insert**\n\nThe recipe closes the connection after creating the table, then runs this. What goes wrong?",
+                "Back": "```python\nconn.close()\n...\ncur = conn.cursor()\nfor i, chunk in enumerate(chunks):\n    cur.execute(\"INSERT INTO embeddings (id, chunk, embedding) VALUES (%s,%s,%s)\",\n                (i, chunk, get_embedding(chunk)))\n```\nA:\n(Added context.)\n- `conn.cursor()` on a closed connection → `InterfaceError: connection already closed`. Reconnect first.\n- No `conn.commit()`: inserts are lost when the session ends.\n- A Python list adapts to a Postgres **array**, not `vector`: pass `str(embedding)` or register the adapter (`pgvector.psycopg2.register_vector`).\n- Explicit ids on a `SERIAL` column leave the sequence behind: let Postgres generate ids."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "hard"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**pgvector operators**\n\nWhich pgvector operators compute cosine, Euclidean, inner product and Manhattan distance?",
+                "Back": "| Operator | Metric |\n|---|---|\n| `<=>` | cosine **distance** (similarity = 1 − d) |\n| `<->` | Euclidean (L2) |\n| `<#>` | **negative** inner product |\n| `<+>` | taxicab (L1) |"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "easy"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Filtering before similarity**\n\nHow should you combine SQL filters (permissions, dates) with similarity search in Postgres?",
+                "Back": "Use `WHERE` to restrict to documents the user may see / recent ones, then rank by distance. Avoid heavy multi-table joins in the same query: **filter first** in a subquery or CTE, then run similarity search. Index the filter columns."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Ordering that defeats the index**\n\nWhy might this query never use an HNSW index, however big the table?",
+                "Back": "```sql\nSELECT 1 - (embedding <=> :q) AS sim, * FROM docs\nORDER BY 1 - (embedding <=> :q) DESC LIMIT 20;\n```\nA:\n(Added context.) pgvector indexes serve only `ORDER BY embedding <=> :q` (ascending distance) with a `LIMIT`. Ordering by an **expression** (`1 - distance DESC`) forces a sequential scan. Compute similarity in the SELECT, but order by the raw operator:\n```sql\nSELECT 1 - (embedding <=> :q) AS sim, * FROM docs\nORDER BY embedding <=> :q LIMIT 20;\n```\nAlso pass the query vector as a **parameter**, not an f-string."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "hard"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**When to index**\n\nWhen is a vector index worth it in Postgres?",
+                "Back": "- **< ~100k rows:** full scans are often fast enough, so skip indexing.\n- **> 1M rows:** indexing is essential.\n\nPostgres may still choose a sequential scan; check with `EXPLAIN ANALYZE`."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**IVFFlat**\n\nHow does an IVF index search, and what's its accuracy risk?",
+                "Back": "Builds partitions (clusters) with **centroids**; every vector belongs to one partition. Search: find the closest centroid(s), then search only inside.\n\nRisk: the true nearest neighbour may sit just across a partition boundary. `ivfflat.probes` = how many partitions to search (more = more accurate, slower).\n```sql\nCREATE INDEX ON t USING ivfflat (embedding vector_cosine_ops) WITH (lists = 30);\nSET ivfflat.probes = 3;\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**HNSW**\n\nHow does HNSW work, and what do m, ef_construction and ef_search control?",
+                "Back": "A **multilayer graph**: sparse top layers with long-range links (highways), dense bottom layer (local streets). Search descends from top to bottom.\n\n- `m`: max connections per node (16-64): denser = faster queries, more memory and build time.\n- `ef_construction`: candidate list size while **building**: higher = better index.\n- `ef_search`: candidates at **query** time: higher = more accurate, slower."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**HNSW vs IVF**\n\nWhen do you choose HNSW vs IVFFlat?",
+                "Back": "- **HNSW:** query speed critical and enough **RAM**: best for most production RAG with millions of vectors.\n- **IVFFlat:** memory constrained or need **faster index builds**, accept slightly slower queries.\n\nOperator classes: `vector_cosine_ops`, `vector_l2_ops`, `vector_ip_ops`: must match the query operator."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Postgres full-text + vector hybrid**\n\nHow does the book combine keyword and vector scores in one Postgres query?",
+                "Back": "```sql\nSELECT id,\n  ts_rank(tsv, plainto_tsquery(:kw))              AS text_score,\n  1 - (embedding <=> :q)                          AS vector_score,\n  0.5 * ts_rank(tsv, plainto_tsquery(:kw))\n    + 0.5 * (1 - (embedding <=> :q))              AS hybrid_score\nFROM docs ORDER BY hybrid_score DESC LIMIT 10;\n```\n`tsv` = `to_tsvector(text_chunk)`. Missing results lacking exact terms → raise vector weight (0.7); drifting from the literal query → raise text weight. Legal/technical favour text; conversational favours vectors."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "medium"
+            ]
+        },
+        {
+            "deck": "06 Vector Databases and Similarity Searches",
+            "fields": {
+                "Front": "**Hybrid query pitfalls**\n\nThe book's hybrid query uses `plainto_tsquery('PostgreSQL')` and `WHERE tsv @@ plainto_tsquery('PostgreSQL')`. What's wrong?",
+                "Back": "(Added context.)\n- The keyword is **hard-coded**, not derived from the user's question.\n- The `WHERE` keeps only rows matching the keyword, so semantically similar docs without it are **dropped**: that's keyword filtering + vector re-ranking, not true hybrid.\n- `ts_rank` and cosine similarity are on **different scales**, so fixed weights are unreliable: normalise scores or use **RRF** on ranks."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch06",
+                "hard"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Retrieval is the main lever**\n\nWhich RAG step does the book call the most effective place to improve accuracy?",
+                "Back": "The **retriever**. Real workflows combine techniques: decompose a complex query → route subqueries to the right tools/sources → reason across the answers."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "easy"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Retrieval techniques overview**\n\nName the retrieval techniques covered and what each does in a few words.",
+                "Back": "| Technique | Idea |\n|---|---|\n| Metadata filtering | restrict by what you know about the user |\n| HyDE | search with a hypothetical answer |\n| Multiquery | several phrasings → more recall |\n| Routing | pick the right source/tool |\n| Auto-merging | small children, return parent |\n| Sentence window | add neighbouring chunks |\n| Reranking | rescore merged results |\n| Decomposition | split into subquestions |"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Metadata filter from user profile**\n\nA user asks \"Who's the best player?\". How can metadata make this answerable?",
+                "Back": "Use what you know about the user (a **football fan**) to filter before similarity search:\n```sql\nSELECT text_chunk, 1 - (embedding <=> %s::vector) AS similarity\nFROM chunks\nWHERE metadata->>'topic' = %s          -- 'football'\nORDER BY embedding <=> %s::vector LIMIT 5;\n```\nMetadata in a **JSONB** column. Alternatively let a fast LLM propose filters from the question."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Metadata filtering benefits**\n\nBesides accuracy, what does segmenting retrieval by metadata give you?",
+                "Back": "**Testability:** you can build evaluation sets per segment (football vs tennis) and spot weak areas. Start with one category, validate, expand. The hard part is usually **collecting** the metadata."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**HyDE**\n\nHow does HyDE work, and are the hypothetical documents sent to the final LLM?",
+                "Back": "1. LLM writes hypothetical passage(s) that **could** answer the query.\n2. **Embed** them and search the vector DB.\n3. Answer from the **real** retrieved documents.\n\nThey need not be factually correct, just similar in **style and topic** to your corpus. They're **not** in the final prompt."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**When HyDE helps**\n\nWhen should you use HyDE, and what's its main risk?",
+                "Back": "**Use:** vocabulary/style mismatch: \"How do I fix my car?\" vs documents saying \"automotive repair procedures\".\n\n**Skip:** styles already match, baseline retrieval already good, or one extra LLM call per query is too costly.\n\n**Risk:** plausible but wrong hypothetical text in specialised domains steers retrieval to the wrong documents."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Multiquery retrieval**\n\nHow does multiquery retrieval work, and what does it improve?",
+                "Back": "LLM generates 2-3 **alternative phrasings** (e.g. environmental benefits / economic growth / drawbacks of renewable energy) → search with each **plus the original** → merge (optionally rerank).\n\nImproves **recall**: the share of all relevant documents the retriever finds. Costs roughly **3x** retrieval time and compute."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Recall**\n\nDefine recall in the context of a retriever.",
+                "Back": "$$\\text{recall} = \\frac{\\text{relevant docs retrieved}}{\\text{all relevant docs in the database}}$$\nHigh recall = most useful information found, even if some irrelevant content comes along (filtered later, e.g. by reranking)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "easy"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Multiquery vs decomposition**\n\nHow does multiquery differ from query decomposition?",
+                "Back": "- **Multiquery:** semantically **similar variants** of one question → better recall.\n- **Decomposition:** **distinct subquestions**, each answered separately and combined (\"Microsoft's profit?\" + \"Google's profit?\").\n\nCombine both for complex multipart questions."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Query routing**\n\nHow does the LLM router in the book constrain the model to valid choices?",
+                "Back": "A Pydantic schema with a `Literal` field:\n```python\nclass RouterDecision(BaseModel):\n    data_source: Literal[\"general_football_knowledge\",\n                         \"general_tennis_knowledge\",\n                         \"latest_football_results_sql\"]\n```\n\"Did Manchester United win their last game?\" → `latest_football_results_sql`. Your code then calls the matching function."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Routing latency alternatives**\n\nLLM routing adds 0.5-2 s. What are the faster alternatives and when do you use each?",
+                "Back": "- **Majority vote:** search all collections, pick the one with most results: single-search latency, multiplied compute.\n- **Embedding classifier:** predict the collection from the query embedding: **10-50 ms**.\n\nStart with LLM routing to validate logic; switch to a classifier if latency matters and collections are distinct. Heavily overlapping collections may need the LLM. LLM routing suits async/batch workflows."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "hard"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Routing vs metadata filtering**\n\nHow does routing differ from metadata filtering?",
+                "Back": "**Routing** chooses between **separate sources/tools** before searching; **filtering** narrows results **within one source**. Combine: route to a source, then filter by category inside it."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Auto-merging retriever**\n\nHow does an auto-merging retriever work?",
+                "Back": "```\nparent (≈1,000 chars)\n ├─ leaf 1 (250) ✓ relevant\n ├─ leaf 2 (250) ✓ relevant\n ├─ leaf 3 (250) ✓ relevant   → ≥ threshold → send PARENT\n └─ leaf 4 (250)\n```\nSearch **small leaves** for precision; when enough leaves of one parent match, give the LLM the whole **parent** for context. Each leaf row stores its `parent_node_id`."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Leaf/parent ID arithmetic**\n\nWith leaf size 250 and 4 leaves per parent, which parent does leaf 9 belong to, and where does its parent start?",
+                "Back": "- `parent_node_id = 9 // 4 = 2`\n- `parent_chunk_start = 2 * 1000 = 2000` → parent covers characters 2000-2999.\n\n(Added: the book's loop `range(len(text) // 250)` silently drops the final partial leaf; use `math.ceil`.)"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "hard"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Sentence window retrieval**\n\nHow does sentence window retrieval work, and what must be true of the stored chunks?",
+                "Back": "Find the most relevant small chunk, then also send the **N chunks before and after** it (e.g. 250-token chunks → ~750-token window).\n\nChunk IDs must be **sequential** in document order (and scoped per document) so neighbours can be fetched by `chunk_id ± 1`."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Sentence window vs auto-merging**\n\nHow does sentence window retrieval differ from auto-merging?",
+                "Back": "- **Sentence window:** **positional**, always adds N neighbours. Simple, less adaptive.\n- **Auto-merging:** **relevance-based**, expands to the parent only when several children match.\n\nBoth trade prompt size for completeness (1,000 → 3,000 tokens triples cost)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Reranking**\n\nWhy rerank, and how does it differ from first-stage scoring?",
+                "Back": "Merged results from multiquery, HyDE or multiple tools are noisy: rerank and keep the **top-k** (e.g. 50 → 5-10).\n\nFirst stage (cosine, BM25) scores query and document **independently**: fast. Rerankers (LLM or **cross-encoder**) look at query and document **together**: more accurate, slower. Use as a second pass, never a replacement."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**When to rerank**\n\nWhen is reranking worth adding?",
+                "Back": "**Yes:** 20+ candidates from several sources; noisy retrieval; top-5 after reranking beats top-5 per source.\n\n**No:** single good source with good native ranking; precision@k shows no gain for the extra call."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "07 Retrieval",
+            "fields": {
+                "Front": "**Query decomposition flow**\n\nDescribe the four-step query decomposition flow and its cost.",
+                "Back": "1. LLM splits the query into subquestions (`list[Question]` with optional `answer`).\n2. Retrieve per subquestion (in **parallel** to limit latency).\n3. Answer each subquestion.\n4. Final reasoning step **synthesises** one answer.\n\nCost: **two extra LLM calls** plus several retrievals. Bonus: intermediate answers help debug failures."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch07",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**What an agent is**\n\nWhat makes a system \"agentic\"?",
+                "Back": "An **LLM acts as decision-maker**: it observes the situation, plans actions, picks tools, observes results, and **adapts** (like re-planning when a train is cancelled). It runs in a loop until a goal or a limit (e.g. max tool calls) is reached."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "easy"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**ReAct**\n\nWhat is the ReAct pattern?",
+                "Back": "Alternate **Reasoning** (what to do next) and **Acting** (tool call), using each observation to refine the plan (Yao et al., 2023).\n```\nThought → Action(tool, args) → Observation → Thought → ... → Final answer\n```\nAdaptive, unlike a fixed workflow."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Designing a tool**\n\nWhat makes a good custom agent tool in Python?",
+                "Back": "- A function with **one responsibility**.\n- A detailed **docstring**: purpose, args with types, return value (the LLM reads it to decide when/how to call).\n- **Error handling** for timeouts, rate limits and failures.\n\nDon't rebuild what prebuilt tools already do (web search, code execution)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "easy"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Tool docstring mismatch**\n\nA user asks \"What's the weather in New York tomorrow?\" and the agent calls this tool. What's wrong?",
+                "Back": "```python\ndef get_weather(latitude, longitude):\n    \"\"\"...Returns: dict: weather data for the location.\"\"\"\n    data = requests.get(f\"...?latitude={latitude}&longitude={longitude}\"\n                        \"&current=temperature_2m...\").json()\n    return data[\"current\"][\"temperature_2m\"]\n```\nA:\n(Added context.)\n- The tool only returns the **current** temperature: it can't answer \"tomorrow\", but nothing tells the LLM so.\n- The docstring promises a **dict**, the function returns a **float**.\n- No timeout or error handling on `requests.get`.\n\nThe docstring is the contract: make it match behaviour, and expose a date parameter if forecasts are needed."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "hard"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Five workflow patterns**\n\nName Anthropic's five agent workflow patterns.",
+                "Back": "1. **Prompt chaining:** sequential steps, each using the previous output.\n2. **Routing:** first call picks the tool/subworkflow.\n3. **Parallel tasks:** independent calls in parallel, then aggregate.\n4. **Orchestrator-workers:** coordinator delegates to specialised workers (SQL, wiki search, prompt), a synthesiser combines.\n5. **Evaluator-optimizer:** one LLM drafts, another critiques, iterate until satisfied or max iterations."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Workflows vs autonomous agents**\n\nWhen should you prefer a fixed workflow pattern over an autonomous agent?",
+                "Back": "**Workflow** when **reliability** matters more than flexibility. **Autonomous agent** when tasks need adaptive decisions about which tools to use at runtime.\n\nAvoid over-engineering: parallelism pays off only for long subtasks, routing needs clear categories, orchestrators add LLM calls and latency."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Parallel task limits**\n\nParallelising page-by-page LLM extraction turns hours into minutes. What's the main constraint?",
+                "Back": "The endpoint's **tokens-per-minute** (rate) limit: too many concurrent calls cause errors. Estimate tokens per image/page and time per call to choose the concurrency level."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Framework abstraction levels**\n\nWhat are the three levels of agent tooling and when do you use each?",
+                "Back": "| Level | Examples | Use when |\n|---|---|---|\n| No-code | Copilot Studio, n8n, Zapier | 2-5 step internal workflows, no engineers |\n| Code-first frameworks | OpenAI Agents SDK (light), LangGraph (heavy) | faster development with code control |\n| From scratch | direct APIs | maximum control/robustness, expert team owning logging and guardrails |"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Framework choice heuristics**\n\nWhich approach does the book lean toward for (a) shipping in weeks, (b) mixed-experience team, (c) millions of users?",
+                "Back": "- **(a)** High-abstraction (LangGraph): many built-in features.\n- **(b)** A **framework**: standard patterns help junior developers; from scratch only with an experienced team and clear design.\n- **(c)** From scratch or **lightweight** framework: fewer dependencies, less to break.\n\nAvoid heavy frameworks early; LangGraph's state model is hard to migrate away from."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "hard"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Function-calling tool schema**\n\nWhat does an OpenAI function-calling tool definition contain?",
+                "Back": "```python\n{\"type\": \"function\",\n \"function\": {\n   \"name\": \"add_numbers\",\n   \"description\": add_numbers.__doc__,        # reuse the docstring\n   \"parameters\": {\"type\": \"object\",\n     \"properties\": {\"a\": {\"type\": \"number\"}, \"b\": {\"type\": \"number\"}},\n     \"required\": [\"a\", \"b\"]}}}\n```\nThe LLM only **decides**; your code **executes**."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**The tool-calling loop**\n\nWrite the core loop that lets the model call tools until it gives a final answer.",
+                "Back": "```python\nmessages = [{\"role\": \"user\", \"content\": query}]\nwhile True:\n    r = client.chat.completions.create(model=m, messages=messages, tools=tools)\n    msg = r.choices[0].message\n    messages.append(msg)\n    if r.choices[0].finish_reason != \"tool_calls\":\n        break\n    for call in msg.tool_calls:\n        fn = TOOLS[call.function.name]                 # explicit registry\n        out = fn(**json.loads(call.function.arguments))\n        messages.append({\"role\": \"tool\", \"tool_call_id\": call.id,\n                         \"content\": json.dumps(out)})  # must be a string\nprint(msg.content)\n```\n\"(6.7 + 3.3) × 2\" takes two rounds: add, then multiply."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "hard"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Tool loop safety**\n\nThe book looks tools up with `globals().get(name)` and loops `while finish_reason == \"tool_calls\"`. What would you harden?",
+                "Back": "(Added context.)\n- `globals()` lets the model call **any** global function: use an explicit `{name: fn}` **allowlist**.\n- Unknown tool returns `{}` silently: return an error message to the model instead.\n- No **max iterations**: cap the loop to avoid runaway cost.\n- Wrap tool execution in try/except and send errors back as tool results."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "hard"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Why tools for arithmetic**\n\nWhy delegate maths to tools, and what's the cost?",
+                "Back": "LLMs are **unreliable at arithmetic**; Python is exact. Each tool call is explicit (easy to log and debug). Cost: an extra **model round trip** per call."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "easy"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**asyncio for agents**\n\nHow does asyncio speed up independent agent tasks?",
+                "Back": "```python\nasync def main():\n    results = await asyncio.gather(*(extract(img, i) for i, img in enumerate(pages)))\n```\nWhile one call waits on I/O, others run. Total time ≈ **longest** task, not the sum (book: pages of 19, 34, 38 s → 49 s total vs ≥90 s sequential). Use `openai.AsyncOpenAI()`.\n\nNot for sequential dependent steps; harder debugging and partial failures."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Agents SDK basics**\n\nHow do you define and run an agent with a tool in the OpenAI Agents SDK?",
+                "Back": "```python\nfrom agents import Agent, Runner, function_tool, trace\n\n@function_tool\ndef query_database(query_text: str, n_results: int = 3): ...\n\nagent = Agent(name=\"Negotiation Agent\", instructions=\"...\",\n              tools=[query_database], model=\"gpt-5.2\")\nwith trace(\"Negotiation\"):\n    result = await Runner.run(agent, \"Email history: ...\")\nprint(result.final_output)\n```\nTraces appear in the OpenAI dashboard."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Agents as tools**\n\nHow does the negotiation example make a moderator coordinate two agents?",
+                "Back": "Wrap each agent as a tool and give both to a moderator agent:\n```python\ncustomer_tool = customer_agent.as_tool(tool_name=\"customer\", tool_description=\"...\")\nsalesman_tool = salesman_agent.as_tool(tool_name=\"salesman\", tool_description=\"...\")\nmoderator = Agent(name=\"Moderator\", instructions=\"alternate turns...\",\n                  tools=[customer_tool, salesman_tool])\n```\nHierarchical delegation; each hand-off is a full LLM call, so costs grow with turns."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Chroma persistence pitfall**\n\nThe negotiation recipe uses `chromadb.Client(Settings(persist_directory=dir))`. What's the risk?",
+                "Back": "(Added context.) In current Chroma, `chromadb.Client()` is the **in-memory** client: data isn't reliably persisted to that directory, so a separate process (or restart) sees an **empty** collection. Use `chromadb.PersistentClient(path=dir)` for both filling and querying, and create it once rather than inside every tool call."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "hard"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**MCP**\n\nWhat is MCP, and what are its three components?",
+                "Back": "**Model Context Protocol:** a standard for how LLM apps talk to tools, \"like HTTP for browsers\": any MCP client can use any MCP server without custom glue.\n\n- **Client:** your agent app (or Claude).\n- **Server:** exposes tools/data (local like Playwright, filesystem; remote like GitHub, Slack).\n- **Protocol:** the standard messages between them."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Using MCP servers in the Agents SDK**\n\nHow does the cookie-recipe agent get browser and file tools?",
+                "Back": "```python\nasync with MCPServerStdio(params={\"command\": \"npx\",\n        \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \".\"]}) as files, \\\n           MCPServerStdio(params={\"command\": \"npx\",\n        \"args\": [\"@playwright/mcp@latest\"]}) as browser:\n    agent = Agent(name=\"research_agent\", model=\"gpt-5-mini\",\n                  instructions=\"You can browse websites and save files.\",\n                  mcp_servers=[files, browser])\n```\n`npx`/`uvx` run servers without installing. Raise `client_session_timeout_seconds` (default ~5 s)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**MCP trade-offs**\n\nWhen is MCP worth it, and what are the risks?",
+                "Back": "**Worth it:** tools shared across projects/teams or frameworks: update one server instead of many integrations.\n\n**Not:** simple single-purpose agents with tightly coupled tools.\n\n**Risks:** separate processes to deploy and monitor; handle timeouts and malformed responses; each server expands the **attack surface** (authentication, authorisation, input validation)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**LangGraph components**\n\nWhat are LangGraph's three core components?",
+                "Back": "- **State:** shared data, e.g. `messages: Annotated[Sequence[BaseMessage], add_messages]` (the `add_messages` **reducer** appends).\n- **Nodes:** functions taking state and returning updates (`llm`, `tools`).\n- **Edges:** transitions, including **conditional** edges."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**LangGraph agent graph**\n\nSketch the LangGraph agent loop from the chapter.",
+                "Back": "```\n START → [llm] ──should_continue──▶ \"end\" → END\n           ▲          │ \"continue\"\n           └─[tools]◀─┘\n```\n```python\nwf = StateGraph(AgentState)\nwf.add_node(\"llm\", call_model); wf.add_node(\"tools\", call_tool)\nwf.set_entry_point(\"llm\")\nwf.add_conditional_edges(\"llm\", should_continue, {\"continue\": \"tools\", \"end\": END})\nwf.add_edge(\"tools\", \"llm\")\ngraph = wf.compile()\n```\n`should_continue` returns \"end\" if the last message has no `tool_calls`."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "hard"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**Outdated Whisper call**\n\nThe LangGraph `transcribe_audio` tool calls `openai.Audio.transcribe(model=\"whisper-1\", file=f)`. Why does it fail with the current SDK?",
+                "Back": "(Added context.) That's the **pre-1.0** OpenAI API, removed in `openai>=1.0`. Use:\n```python\nclient = OpenAI()\nt = client.audio.transcriptions.create(model=\"whisper-1\", file=f)\nreturn t.text\n```\nThe book's own Chapter 3 recipe uses this newer form."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "08 Agentic RAG",
+            "fields": {
+                "Front": "**When to use LangGraph**\n\nWhen is LangGraph a good fit, and when not?",
+                "Back": "**Good:** complex multistep or multi-agent behaviour where explicit state, graph visualisation and LangSmith tracing help debugging.\n\n**Not:** simple linear workflows: the graph adds complexity. Trade-off: deep **coupling**; migrating means reimplementing state flow and transitions."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch08",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Why graph RAG**\n\nWhat limitation of vector-only RAG does graph RAG address?",
+                "Back": "Vector search treats each chunk as **isolated**: dependencies, references and relationships across sections or sources get lost. Graph RAG extracts **entities and explicit relationships** and combines that structure with a vector index, so context reflects both meaning and connections."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "easy"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Graph RAG retrieval flow**\n\nWhat are the four steps of graph RAG retrieval?",
+                "Back": "1. **Initial search** (vector or full-text) → anchor nodes.\n2. **Graph expansion:** traverse 1-2 hops to related nodes/edges.\n3. (Optional) **filter and rank** the expanded set.\n4. **Assemble context** (anchor text + connected context) and generate."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**When graphs are worth it**\n\nWhen is a knowledge graph worth its extra cost?",
+                "Back": "When **answers depend on how entities connect**: comparing termination clauses across suppliers, finding contracts lacking a clause type, combining contract text with spend or location.\n\nCost: careful data modelling, structured ingestion, keeping schema and data in sync. For simple lookups within one document, vector search suffices."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**SLA graph model**\n\nSketch the SLA knowledge graph used in the chapter.",
+                "Back": "```\n(Address)◀─LOCATED_AT─(Company)─HAS_SLA─▶(SLA)─HAS_CLAUSE─▶(Clause)─NEXT─▶(Clause)\n                                                               │\n                                                            OF_TYPE\n                                                               ▼\n                                                         (ClauseType)\n```\n`NEXT` preserves document order; `ClauseType` groups similar clauses across suppliers. Company holds name, country, industry, spend."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Constraints before MERGE**\n\nWhy create uniqueness constraints before loading data with MERGE?",
+                "Back": "Without them, ambiguous matching can make `MERGE` create **duplicate** nodes. Constraints also back lookups with an index.\n```cypher\nCREATE CONSTRAINT clause_id IF NOT EXISTS\nFOR (c:Clause) REQUIRE c.id IS UNIQUE\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Parsing clauses**\n\nHow does the recipe split an SLA Markdown file into clauses?",
+                "Back": "```python\nsections = re.split(r\"^##\\s+\", content, flags=re.MULTILINE)[1:]\n```\nSplit at each `##` heading (multiline mode), drop the preamble, take the first line as title and the rest as text; id = `f\"{sla_id}_C{idx}\"`, order = idx."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "easy"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**NEXT relationships**\n\nHow are consecutive clauses linked, and why?",
+                "Back": "```python\nfor prev, nxt in zip(clauses, clauses[1:]):\n    session.run(\"MATCH (a:Clause {id:$p}) MATCH (b:Clause {id:$n}) \"\n                \"MERGE (a)-[:NEXT]->(b)\", p=prev.id, n=nxt.id)\n```\nKeeps reading order, so you can fetch neighbouring clauses (like a sentence window)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "easy"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Batch writes with UNWIND**\n\nWhy does the recipe use `UNWIND $rows AS row` for ClauseTypes and CSV imports?",
+                "Back": "One query processes a **list of rows** server-side instead of one round trip per item:\n```cypher\nUNWIND $rows AS row\nMERGE (t:ClauseType {name: row.clause_type})\n```\n(Added: the per-clause `session.run` loops earlier in the recipe are the slow pattern; UNWIND batches them.)"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Keyword clause typing**\n\nHow are clause types assigned, and what's the weakness?",
+                "Back": "Keyword matching on the title: \"availability\"/\"uptime\" → Availability, \"gdpr\"/\"privacy\" → DataProtection, else **Other**.\n\nWeakness: an incomplete or inconsistent **taxonomy** makes structural queries miss content: semantic search compensates."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Enriching with business data**\n\nWhat structured data is added to the graph, and what question does it enable?",
+                "Back": "Companies (name, country, industry), addresses, **2024 spend**, SLA metadata (service, governing law, effective date).\n\nEnables \"Which **high-spend suppliers** lack a **termination clause**?\" or \"Data protection clauses for German healthcare companies\". Risk: business data goes **stale** and must be synced, or filters become wrong."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**ON CREATE SET vs SET**\n\nIn this import, which properties update when the CSV changes and the import reruns?",
+                "Back": "```cypher\nMERGE (c:Company {supplier_id: row.supplier_id})\nON CREATE SET c.name = row.name, c.country = row.country,\n              c.industry = row.industry\nSET c.industry = row.industry\n```\nA:\nOnly **industry**. `ON CREATE SET` runs only when MERGE creates the node; plain `SET` runs every time. Changed names or countries are ignored on reruns. (Added context.)"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "hard"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Missing clause query**\n\nWrite a Cypher query for companies above a spend threshold whose SLAs have no Termination clause.",
+                "Back": "```cypher\nMATCH (c:Company)-[:HAS_SLA]->(s:SLA)\nWHERE c.spend_2024 > $min_spend\nOPTIONAL MATCH (s)-[:HAS_CLAUSE]->(cl:Clause)\n               -[:OF_TYPE]->(:ClauseType {name: \"Termination\"})\nWITH c, s, count(cl) AS n\nWHERE n = 0\nRETURN c.name, c.spend_2024, s.id ORDER BY c.spend_2024 DESC\n```\n`OPTIONAL MATCH` + `count = 0` finds **absence**, which vector search can't do."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "hard"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Three structural query styles**\n\nWhich three ways of starting a structural graph query does the chapter describe?",
+                "Back": "- **Direct lookup:** start from a known SLA/company → its clauses.\n- **Type-based:** start from a `ClauseType` → compare across contracts.\n- **Filtered:** filter by attributes (spend, country, industry) first, then read text."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Neo4j vector index**\n\nHow do you create and query a vector index on Clause embeddings in Neo4j?",
+                "Back": "```cypher\nCREATE VECTOR INDEX clause_embeddings IF NOT EXISTS\nFOR (c:Clause) ON c.embedding\nOPTIONS {indexConfig: {`vector.dimensions`: 1536,\n                       `vector.similarity_function`: \"cosine\"}}\n\nCALL db.index.vector.queryNodes(\"clause_embeddings\", $top_k, $embedding)\nYIELD node, score\nRETURN node.title, node.text, score\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Post-filtering pitfall**\n\n`hybrid_search_by_industry` calls `queryNodes(..., $top_k, ...)` and then `WHERE c.industry = $industry`. What can go wrong?",
+                "Back": "(Added context.) That's **post-filtering**: the index returns the global top-k first, then the filter discards non-matching ones. With top_k = 5 you may get **fewer than 5, or zero**, results even though matching clauses exist. Fixes: query a larger k then `LIMIT`, or pre-filter candidates by graph pattern and rank them by `vector.similarity.cosine(...)`."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "hard"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Graph + vector hybrid**\n\nWhy combine semantic search with graph filters, and when is pure Cypher better?",
+                "Back": "Queries often mix **meaning** with **business constraints** (industry, spend). The graph returns clauses **with** company and SLA context: more precise, explainable answers.\n\nWhen labels like ClauseType are reliable, pure Cypher is simpler and faster."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "09 Graph RAG",
+            "fields": {
+                "Front": "**Graph optimisations**\n\nWhich optional optimisations does the book add to the graph, and when?",
+                "Back": "- **Clause summaries** (cheap LLM): scan many clauses cheaply.\n- **SLA-level embeddings:** retrieve whole contracts.\n- **Stored aggregates/flags** (clause counts per type on Company): avoid recomputation.\n\nAdd only after **measuring** a bottleneck; they must be kept in sync. Always send the **full clause text** for the final answer: summaries are for filtering and ranking."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch09",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**RAG vs ML evaluation**\n\nHow does evaluating a RAG system differ from evaluating a traditional ML model?",
+                "Back": "Traditional ML: did the model **learn patterns** that generalise to a held-out split?\n\nRAG doesn't learn: it **retrieves and generates**. The question is whether it fetched the right information and produced a useful answer. Test questions should reflect real **intent in different phrasings**, be answerable from the knowledge base, and not appear word for word in it."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Evaluate each component**\n\nA retail chatbot has an orchestrating agent, text-to-SQL, a vector retriever and a generator. Why can't one end-to-end score suffice?",
+                "Back": "```\n         ┌─▶ text-to-SQL ──▶ SQL DB ─┐\nquery ─▶ agent                       ├─▶ generator ─▶ answer\n         └─▶ retriever ──▶ vector DB ┘\n```\nEach component can **fail independently**. Per-component metrics locate the bottleneck (text-to-SQL even needs its own metrics, since vector similarity doesn't apply)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Metrics follow ground truth**\n\nWhich metrics can you use depending on the labelled data you have?",
+                "Back": "| You have | Evaluate with |\n|---|---|\n| Questions + reference answers | end to end: semantic similarity, LLM correctness |\n| Questions + expected chunks | retrieval: context precision/recall |\n| Neither | intrinsic: faithfulness, answer relevancy, coherence |\n\nPick **2-3** metrics covering at least one retrieval and one generation step, so improving one doesn't silently degrade the other."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Metric categories**\n\nWhat are the three common categories of RAG metrics?",
+                "Back": "- **Generation:** faithfulness, correctness, coherence, fluency, relevance, safety.\n- **Retrieval:** precision, recall, F1.\n- **General:** latency, token usage."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "easy"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**The three core metrics**\n\nWhich three reference-free metrics does the chapter focus on, and what failure does each catch?",
+                "Back": "| Metric | Step | Catches |\n|---|---|---|\n| Context precision | retrieval | noisy, irrelevant chunks |\n| Faithfulness | generation | hallucinated, unsupported claims |\n| Answer relevancy | generation | factual but off-target answers |\n\nThey fail **independently**, so measure all three."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "easy"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Why LLM-as-judge works here**\n\nWhy is LLM-as-judge suitable for these metrics, and what does it miss?",
+                "Back": "The judge needs only **reading comprehension**: is a claim supported? does the answer address the question? It doesn't need to know the correct answer.\n\nMisses: **tone/brand voice**, verbosity, confusing phrasing, missing clarifying questions. Worse with synthetic data, which is easier than real queries."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Human feedback channels**\n\nWhat kinds of explicit human feedback can you collect for a RAG app?",
+                "Back": "- **Pairwise comparison:** old vs new answer, user picks one (works even in production occasionally).\n- **Thumbs up/down** on single answers.\n- **Written comments**: reveal gaps and unmet expectations.\n\nStreamlit's `st.feedback` provides ready-made components."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "easy"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Passive monitoring signals**\n\nWhich passive signals should you log, and what does each tell you?",
+                "Back": "- **Timestamps:** usage patterns.\n- **User IDs:** which groups use it.\n- **Response times per step:** bottlenecks.\n- **Prompts:** trace how an answer was built.\n- **Retrieved documents:** retrieval accuracy.\n- **LLM responses:** relevancy, context interpretation."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Human review cadence**\n\nHow does the book suggest balancing automated and human evaluation?",
+                "Back": "- **Automated metrics** on every code change/deployment: scale, consistency, fast detection.\n- **Human review** monthly or after major changes: sample **20-30** responses, **2-3** reviewers, record ratings **and** qualitative comments.\n\nHumans are slow, costly and inconsistent; automation misses subjective quality. A thumbs-down often signals missing or outdated **content**, not a technical bug."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Synthetic test data**\n\nHow do you generate synthetic question-answer pairs for RAG testing?",
+                "Back": "1. Sample random chunks from the knowledge base.\n2. Prompt an LLM to write a **natural, standalone** question (no \"according to the passage\") answerable from the chunk, plus its answer.\n3. Parse into a schema and keep the source chunk:\n```python\nclass QuestionAnswerPairs(BaseModel):\n    question: str\n    answer: str\nqa = client.chat.completions.parse(..., response_format=QuestionAnswerPairs)\npair = qa.choices[0].message.parsed.model_dump()\npair[\"context\"] = chunk\n```\nIf the system can't answer these, something is broken."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Synthetic data limits**\n\nWhy shouldn't synthetic questions be your only test set?",
+                "Back": "They're **systematically easier**: derived from clean, focused chunks. Real users are ambiguous, combine intents, reference earlier turns and hit edge cases. Synthetic sets are single-turn and say nothing about tone or helpfulness.\n\nSupplement with periodic analysis of **production queries**."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Synthetic set guidelines**\n\nHow big should a synthetic test set be, and how do you keep it useful?",
+                "Back": "- **50-100+** pairs (5 is only for prototyping).\n- Cover document types, complexities (lookup, comparison, multihop) and edge cases.\n- Manually review **10-20** pairs; fix the prompt if questions are trivial or wrong.\n- **Regenerate** after major knowledge base changes."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Context precision steps**\n\nHow is context precision computed with an LLM judge (no reference context)?",
+                "Back": "1. Run a test question through the RAG system; capture answer and retrieved chunks.\n2. For each chunk, ask the LLM: was it **instrumental** in deriving the answer? → `{reason, verdict: 0|1}`.\n3. Score from the verdicts.\n\nAlternatives: compare chunks to a **golden reference context**, or use non-LLM string/keyword overlap."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Context precision@k formula**\n\nCompute rank-aware context precision for verdicts [1, 0, 1].",
+                "Back": "$$\\text{CP@k} = \\frac{\\sum_k \\text{precision@k} \\cdot v_k}{\\text{relevant items in top } k}$$\n- k=1: precision 1/1 = 1, v=1 → 1\n- k=2: v=0 → 0\n- k=3: precision 2/3, v=1 → 0.667\n\n(1 + 0.667) / 2 ≈ **0.83**. Relevant chunks ranked **higher** score better: [1,1,0] gives 1.0."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "hard"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Precision code bug**\n\nWhat does `calculate_context_relevance_score` return when every verdict is 0, and why the `1e-10`?",
+                "Back": "```python\ndenominator = sum(verdict_list) + 1e-10\nnumerator = sum((sum(verdict_list[:i+1]) / (i+1)) * verdict_list[i]\n                for i in range(len(verdict_list)))\n```\nA:\n**0.0**: the numerator is 0 and the epsilon prevents a `ZeroDivisionError`. Note the denominator counts **relevant retrieved** chunks, not all relevant ones in the corpus, so it measures ranking quality, not recall. (Added context.)"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "hard"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Interpreting context precision**\n\nInterpret: (a) high precision, poor answers; (b) low precision, good answers; (c) both low.",
+                "Back": "- **(a)** Retrieval fine → **generation** problem (hallucination, reasoning).\n- **(b)** First chunk suffices, later ones are noise → **reduce k**.\n- **(c)** Retrieval failure → check embedding model, chunking, knowledge base content."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "hard"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Retrieval metric zoo**\n\nWhat do precision@k, recall@k, MRR and NDCG@k measure?",
+                "Back": "| Metric | Measures |\n|---|---|\n| Precision@k | share of top k that are relevant |\n| Recall@k | share of all relevant items found in top k |\n| MRR | how early the **first** relevant result appears |\n| NDCG@k | gain weighted by position, normalised across queries |\n\nPrecision for noise worries, recall for missing info, ranking-aware metrics when the model mostly reads the first chunks."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**ROUGE and BLEU**\n\nWhy are ROUGE and BLEU poor choices for evaluating a RAG retriever?",
+                "Back": "They measure **n-gram overlap**, not semantic relevance: a relevant chunk worded differently scores low."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "easy"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Faithfulness steps**\n\nHow is faithfulness computed?",
+                "Back": "1. LLM **decomposes** the answer into standalone claims (no pronouns).\n2. For each claim, LLM judges if it can be **directly inferred** from the retrieved context (verdict 0/1).\n3. Score = supported claims / total claims.\n\n\"Cookies include flour, sugar, butter, eggs, chips; some add vanilla or baking soda\" → **7** claims."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Faithfulness thresholds**\n\nWhat faithfulness scores does the book target, and what do you do when low?",
+                "Back": "- **≥ 85%:** strong grounding.\n- **> 80%:** production target.\n- **70-80%:** investigate failed cases: systematic (topic) or random?\n- **< 70%:** frequent hallucination → stress grounding in the prompt, lower temperature, or a better instruction-following model."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Predict the faithfulness score**\n\nThe Amazon answer adds \"its impact on oxygen production is often overstated\"; the context never mentions oxygen. Of 7 claims, 6 are supported. Score?",
+                "Back": "6 / 7 ≈ **86%**. The oxygen claim is unsupported, even if true in the real world: faithfulness checks grounding in **context**, not truth."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Faithfulness vs informativeness**\n\nWhat trade-off comes with high faithfulness, and what doesn't it guarantee?",
+                "Back": "Highly faithful models are **conservative**, stating only what the context says; for RAG, prioritise faithfulness.\n\nIt doesn't guarantee **useful** answers: grounded but irrelevant is still faithful. Pair with answer relevancy and context precision."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Inspecting framework metrics**\n\nHow does the book suggest learning how Ragas implements faithfulness?",
+                "Back": "**Read the source**: Ctrl+click the imported metric in VS Code and navigate to its prompts (e.g. `StatementGeneratorPrompt`)."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "easy"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Answer relevancy steps**\n\nHow is answer (response) relevancy computed?",
+                "Back": "1. Generate the answer.\n2. LLM writes **N (default 3) questions** the answer would respond to, each flagged **noncommittal** 0/1.\n3. Embed original and generated questions.\n4. Score = mean cosine similarity:\n$$\\frac{1}{N}\\sum_i \\cos(E_{g_i}, E_o)$$\nAnswer addresses the question ⇒ reverse-generated questions resemble the original."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Noncommittal penalty**\n\nMean cosine is 0.87 and one of three generated questions is noncommittal. What's the strict score, and the soft alternative?",
+                "Back": "```python\nscore = cosine_sim_mean * int(not has_noncommittal)   # strict → 0.0\nscore = cosine_sim_mean * (1 - noncommittal_ratio)    # soft → 0.87 × 2/3 ≈ 0.58\n```\nStrict treats any evasive answer (\"I can't provide real-time stock prices\") as total failure."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "hard"
+            ]
+        },
+        {
+            "deck": "10 Evaluating RAG Systems",
+            "fields": {
+                "Front": "**Relevancy blind spot**\n\nWhat does answer relevancy fail to detect?",
+                "Back": "**Incomplete** answers: a multipart question with only one part answered can still score high. Pair with correctness metrics or human review.\n\nFaithfulness asks \"sticks to the facts?\"; relevancy asks \"addresses the question?\"."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch10",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Why Streamlit for RAG prototypes**\n\nWhy does the book use Streamlit for RAG web apps?",
+                "Back": "Data scientists can build a working UI in **one Python script** (frontend + backend) from prebuilt components, so real users can test an idea **before** investing in production infrastructure. Limitation: only Streamlit's available components."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "easy"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Streamlit rerun model**\n\nHow does Streamlit execute an app, and what's the consequence?",
+                "Back": "The **entire script reruns top to bottom on every interaction**. No routing, session handling or frontend/backend coordination to write.\n\nCost: CPU per interaction per user, so it becomes a bottleneck beyond roughly **50 concurrent users**."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Minimal Streamlit app**\n\nWrite a minimal Streamlit app that echoes text input, and run it.",
+                "Back": "```python\nimport streamlit as st\nst.title(\"Simple Chatbot\")\nuser_input = st.text_input(\"You:\")\nif user_input:\n    st.write(f\"Bot: You said '{user_input}'!\")\n```\n```bash\nstreamlit run streamlit_app.py   # http://localhost:8501\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "easy"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Streamlit vs alternatives**\n\nWhen should you choose Streamlit, and when Django, Flask or FastAPI?",
+                "Back": "| Need | Choice |\n|---|---|\n| internal tool, demo, fast iteration | **Streamlit** |\n| thousands of external users | FastAPI + React |\n| custom branding, auth, complex workflows | Django |\n| lightweight, flexible base | Flask |\n| API endpoints, auth middleware | FastAPI |\n\nPrototype in hours vs refactor in weeks: Streamlit wins for experiments unlikely to reach production."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Chat UI first**\n\nDoes every RAG app need a chat interface?",
+                "Back": "No. Early RAG apps defaulted to chatbots, but **dashboards and search interfaces** are often faster and more intuitive. Use chat only when the use case benefits from **conversation**."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Chat history with session state**\n\nWrite the Streamlit chat loop that keeps conversation history.",
+                "Back": "```python\nif \"messages\" not in st.session_state:\n    st.session_state.messages = []\nfor m in st.session_state.messages:              # replay history\n    with st.chat_message(m[\"role\"]):\n        st.markdown(m[\"content\"])\nif prompt := st.chat_input(\"Ask a question\"):\n    st.session_state.messages.append({\"role\": \"user\", \"content\": prompt})\n    st.chat_message(\"user\").markdown(prompt)\n    response = perform_rag(prompt)\n    st.session_state.messages.append({\"role\": \"assistant\", \"content\": response})\n    st.chat_message(\"assistant\").markdown(response)\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Why history disappears**\n\nA developer stores history in `messages = []` at the top of the script. What happens?",
+                "Back": "Every interaction **reruns** the script, resetting `messages` to empty: only the latest exchange shows. Data persists across reruns only in `st.session_state`; guard initialisation with `if \"messages\" not in st.session_state` to avoid `KeyError` and resets."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**When not to use session state**\n\nWhen is session state unnecessary?",
+                "Back": "**Stateless** apps where each query is independent (search interfaces, dashboards): it only adds complexity. Use it when conversation history matters."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "easy"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**State leaking between users**\n\nWhat multiuser bug does single-tab testing miss, and how do you catch it?",
+                "Back": "**State leaking:** does user B see user A's uploaded document after a refresh? Streamlit creates one session per **browser tab**, so test with **two browser windows**. (Added: module-level globals and caches are shared across all sessions; per-user data belongs in `st.session_state`.)"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "hard"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Weather RAG flow**\n\nDescribe the weather chatbot's RAG pipeline.",
+                "Back": "```\nquestion ─▶ LLM extracts {city, country} (JSON)\n         ─▶ Nominatim (GeoPy) → lat, lon\n         ─▶ Open-Meteo API → current weather JSON\n         ─▶ prompt(question + weather) ─▶ LLM answer\n```\nThe \"retriever\" is two **API calls**, not a vector DB."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Brittle perform_rag**\n\nWhat happens in `perform_rag` when the user asks \"Will it rain?\" with no location?",
+                "Back": "```python\nlocation_data = extract_the_city_and_country(user_query)\nlat, lon = get_coordinates_for_city(location_data[\"city\"],\n                                    location_data[\"country\"])\nweather = get_current_weather_open_meteo(lat, lon)\n```\nA:\n(Added context.) The extractor may return `None` (bare `except`) or a dict with null/missing keys → `TypeError`/`KeyError`, or geocoding returns `(None, None)` and the weather call fails. Validate each step and **ask the user for a location** instead of crashing. Also replace bare `except:` with `except json.JSONDecodeError`."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "hard"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Separate logic from UI**\n\nHow should a growing Streamlit RAG app be structured?",
+                "Back": "- Keep the Streamlit script **under ~100 lines**.\n- Move API calls and prompt assembly to modules (`app_helper_functions.py`).\n- Run heavy work (embeddings, big model calls) as Lambdas/microservices.\n\nSingle script only for demos; modules when several developers work on it or logic is reused outside Streamlit. Streamlit as thin frontend over APIs stretches to **100-500 users**."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Debugging Streamlit**\n\nWhy are print statements poor for debugging Streamlit, and what's the alternative?",
+                "Back": "Prints appear **out of order** across reruns. Use the **VS Code debugger**: a launch config with module `streamlit`, args `run`, `<app>.py`; set breakpoints and inspect `st.session_state` each rerun."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**PDF analyser pipeline**\n\nWhat are the steps of the chatbot's PDF analysis?",
+                "Back": "1. `convert_from_bytes` (pdf2image) → one PIL image per page, saved as PNG.\n2. Base64-encode each page, send as `image_url` (`data:image/png;base64,...`) to a multimodal model with an OCR system prompt (\"extract all text, don't summarise\").\n3. Join page texts → LLM extracts entities (Name, Age, City) as JSON."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Upload bug**\n\nWhy does this never process the PDF?",
+                "Back": "```python\nuploaded_pdf = st.file_uploader(\"Upload a PDF\", type=[\"pdf\"])\nprompt = st.chat_input(\"Ask about the PDF\")\nif prompt and prompt.files:\n    ...\n```\nA:\n(Added context.) Without `accept_file=True`, `st.chat_input` returns a plain **string**, which has no `.files` → `AttributeError`. And `uploaded_pdf` is never used. Either use `st.chat_input(..., accept_file=True, file_type=[\"pdf\"])` and read `prompt.files`/`prompt.text`, or process `uploaded_pdf` directly."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "hard"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Multimodal OCR vs text extraction**\n\nWhen should you use multimodal OCR on PDFs instead of text-layer extraction?",
+                "Back": "**Use:** mixed text/tables/images (invoices, forms, papers), scans with no text layer, layout that carries meaning (\"number in the Total column\").\n\n**Avoid:** digital-native plain-text PDFs, sub-second latency, thousands of pages a day.\n\nCost for 100 pages: ~$0.05 text layer (PyMuPDF) vs **$0.50-$2.00** multimodal: 10-100x."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Validating extracted data**\n\nHow should production systems guard against multimodal extraction errors?",
+                "Back": "Models can **hallucinate field values** or skip sections on rotated/low-quality pages. Validate against a **Pydantic schema**, check field presence and value ranges, and route low-confidence results to a **manual review queue** before writing downstream."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Text-to-SQL with Vanna**\n\nHow is the bookstore SQL chatbot built?",
+                "Back": "```python\nclass MyVanna(ChromaDB_VectorStore, OpenAI_Chat): ...\nvn = MyVanna({\"api_key\": ..., \"model\": \"gpt-5.2\", \"path\": \"./chroma_db\"})\nvn.connect_to_sqlite(\"bookstore.db\")\nfor ddl in vn.run_sql(\"SELECT sql FROM sqlite_master WHERE sql IS NOT NULL\")[\"sql\"]:\n    vn.train(ddl=ddl)\nsql = vn.generate_sql(\"What are the top 5 best-selling books?\")\nresult = vn.run_sql(sql)       # then an LLM phrases the answer\n```\nShow the SQL and result in an `st.expander` for transparency."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Vanna \"training\"**\n\nWhat does `vn.train()` actually do, and which input is most effective?",
+                "Back": "It **doesn't train a model**: it stores documentation in the vector store for retrieval into the SQL-generation prompt.\n\n| Input | Example |\n|---|---|\n| `ddl=` | `CREATE TABLE ...` |\n| `documentation=` | \"Revenue = sales − returns\" |\n| `sql=` | common query patterns |\n| `question=` + `sql=` | **most effective** |"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Text-to-SQL failure modes**\n\nWhat are text-to-SQL's predictable failure modes?",
+                "Back": "- Ambiguous asks (\"show me trends\") → **wrong metric** (no business context).\n- Joins across **5+ tables** → timeouts or wrong results.\n- Poor docs → **hallucinated columns** (`customer_lifetime_value` when it's `clv`).\n\nWorks best for **5-20 well-documented tables** and when users can review the SQL."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Templates over free-form SQL**\n\nFor a production analytics assistant needing audit trails, what does the book recommend instead of free-form text-to-SQL?",
+                "Back": "The **agentic** approach: define **10-20 parameterised SQL query templates as tools**; the model picks one and fills parameters. Deterministic queries, clear audit trail, natural language input.\n\nAdd free-form text-to-SQL only for ad hoc exploration, if users ask and docs are solid. (Added: also connect with a **read-only** DB user.)"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "hard"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Dockerfile for Streamlit**\n\nWrite the Dockerfile for the Streamlit RAG app, and why copy requirements first?",
+                "Back": "```dockerfile\nFROM python:3.9-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install --no-cache-dir -r requirements.txt\nCOPY . .\nEXPOSE 8501\nENTRYPOINT [\"bash\", \"entrypoint.sh\"]\n```\n(Added: copying requirements before the code lets Docker **cache** the dependency layer, so code edits don't reinstall packages.)\n```bash\ndocker build -t rag-streamlit-app:latest .\ndocker run -p 8501:8501 rag-streamlit-app:latest\n```"
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**AWS deployment path**\n\nWhat are the steps to deploy the container on AWS?",
+                "Back": "1. Install the AWS CLI.\n2. `aws ecr create-repository --repository-name rag-streamlit-app`\n3. Authenticate and **push** the image to ECR.\n4. Create an **ECS task definition** pointing at the image.\n5. Run it on **ECS Fargate** (serverless containers).\n\nGCP: Cloud Run; Azure: Container Apps. Fargate 1 vCPU/2 GB 24/7 ≈ $30-40/month; **cap max task count** for auto-scaling."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Production deployment layers**\n\nWhich three layers does production need beyond manual deployment?",
+                "Back": "- **Infrastructure as code** (Terraform, CDK): no configuration drift between environments.\n- **CI/CD** (GitHub Actions, GitLab CI): test → build → push → update task; failing tests block deploys.\n- **Secrets management:** inject keys at runtime.\n\nAdd when the app will run long-term, several people deploy, or compliance needs audit trails."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        },
+        {
+            "deck": "11 RAG Web Apps",
+            "fields": {
+                "Front": "**Keys in Docker images**\n\nWhy must API keys never be baked into a Docker image?",
+                "Back": "Images live in **registries** visible to anyone with access; a leaked image leaks the keys, and rotating means rebuilding and redeploying every image. Use **AWS Secrets Manager** or env vars injected by ECS at runtime: rotate in one place."
+            },
+            "tags": [
+                "rag-cookbook",
+                "ch11",
+                "medium"
+            ]
+        }
+    ]
+}

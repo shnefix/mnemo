@@ -119,6 +119,66 @@
                 "front": "**Context length**\n\nWhat is the context length (context window) of an LLM?",
                 "back": "The **context length** is the **maximum number of tokens** the model can process at once.\n\nA large window lets you pass whole documents. Because generation is **autoregressive**, every generated token is added to the context, so the context in use **grows** as the model writes."
             }
+        },
+        {
+            "id": "rag-cookbook",
+            "name": "RAG with Python Cookbook (Polzer)",
+            "description": "Question cards on Dominik Polzer's RAG with Python Cookbook, one sub-deck per chapter.",
+            "version": 1,
+            "notes": 227,
+            "sizeKb": 156,
+            "file": "decks/rag-cookbook.json",
+            "image": "covers/rag-cookbook.png",
+            "category": "Books",
+            "sample": {
+                "front": "**Three LLM limitations RAG addresses**\n\nWhich three structural limitations of LLMs does RAG address?",
+                "back": "1. **No access to private data** unless you provide it.\n2. **Limited context windows**: long documents are expensive or impossible in one pass.\n3. **Hallucination** when the right information is missing.\n\nRAG gives controlled access to external knowledge, works with more data than fits in a prompt, and **grounds** answers in retrieved evidence."
+            }
+        },
+        {
+            "id": "vector-databases",
+            "name": "Vector Databases (Borwankar)",
+            "description": "Question cards on Nitin Borwankar's Vector Databases: A Practical Introduction, one sub-deck per chapter.",
+            "version": 1,
+            "notes": 165,
+            "sizeKb": 119,
+            "file": "decks/vector-databases.json",
+            "image": "covers/vector-databases.png",
+            "category": "Books",
+            "sample": {
+                "front": "**The VECTOR data type**\n\nIn Postgres, what is the VECTOR type and how is it added?",
+                "back": "A new column type added by the **pgvector extension** (Postgres's extension system can add new types).\n\nA VECTOR value looks like a **list of floats**, e.g. `[0.12, -0.03, ..., 0.77]`. What makes it more than an array is the **similarity search operator** that comes with it."
+            }
+        },
+        {
+            "id": "hands-on-ml",
+            "name": "Hands-On ML (Géron)",
+            "description": "Question cards on Aurélien Géron's Hands-On Machine Learning with Scikit-Learn and PyTorch, one sub-deck per chapter.",
+            "version": 1,
+            "notes": 811,
+            "sizeKb": 526,
+            "file": "decks/hands-on-ml.json",
+            "image": "covers/hands-on-ml.png",
+            "category": "Books",
+            "sample": {
+                "front": "**Defining machine learning**\n\nGive Tom Mitchell's definition of machine learning, and apply it to a spam filter.",
+                "back": "A program **learns** from experience **E** with respect to task **T** and performance measure **P** if its performance on T, measured by P, improves with E.\n\nSpam filter: T = flag spam in new emails, E = labelled training emails, P = e.g. **accuracy**. Downloading Wikipedia gives more data but no better task performance: not ML."
+            }
+        },
+        {
+            "id": "storytelling-data",
+            "name": "Storytelling with Data (Knaflic)",
+            "description": "Question cards on Cole Nussbaumer Knaflic's Storytelling with Data, one sub-deck per chapter.",
+            "version": 1,
+            "notes": 180,
+            "sizeKb": 120,
+            "file": "decks/storytelling-data.json",
+            "image": "covers/storytelling-data.png",
+            "category": "Books",
+            "sample": {
+                "front": "**Exploratory vs explanatory**\n\nWhat's the difference between exploratory and explanatory analysis?",
+                "back": "- **Exploratory:** what you do to *understand* the data: open 100 oysters to find maybe 2 pearls.\n- **Explanatory:** what you *communicate*: a specific story about those 2 pearls.\n\nCommon mistake: presenting exploratory analysis (all 100 oysters) as proof of effort. That makes the audience reopen every oyster. Show the **pearls**."
+            }
         }
     ]
 }

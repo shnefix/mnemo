@@ -14,6 +14,10 @@ COVERS = {  # id: (label, top colour, bottom colour)
     "ai-engineering": ("AIE", "#0ea5e9", "#0f4c81"),
     "polite-english": ("Hi", "#ec4899", "#9d174d"),
     "hands-on-llm": ("LLM", "#14b8a6", "#0f766e"),
+    "rag-cookbook": ("RAG", "#8b5cf6", "#5b21b6"),
+    "vector-databases": ("VDB", "#06b6d4", "#155e75"),
+    "hands-on-ml": ("ML", "#ef4444", "#991b1b"),
+    "storytelling-data": ("SWD", "#84cc16", "#3f6212"),
 }
 S = 256
 

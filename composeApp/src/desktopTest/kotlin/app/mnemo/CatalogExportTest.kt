@@ -19,8 +19,12 @@ import app.mnemo.data.seed.EnglishDeck
 import app.mnemo.data.seed.GermanA0Deck
 import app.mnemo.data.seed.GermanA1Deck
 import app.mnemo.data.seed.HandsOnLlmBook
+import app.mnemo.data.seed.HandsOnMlBook
 import app.mnemo.data.seed.PoliteEnglishDeck
+import app.mnemo.data.seed.RagCookbookBook
 import app.mnemo.data.seed.SeedMedia
+import app.mnemo.data.seed.StorytellingBook
+import app.mnemo.data.seed.VectorDatabasesBook
 import app.mnemo.di.AppGraph
 import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
@@ -103,6 +107,30 @@ class CatalogExportTest {
                 HandsOnLlmBook.VERSION,
                 "Question cards on Alammar and Grootendorst's Hands-On Large Language Models, one sub-deck per chapter.",
             ) { HandsOnLlmBook.install(it) },
+            Source(
+                "rag-cookbook",
+                RagCookbookBook.ROOT,
+                RagCookbookBook.VERSION,
+                "Question cards on Dominik Polzer's RAG with Python Cookbook, one sub-deck per chapter.",
+            ) { RagCookbookBook.install(it) },
+            Source(
+                "vector-databases",
+                VectorDatabasesBook.ROOT,
+                VectorDatabasesBook.VERSION,
+                "Question cards on Nitin Borwankar's Vector Databases: A Practical Introduction, one sub-deck per chapter.",
+            ) { VectorDatabasesBook.install(it) },
+            Source(
+                "hands-on-ml",
+                HandsOnMlBook.ROOT,
+                HandsOnMlBook.VERSION,
+                "Question cards on Aurélien Géron's Hands-On Machine Learning with Scikit-Learn and PyTorch, one sub-deck per chapter.",
+            ) { HandsOnMlBook.install(it) },
+            Source(
+                "storytelling-data",
+                StorytellingBook.ROOT,
+                StorytellingBook.VERSION,
+                "Question cards on Cole Nussbaumer Knaflic's Storytelling with Data, one sub-deck per chapter.",
+            ) { StorytellingBook.install(it) },
         )
 
     private val pretty =
