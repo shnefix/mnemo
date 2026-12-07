@@ -62,17 +62,6 @@ with a dark, colourful, swipe-first design. One codebase for Android and desktop
   </tr>
 </table>
 
-### 🖥️ On the desktop
-
-<p align="center">
-  <img src="docs/images/desktop-today.png" width="49%" alt="Desktop Today">
-  <img src="docs/images/desktop-review-answer.png" width="49%" alt="Desktop review">
-</p>
-<p align="center">
-  <img src="docs/images/desktop-stats.png" width="49%" alt="Desktop stats">
-  <img src="docs/images/desktop-browse.png" width="49%" alt="Desktop browse">
-</p>
-
 ## 📥 Install
 
 **Android:** download the latest `mnemo-<n>.apk` from
