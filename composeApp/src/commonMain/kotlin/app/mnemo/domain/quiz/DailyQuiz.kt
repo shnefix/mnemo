@@ -10,7 +10,7 @@ import kotlinx.serialization.json.Json
 
 /**
  * The daily quiz Claude writes from the day's reviews. A scheduled Claude task on the
- * computer (`tools/quiz/`) reads the synced collection, writes `users/{uid}/quiz/latest`,
+ * computer (`scripts/quiz/`) reads the synced collection, writes `users/{uid}/quiz/latest`,
  * and the next day reads `users/{uid}/answers/{date}` to give feedback on written answers.
  */
 object DailyQuiz {

@@ -116,8 +116,8 @@ object UpdateCenter {
     }
 }
 
-/** "24.6 MB" (one decimal under 100 MB). */
+/** "24.6 MB" (rounded, one decimal under 100 MB; decimal megabytes like the system shows). */
 fun megabytes(bytes: Long): String {
-    val mb = bytes / 1_048_576.0
-    return if (mb >= 100) "${mb.toInt()} MB" else "${(mb * 10).toInt() / 10.0} MB"
+    val mb = bytes / 1_000_000.0
+    return if (mb >= 100) "${kotlin.math.round(mb).toLong()} MB" else "${kotlin.math.round(mb * 10).toLong() / 10.0} MB"
 }

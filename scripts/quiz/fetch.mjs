@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Prints what the quiz task needs as JSON: the notes reviewed on a day (default today),
 // plus the previous quiz and its answers so written answers can get feedback.
-// Usage: node tools/quiz/fetch.mjs [YYYY-MM-DD]
+// Usage: node scripts/quiz/fetch.mjs [YYYY-MM-DD]
 import { gunzipSync } from "node:zlib";
 import { getDoc, localDate, userId } from "./firestore.mjs";
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Uploads a quiz JSON file for the phones: users/{uid}/quiz/{date} and quiz/latest.
-// Usage: node tools/quiz/push.mjs quiz.json
+// Usage: node scripts/quiz/push.mjs quiz.json
 import { readFileSync } from "node:fs";
 import { setDoc, userId } from "./firestore.mjs";
 

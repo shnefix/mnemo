@@ -8,7 +8,7 @@ Input: a JSON file mapping photo key → {"file": local image, "title", "page", 
 
   composeApp/src/commonMain/composeResources/files/seed/en/<key>.webp   (longest side 720 px)
   composeApp/src/commonMain/kotlin/app/mnemo/data/seed/EnglishPhotoCredits.kt   (generated)
-  CREDITS.md   (the photo section)
+  docs/CREDITS.md   (the photo section)
 
 Only freely licensed photos (CC0, public domain, CC BY, CC BY-SA) are used, each credited on its
 card. Usage: python3 scripts/seed/english_photos.py chosen.json
@@ -22,7 +22,7 @@ from PIL import Image, ImageOps
 
 OUT_IMG = "composeApp/src/commonMain/composeResources/files/seed/en"
 OUT_KT = "composeApp/src/commonMain/kotlin/app/mnemo/data/seed/EnglishPhotoCredits.kt"
-CREDITS = "CREDITS.md"
+CREDITS = "docs/CREDITS.md"
 LONG_SIDE = 720
 
 

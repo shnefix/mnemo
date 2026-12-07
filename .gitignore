@@ -22,5 +22,5 @@ keystore.properties
 *.jks
 composeApp/google-services.json
 
-# Design scratch (audit screenshots, mock-ups)
-/design/
+# Not code: notes, prompts, design scratch (audit screenshots, mock-ups)
+/garbage/

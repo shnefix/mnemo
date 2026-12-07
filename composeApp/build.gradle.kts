@@ -164,7 +164,11 @@ if (androidSdkPresent) {
         }
         buildFeatures { resValues = true }
         packaging {
-            resources { excludes += "/META-INF/{AL2.0,LGPL2.1}" }
+            resources {
+                excludes += "/META-INF/{AL2.0,LGPL2.1}"
+                // zstd-jni's Windows/macOS libraries (~5 MB): Android can't load them.
+                excludes += listOf("/win/**", "/darwin/**", "/linux/**", "/freebsd/**", "/aix/**")
+            }
         }
         // Release key: `keystore.properties` at the repo root (gitignored) points at the
         // keystore. Without it (CI, fresh clone), or with `-Pmnemo.signing=debug`, release uses

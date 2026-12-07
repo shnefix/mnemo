@@ -1,6 +1,6 @@
 # Daily Mnemo quiz (run by a scheduled Claude task)
 
-1. Run `node tools/quiz/fetch.mjs` from the project root. It prints JSON with:
+1. Run `node scripts/quiz/fetch.mjs` from the project root. It prints JSON with:
    - `date` and `reviewedNotes` (each: `noteUid`, `deck`, `fields`, `ratings` for today),
    - `previousQuiz` and `previousAnswers` (may be null).
 2. If `reviewedNotes` is empty, stop: no quiz today.
@@ -27,5 +27,5 @@
    - `explain` is one or two sentences: why the answer is right.
    - `feedback`: for each written answer in `previousAnswers` (`correct: null`), say briefly
      whether it is right and give a corrected version if needed. Warm and concise.
-4. Run `node tools/quiz/push.mjs <path to quiz.json>`.
+4. Run `node scripts/quiz/push.mjs <path to quiz.json>`.
 5. Report in one line how many questions were sent.
