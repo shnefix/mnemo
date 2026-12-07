@@ -70,16 +70,6 @@ tells you when an update is out and installs it for you.
 
 **Desktop:** run it from source (below).
 
-## ⌨️ Keyboard shortcuts
-
-| Key | Action | Key | Action |
-|---|---|---|---|
-| `Space` | Show answer | `1`–`4` | Again / Hard / Good / Easy |
-| `U` | Undo | `E` | Edit card |
-| `S` | Suspend | `B` | Bury |
-| `Ctrl+1`–`7` | Flag | `I` | Card info |
-| `A` | Add card | `Esc` | Leave review |
-
 <details>
 <summary><b>🔎 Browse search syntax</b></summary>
 
