@@ -283,6 +283,35 @@ class ScreenshotTest {
                     }
             }
         }
+        // The deck store, read from this checkout's catalog/ through a local server; then a deck's details.
+        val server =
+            com.sun.net.httpserver.HttpServer.create(java.net.InetSocketAddress("127.0.0.1", 0), 0).apply {
+                val root = File(System.getProperty("mnemo.repoDir") ?: "..", "catalog")
+                createContext("/") { ex ->
+                    val f = File(root, ex.requestURI.path.removePrefix("/"))
+                    val bytes = if (f.isFile) f.readBytes() else ByteArray(0)
+                    ex.sendResponseHeaders(if (f.isFile) 200 else 404, if (bytes.isEmpty()) -1 else bytes.size.toLong())
+                    if (bytes.isNotEmpty()) ex.responseBody.use { it.write(bytes) } else ex.close()
+                }
+                start()
+            }
+        try {
+            val url = "http://127.0.0.1:${server.address.port}/"
+            render("get-decks-phone", phone.first, phone.second, g) {
+                app.mnemo.ui.decks
+                    .GetDecksDialog(g, {}, {}, baseUrl = url)
+            }
+            render("get-decks-details-phone", phone.first, phone.second, g, tapAt = Offset(80f, 200f)) {
+                app.mnemo.ui.decks
+                    .GetDecksDialog(g, {}, {}, baseUrl = url)
+            }
+            render("get-decks-desktop", desktop.first, desktop.second, g) {
+                app.mnemo.ui.decks
+                    .GetDecksDialog(g, {}, {}, baseUrl = url)
+            }
+        } finally {
+            server.stop(0)
+        }
         // The mode editor sheet, with two decks switched on.
         val modeDecks = runBlocking { g.decks.all() }
         val roots = modeDecks.filter { it.parentId == null }.sortedBy { it.name.lowercase() }

@@ -8,7 +8,12 @@
             "notes": 759,
             "sizeKb": 4155,
             "file": "decks/english.json",
-            "image": "covers/english.png"
+            "image": "covers/english.png",
+            "category": "Languages",
+            "sample": {
+                "front": "reluctant",
+                "back": "not wanting to do something"
+            }
         },
         {
             "id": "english-b2",
@@ -18,7 +23,12 @@
             "notes": 501,
             "sizeKb": 232,
             "file": "decks/english-b2.json",
-            "image": "covers/english-b2.png"
+            "image": "covers/english-b2.png",
+            "category": "Languages",
+            "sample": {
+                "front": "You start a meeting.\n\n*What do you say?*",
+                "back": "**Shall we get started?**\n\nOther ways to say it:\n\n- Right, let's make a start.\n- If everyone's here, let's begin."
+            }
         },
         {
             "id": "german-a0",
@@ -28,7 +38,12 @@
             "notes": 431,
             "sizeKb": 180,
             "file": "decks/german-a0.json",
-            "image": "covers/german-a0.png"
+            "image": "covers/german-a0.png",
+            "category": "Languages",
+            "sample": {
+                "front": "# 📕\n\nWhat is this called in German? (with der / die / das)",
+                "back": "**das Buch**\n\nbook\n\nPlural: *die Bücher*\n\n> Das Buch ist gut.  \n> *The book is good.*"
+            }
         },
         {
             "id": "german-a1",
@@ -38,7 +53,12 @@
             "notes": 148,
             "sizeKb": 64,
             "file": "decks/german-a1.json",
-            "image": "covers/german-a1.png"
+            "image": "covers/german-a1.png",
+            "category": "Languages",
+            "sample": {
+                "front": "**sein** — to be\n\nich …… · du …… · er/sie ……",
+                "back": "ich **bin**\n\ndu **bist**\n\ner/sie **ist**\n\n> Ich bin müde.  \n> *I am tired.*"
+            }
         },
         {
             "id": "ai",
@@ -48,7 +68,12 @@
             "notes": 322,
             "sizeKb": 480,
             "file": "decks/ai.json",
-            "image": "covers/ai.png"
+            "image": "covers/ai.png",
+            "category": "AI & ML",
+            "sample": {
+                "front": "**McCulloch and Pitts' artificial neuron**\n\n*When was it, and why does it matter?*",
+                "back": "**1943**\n\nThe first mathematical model of a neuron: weighted inputs, a threshold, an on/off output. Every artificial neural network descends from it."
+            }
         },
         {
             "id": "ai-engineering",
@@ -58,7 +83,12 @@
             "notes": 193,
             "sizeKb": 243,
             "file": "decks/ai-engineering.json",
-            "image": "covers/ai-engineering.png"
+            "image": "covers/ai-engineering.png",
+            "category": "Books",
+            "sample": {
+                "front": "**Stopping conditions**\n\nHow can you stop generation, and what is the risk of stopping early?",
+                "back": "Long outputs cost more time and money (APIs bill per output token) and can annoy users.\n\nMethods:\n- **Max tokens:** a fixed cap, but it may cut text mid-sentence.\n- **Stop tokens or stop words:** for example, stop at `<EOS>` or a custom string.\n\n**Risk:** stopping too early can break **structured output**. JSON missing its closing brackets won't parse."
+            }
         },
         {
             "id": "polite-english",
@@ -68,7 +98,12 @@
             "notes": 192,
             "sizeKb": 102,
             "file": "decks/polite-english.json",
-            "image": "covers/polite-english.png"
+            "image": "covers/polite-english.png",
+            "category": "Languages",
+            "sample": {
+                "front": "Someone holds the door open for you.\n\n*What do you say?*",
+                "back": "**Thanks so much!**\n\n💼 More formal: Thank you, that's very kind.\n\n*Small favours get a quick, warm thanks. \"Cheers\" is fine with friends in the UK.*"
+            }
         },
         {
             "id": "hands-on-llm",
@@ -78,7 +113,12 @@
             "notes": 218,
             "sizeKb": 178,
             "file": "decks/hands-on-llm.json",
-            "image": "covers/hands-on-llm.png"
+            "image": "covers/hands-on-llm.png",
+            "category": "Books",
+            "sample": {
+                "front": "**Context length**\n\nWhat is the context length (context window) of an LLM?",
+                "back": "The **context length** is the **maximum number of tokens** the model can process at once.\n\nA large window lets you pass whole documents. Because generation is **autoregressive**, every generated token is added to the context, so the context in use **grows** as the model writes."
+            }
         }
     ]
 }

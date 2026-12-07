@@ -36,6 +36,19 @@ data class CatalogEntry(
     val file: String,
     /** Cover picture, path inside `catalog/` (`covers/<id>.png`). */
     val image: String? = null,
+    /** Shelf the store shows it on ("Languages", "AI & ML", "Books"). */
+    val category: String = "",
+    /** One card from the deck, shown before downloading. */
+    val sample: CatalogSample? = null,
+    /** What changed in this version, in plain words ("40 new cards"). */
+    val changes: String = "",
+)
+
+/** A card's two sides as Markdown. */
+@Serializable
+data class CatalogSample(
+    val front: String,
+    val back: String,
 )
 
 /** One downloadable deck: its sub-decks, notes, pictures and topics on the knowledge graph. */

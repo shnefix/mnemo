@@ -2,6 +2,7 @@ package app.mnemo
 
 import app.mnemo.data.catalog.CatalogEntry
 import app.mnemo.data.catalog.CatalogIndex
+import app.mnemo.data.catalog.CatalogSample
 import app.mnemo.data.catalog.DeckCatalog
 import app.mnemo.data.catalog.DeckPack
 import app.mnemo.data.catalog.PackDeck
@@ -139,6 +140,46 @@ class CatalogExportTest {
         )
     }
 
+    /** The store's shelf for a deck: languages, the AI & ML deck, and the rest are books. */
+    private fun categoryOf(id: String): String =
+        when {
+            id.startsWith("english") || id.startsWith("german") || id.startsWith("polite") -> "Languages"
+            id == "ai" -> "AI & ML"
+            else -> "Books"
+        }
+
+    /** A short, picture-free question card, so the store can show what the deck is like. */
+    private fun sampleOf(pack: DeckPack): CatalogSample? {
+        val media = Regex("""!\[|\[sound:""")
+        return pack.notes
+            .asSequence()
+            .filter { it.kind in setOf("basic", "reversed", "type", "vocab") && it.fields.size >= 2 }
+            .map { it.fields.values.toList() }
+            .firstOrNull { (front, back) ->
+                front.isNotBlank() && front.length <= 160 && back.length <= 360 && !media.containsMatchIn(front + back)
+            }?.let { (front, back) -> CatalogSample(front.trim(), back.trim()) }
+    }
+
+    /**
+     * What a new version brings, for the store's "New in vN" line. The same version keeps the line
+     * it was published with; a new one counts the cards the published version did not have.
+     */
+    private fun changesOf(
+        pack: DeckPack,
+        old: CatalogEntry?,
+        oldPack: DeckPack?,
+    ): String {
+        if (old == null || oldPack == null) return ""
+        if (old.version == pack.version) return old.changes
+        val before = oldPack.notes.map { it.fields }.toSet()
+        val added = pack.notes.count { it.fields !in before }
+        return when (added) {
+            0 -> "Cards corrected and improved"
+            1 -> "1 new card"
+            else -> "$added new cards"
+        }
+    }
+
     @Test
     fun catalogIsUpToDateAndInstalls() =
         runBlocking {
@@ -146,11 +187,22 @@ class CatalogExportTest {
             val out = System.getProperty("mnemo.catalogOut")?.let { File(repo, it).canonicalFile }
             val catalog = File(repo, "catalog")
             val entries = mutableListOf<CatalogEntry>()
+            val published =
+                File(catalog, "index.json")
+                    .takeIf { it.exists() }
+                    ?.let { DeckCatalog.json.decodeFromString(CatalogIndex.serializer(), it.readText()) }
+                    ?.decks
+                    ?.associateBy { it.id }
+                    .orEmpty()
             sources.forEach { source ->
                 val pack = build(source)
                 val text = pretty.encodeToString(DeckPack.serializer(), pack) + "\n"
                 val file = "decks/${source.id}.json"
                 val mediaBytes = pack.media.sumOf { File(catalog, it.path).length() }
+                val oldPack =
+                    File(catalog, file)
+                        .takeIf { it.exists() }
+                        ?.let { DeckCatalog.json.decodeFromString(DeckPack.serializer(), it.readText()) }
                 entries +=
                     CatalogEntry(
                         id = source.id,
@@ -161,6 +213,9 @@ class CatalogExportTest {
                         sizeKb = ((text.length + mediaBytes) / 1024).toInt(),
                         file = file,
                         image = "covers/${source.id}.png".takeIf { File(catalog, it).exists() },
+                        category = categoryOf(source.id),
+                        sample = sampleOf(pack),
+                        changes = changesOf(pack, published[source.id], oldPack),
                     )
                 if (out != null) {
                     File(out, file).apply { parentFile.mkdirs() }.writeText(text)
