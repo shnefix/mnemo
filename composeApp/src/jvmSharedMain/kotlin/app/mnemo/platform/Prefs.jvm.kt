@@ -27,6 +27,30 @@ actual fun writeAppFile(
     }
 }
 
+actual fun writePrivateAppFile(
+    name: String,
+    text: String,
+) {
+    val f = File(appDataDir(), name)
+    f.parentFile?.mkdirs()
+    // Create the temporary file owner-only before any text goes in, then swap it in.
+    val tmp = File(f.parentFile, ".${f.name}.tmp")
+    tmp.delete()
+    tmp.createNewFile()
+    tmp.ownerOnly()
+    tmp.writeText(text)
+    java.nio.file.Files
+        .move(tmp.toPath(), f.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+    f.ownerOnly()
+}
+
+private fun File.ownerOnly() {
+    setReadable(false, false)
+    setWritable(false, false)
+    setReadable(true, true)
+    setWritable(true, true)
+}
+
 actual fun listAppFiles(dir: String): List<String> =
     File(appDataDir(), dir)
         .listFiles()

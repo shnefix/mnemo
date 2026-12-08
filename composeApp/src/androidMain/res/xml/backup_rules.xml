@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: everything is backed up except the AI API key (see Ai.KEY_FILE). -->
+<full-backup-content>
+    <exclude domain="file" path="ai-key.txt" />
+    <exclude domain="file" path=".ai-key.txt.tmp" />
+</full-backup-content>

@@ -208,15 +208,25 @@ object ApkgImporter {
 
         // --- media ---
         var mediaCount = 0
+        // A name already used by another deck's different file gets a new name (see MediaNames).
+        val renamedMedia = HashMap<String, String>()
         entries["media"]?.let { mediaBytes ->
             val mapping = parseMediaMapping(mediaBytes, warnings)
             mapping.forEach { (index, name) ->
                 entries[index]?.let {
-                    MediaFiles.write(name, it)
+                    val stored = MediaNames.storeName(name, it)
+                    if (stored != name) renamedMedia[name] = stored
+                    MediaFiles.write(stored, it)
                     mediaCount += 1
                 }
             }
         }
+        val notesToImport =
+            if (renamedMedia.isEmpty()) {
+                notes
+            } else {
+                notes.map { n -> AnkiNote(n.id, n.guid, n.mid, n.fields.map { MediaNames.rewrite(it, renamedMedia) }, n.tags) }
+            }
 
         // --- write into Mnemo ---
         val mnemoTypes = graph.notes.noteTypes().associateBy { it.kind }
@@ -238,7 +248,7 @@ object ApkgImporter {
                 graph.decks.createByPath(prefix + name, DeckSettings())
             }
 
-        for (note in notes) {
+        for (note in notesToImport) {
             if (note.guid in existingGuids) {
                 skipped += 1
                 continue

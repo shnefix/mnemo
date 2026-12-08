@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+: the AI API key (see Ai.KEY_FILE) stays on this device, in cloud backups and
+     in phone-to-phone transfers alike. Everything else is backed up as before. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="ai-key.txt" />
+        <exclude domain="file" path=".ai-key.txt.tmp" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="ai-key.txt" />
+        <exclude domain="file" path=".ai-key.txt.tmp" />
+    </device-transfer>
+</data-extraction-rules>

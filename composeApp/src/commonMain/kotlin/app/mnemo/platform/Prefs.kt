@@ -18,6 +18,12 @@ expect fun listAppFiles(dir: String): List<String>
 
 expect fun deleteAppFile(name: String)
 
+/** [writeAppFile] for secrets: the file is readable and writable by its owner only. */
+expect fun writePrivateAppFile(
+    name: String,
+    text: String,
+)
+
 /** Size in bytes of an app-data file, or 0 when missing. */
 expect fun appFileSize(name: String): Long
 

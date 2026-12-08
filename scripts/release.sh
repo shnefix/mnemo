@@ -8,6 +8,8 @@ notes=""
 for change in "$@"; do notes+="- $change"$'\n'; done
 [ -n "$(git status --porcelain)" ] && { echo "Commit your changes first."; exit 1; }
 code=$(git rev-list --count HEAD)
+# Never publish a build that CI would reject: phones install releases without any other check.
+./gradlew -q ktlintCheck :composeApp:desktopTest || { echo "Lint or tests failed: not publishing."; exit 1; }
 # Signed with this computer's debug key, the same key as `installDebug`, so a release
 # installs over the copies already on the phones. Keep ~/.android/debug.keystore backed up:
 # without it, new versions can't update the installed app.

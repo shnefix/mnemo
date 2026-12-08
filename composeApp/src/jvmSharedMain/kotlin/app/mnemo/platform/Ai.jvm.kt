@@ -17,12 +17,12 @@ import com.anthropic.models.messages.TextBlockParam
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.jsonArray
-import kotlinx.serialization.json.jsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.add
 import kotlinx.serialization.json.addJsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
@@ -78,14 +78,14 @@ private suspend fun claudeCards(
             val image =
                 jpeg?.let { bytes ->
                     ImageBlockParam
-                    .builder()
-                    .source(
-                        Base64ImageSource
-                            .builder()
-                            .data(Base64.getEncoder().encodeToString(bytes))
-                            .mediaType(Base64ImageSource.MediaType.IMAGE_JPEG)
-                            .build(),
-                    ).build()
+                        .builder()
+                        .source(
+                            Base64ImageSource
+                                .builder()
+                                .data(Base64.getEncoder().encodeToString(bytes))
+                                .mediaType(Base64ImageSource.MediaType.IMAGE_JPEG)
+                                .build(),
+                        ).build()
                 }
             val params =
                 MessageCreateParams
@@ -139,8 +139,18 @@ private fun parseCards(text: String): List<SuggestedCard> =
         .orEmpty()
         .mapNotNull { e ->
             val o = e.jsonObject
-            val front = o["front"]?.jsonPrimitive?.content?.trim().orEmpty()
-            val back = o["back"]?.jsonPrimitive?.content?.trim().orEmpty()
+            val front =
+                o["front"]
+                    ?.jsonPrimitive
+                    ?.content
+                    ?.trim()
+                    .orEmpty()
+            val back =
+                o["back"]
+                    ?.jsonPrimitive
+                    ?.content
+                    ?.trim()
+                    .orEmpty()
             if (front.isEmpty() || back.isEmpty()) null else SuggestedCard(front, back)
         }
 
@@ -201,16 +211,19 @@ private suspend fun geminiCards(
             }
         val conn =
             try {
-                (URL("https://generativelanguage.googleapis.com/v1beta/models/$GEMINI_MODEL:generateContent").openConnection() as HttpURLConnection)
-                    .apply {
-                        requestMethod = "POST"
-                        doOutput = true
-                        connectTimeout = 20_000
-                        readTimeout = 120_000
-                        setRequestProperty("Content-Type", "application/json")
-                        setRequestProperty("x-goog-api-key", apiKey)
-                        outputStream.use { it.write(body.toString().toByteArray()) }
-                    }
+                (
+                    URL(
+                        "https://generativelanguage.googleapis.com/v1beta/models/$GEMINI_MODEL:generateContent",
+                    ).openConnection() as HttpURLConnection
+                ).apply {
+                    requestMethod = "POST"
+                    doOutput = true
+                    connectTimeout = 20_000
+                    readTimeout = 120_000
+                    setRequestProperty("Content-Type", "application/json")
+                    setRequestProperty("x-goog-api-key", apiKey)
+                    outputStream.use { it.write(body.toString().toByteArray()) }
+                }
             } catch (e: java.io.IOException) {
                 throw IllegalStateException("No connection to Gemini. Check your internet and try again.", e)
             }
@@ -224,7 +237,11 @@ private suspend fun geminiCards(
             if (code !in 200..299) {
                 when (code) {
                     400, 401, 403 -> {
-                        val msg = conn.errorStream?.bufferedReader()?.use { it.readText() }.orEmpty()
+                        val msg =
+                            conn.errorStream
+                                ?.bufferedReader()
+                                ?.use { it.readText() }
+                                .orEmpty()
                         if (code == 400 && !msg.contains("API_KEY", ignoreCase = true) && !msg.contains("API key", ignoreCase = true)) {
                             error("Gemini couldn't make the cards (error 400). Try again.")
                         }

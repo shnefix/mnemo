@@ -135,15 +135,14 @@ fun AiCards(
                                         }.toList()
                                         .takeLast(8)
                                 Ai.answerQuestions(questions, target.path, examples)
-                            }
-                                .onSuccess {
-                                    if (it.isEmpty()) {
-                                        error = "No answers came back. Try again."
-                                    } else {
-                                        cards.clear()
-                                        cards.addAll(it)
-                                    }
-                                }.onFailure { error = it.message ?: "Something went wrong. Try again." }
+                            }.onSuccess {
+                                if (it.isEmpty()) {
+                                    error = "No answers came back. Try again."
+                                } else {
+                                    cards.clear()
+                                    cards.addAll(it)
+                                }
+                            }.onFailure { error = it.message ?: "Something went wrong. Try again." }
                             working = false
                         }
                     },
@@ -197,7 +196,12 @@ fun AiCards(
                             runCatching {
                                 val basic = graph.notes.noteTypeOf(NoteKind.Basic)
                                 ready.forEach { c ->
-                                    graph.notes.create(target.id, basic, mapOf("Front" to c.front.trim(), "Back" to c.back.trim()), listOf("ai"))
+                                    graph.notes.create(
+                                        target.id,
+                                        basic,
+                                        mapOf("Front" to c.front.trim(), "Back" to c.back.trim()),
+                                        listOf("ai"),
+                                    )
                                 }
                             }.onSuccess {
                                 cards.clear()

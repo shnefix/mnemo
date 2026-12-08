@@ -37,7 +37,11 @@ class ApkgImportTest {
 
     private fun graph(): AppGraph = AppGraph.create(DriverFactory(), null, Clock { now }, fuzz = null).also { runBlocking { it.seed() } }
 
-    private fun buildApkg(): ByteArray {
+    private fun buildApkg(
+        guid: String = "guid",
+        image: String = "dog.png",
+        imageBytes: ByteArray = byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47), // fake png header
+    ): ByteArray {
         val tmp = File.createTempFile("anki-test", ".anki2").apply { delete() }
         DriverManager.getConnection("jdbc:sqlite:${tmp.absolutePath}").use { c ->
             c.createStatement().use { st ->
@@ -61,10 +65,10 @@ class ApkgImportTest {
                     "INSERT INTO col VALUES (1, $crt, 0, 0, 11, 0, 0, 0, '{}', '${models.replace("'", "''")}', '$decks', '{}', '{}')",
                 )
                 st.executeUpdate(
-                    "INSERT INTO notes VALUES (1, 'guid-1', 100, 0, 0, ' noun a1 ', 'der <b>Hund</b>\u001fthe dog<br><img src=\"dog.png\">', 'der Hund', 0, 0, '')",
+                    "INSERT INTO notes VALUES (1, '$guid-1', 100, 0, 0, ' noun a1 ', 'der <b>Hund</b>\u001fthe dog<br><img src=\"$image\">', 'der Hund', 0, 0, '')",
                 )
                 st.executeUpdate(
-                    "INSERT INTO notes VALUES (2, 'guid-2', 200, 0, 0, '', '{{c1::Berlin}} is the capital of {{c2::Germany}}\u001f', 'Berlin', 0, 0, '')",
+                    "INSERT INTO notes VALUES (2, '$guid-2', 200, 0, 0, '', '{{c1::Berlin}} is the capital of {{c2::Germany}}\u001f', 'Berlin', 0, 0, '')",
                 )
                 // review card due in 3 days with a 10-day interval, ease 2500; its reverse is new; cloze cards new
                 st.executeUpdate("INSERT INTO cards VALUES (10, 1, 5, 0, 0, 0, 2, 2, 103, 10, 2500, 4, 1, 0, 0, 0, 0, '')")
@@ -81,10 +85,10 @@ class ApkgImportTest {
             zip.write(tmp.readBytes())
             zip.closeEntry()
             zip.putNextEntry(ZipEntry("media"))
-            zip.write("""{"0":"dog.png"}""".toByteArray())
+            zip.write("""{"0":"$image"}""".toByteArray())
             zip.closeEntry()
             zip.putNextEntry(ZipEntry("0"))
-            zip.write(byteArrayOf(0x89.toByte(), 0x50, 0x4E, 0x47)) // fake png header
+            zip.write(imageBytes)
             zip.closeEntry()
         }
         tmp.delete()
@@ -135,5 +139,36 @@ class ApkgImportTest {
             assertEquals(0, again.notes)
             assertEquals(2, again.skippedNotes)
             assertEquals(4, g.cards.countAll().toInt())
+        }
+
+    @Test
+    fun twoDecksWithTheSameMediaNameKeepTheirOwnPictures() =
+        runBlocking {
+            val g = graph()
+            val name = "shared-paste-1.png"
+            val first = byteArrayOf(1, 2, 3)
+            val second = byteArrayOf(4, 5, 6)
+            ApkgImporter.import(g, buildApkg(guid = "deck-a", image = name, imageBytes = first))
+            ApkgImporter.import(g, buildApkg(guid = "deck-b", image = name, imageBytes = second))
+
+            suspend fun imageOf(guid: String) =
+                g.cards
+                    .allViews()
+                    .first { it.fields["_guid"] == guid && it.noteKind == NoteKind.Reversed }
+                    .fields["Back"]
+                    .orEmpty()
+                    .let { AnkiHtml.images(it).single() }
+
+            val a = imageOf("deck-a-1")
+            val b = imageOf("deck-b-1")
+            assertEquals(name, a)
+            assertTrue(a != b, "the second deck's picture must not reuse the first one's name")
+            assertTrue(first.contentEquals(MediaFiles.read(a)), "first deck's picture was overwritten")
+            assertTrue(second.contentEquals(MediaFiles.read(b)))
+
+            // The same package again finds its own file and adds no third copy.
+            val again = ApkgImporter.import(g, buildApkg(guid = "deck-c", image = name, imageBytes = first))
+            assertEquals(2, again.notes)
+            assertEquals(name, imageOf("deck-c-1"))
         }
 }

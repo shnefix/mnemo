@@ -21,15 +21,58 @@ enum class AiProvider(
 
 /** AI calls, made with the API key the user saved in Settings › AI (Anthropic or Google Gemini). */
 object Ai {
-    private const val KEY = "ai.anthropicKey"
+    /** Where keys used to live: prefs.json, which Android backs up to Google Drive. */
+    private const val LEGACY_PREF = "ai.anthropicKey"
 
-    val apiKey: String? get() = Prefs.get(KEY)?.trim()?.takeIf { it.isNotEmpty() }
+    /**
+     * The key's own file, readable by this user only and left out of Android's cloud backup and
+     * device transfer (`res/xml/backup_rules.xml`, `data_extraction_rules.xml`).
+     */
+    const val KEY_FILE = "ai-key.txt"
+
+    private var cached: String? = null
+    private var loaded = false
+
+    val apiKey: String?
+        @kotlin.jvm.Synchronized get() {
+            if (!loaded) {
+                cached = runCatching { readAppFile(KEY_FILE) }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+                    ?: Prefs
+                        .get(LEGACY_PREF)
+                        ?.trim()
+                        ?.takeIf { it.isNotEmpty() }
+                        ?.also { moveOutOfPrefs(it) }
+                loaded = true
+            }
+            return cached
+        }
 
     val configured: Boolean get() = apiKey != null
 
     val provider: AiProvider? get() = apiKey?.let { AiProvider.of(it) }
 
-    fun saveKey(key: String) = Prefs.set(KEY, key.trim())
+    @kotlin.jvm.Synchronized
+    fun saveKey(key: String) {
+        val k = key.trim()
+        if (k.isEmpty()) deleteAppFile(KEY_FILE) else writePrivateAppFile(KEY_FILE, k)
+        if (Prefs.get(LEGACY_PREF) != null) Prefs.set(LEGACY_PREF, "")
+        cached = k.takeIf { it.isNotEmpty() }
+        loaded = true
+    }
+
+    /** Tests: read the key from disk again on next use. */
+    @kotlin.jvm.Synchronized
+    internal fun forgetCachedKey() {
+        loaded = false
+        cached = null
+    }
+
+    private fun moveOutOfPrefs(key: String) {
+        runCatching {
+            writePrivateAppFile(KEY_FILE, key)
+            Prefs.set(LEGACY_PREF, "")
+        }
+    }
 
     private fun key(): String = apiKey ?: error("Add your API key in Settings › AI first.")
 
@@ -64,7 +107,11 @@ object Ai {
                 append('\n')
                 if (examples.isNotEmpty()) {
                     append("\nCards already in this deck. Match their style, length and language:\n")
-                    examples.forEach { append("- Front: ").append(it.front.take(300)).append("\n  Back: ").append(it.back.take(400)).append('\n') }
+                    examples.forEach {
+                        append(
+                            "- Front: ",
+                        ).append(it.front.take(300)).append("\n  Back: ").append(it.back.take(400)).append('\n')
+                    }
                 }
                 append("\nQuestions (").append(questions.size).append("), one card each, same order:\n")
                 questions.forEachIndexed { i, q -> append(i + 1).append(". ").append(q.trim()).append('\n') }

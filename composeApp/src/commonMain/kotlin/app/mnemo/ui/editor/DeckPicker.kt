@@ -189,7 +189,17 @@ private fun DeckSheet(
                         Column(Modifier.weight(1f)) {
                             Text(
                                 deck.shortName,
-                                style = MaterialTheme.typography.bodyLarge.copy(fontWeight = if (depth == 0) FontWeight.SemiBold else FontWeight.Normal),
+                                style =
+                                    MaterialTheme.typography.bodyLarge.copy(
+                                        fontWeight =
+                                            if (depth ==
+                                                0
+                                            ) {
+                                                FontWeight.SemiBold
+                                            } else {
+                                                FontWeight.Normal
+                                            },
+                                    ),
                                 color = MnemoColors.text,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -200,7 +210,14 @@ private fun DeckSheet(
                                 }
                             }
                         }
-                        if (on) Icon(MnemoIcons.Check, contentDescription = "Selected", tint = MnemoColors.coral, modifier = Modifier.size(18.dp))
+                        if (on) {
+                            Icon(
+                                MnemoIcons.Check,
+                                contentDescription = "Selected",
+                                tint = MnemoColors.coral,
+                                modifier = Modifier.size(18.dp),
+                            )
+                        }
                     }
                 }
                 if (shown.isEmpty()) {
