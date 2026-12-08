@@ -77,6 +77,8 @@ fun NoteEditorScreen(
     var newDeck by remember { mutableStateOf(false) }
     var photoMode by remember { mutableStateOf(false) }
     var photoMessage by remember { mutableStateOf<String?>(null) }
+    // Adding opens in AI mode (type questions, the AI answers); Manual is the classic editor.
+    var aiMode by remember { mutableStateOf(true) }
     // Keep TextFieldValues locally so selection survives recomposition (needed for the cloze helper).
     val fieldValues = remember { mutableMapOf<String, TextFieldValue>() }
 
@@ -117,6 +119,27 @@ fun NoteEditorScreen(
                 onCancel = { photoMode = false },
             )
             return@Column
+        }
+
+        if (state.editingNoteId == null) {
+            Segmented(
+                options = listOf("AI", "Manual"),
+                selected = if (aiMode) 0 else 1,
+                onSelect = { aiMode = it == 0 },
+                modifier = Modifier.fillMaxWidth().widthIn(max = 720.dp),
+            )
+            Spacer(Modifier.height(20.dp))
+            if (aiMode) {
+                AiCards(
+                    graph = graph,
+                    decks = state.decks,
+                    deck = state.deck,
+                    onSelectDeck = vm::selectDeck,
+                    onNewDeck = { newDeck = true },
+                    onAdded = { n, deck -> photoMessage = "$n card${if (n == 1) "" else "s"} added to ${deck.path}" },
+                )
+                return@Column
+            }
         }
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(24.dp)) {

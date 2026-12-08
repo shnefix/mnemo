@@ -367,7 +367,7 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                         }
                     }
                 }
-                row("ai", "AI", "Photo to cards", MnemoIcons.Bulb, MnemoColors.lime, if (aiReady) "Ready" else "Not set up") {
+                row("ai", "AI", "AI cards and photo to cards", MnemoIcons.Bulb, MnemoColors.lime, if (aiReady) "Ready" else "Not set up") {
                     AiKeySection(onChanged = { aiReady = app.mnemo.platform.Ai.configured })
                 }
             }

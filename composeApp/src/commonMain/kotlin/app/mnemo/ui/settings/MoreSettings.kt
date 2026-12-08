@@ -49,19 +49,19 @@ internal fun UpdatesSection() {
     })
 }
 
-/** Settings › AI: the user's own Anthropic API key, used only for Photo to cards. */
+/** Settings › AI: the user's own API key (Anthropic or Google Gemini), used for AI cards and Photo to cards. */
 @Composable
 internal fun AiKeySection(onChanged: () -> Unit) {
     var entered by remember { mutableStateOf("") }
     var saved by remember { mutableStateOf(app.mnemo.platform.Ai.apiKey) }
     Hint(
-        "Photo to cards sends the photo to Claude (Anthropic) with your own API key. " +
-            "Create a key at console.anthropic.com › API keys and paste it here. It stays on this device; " +
-            "everything else in Mnemo works offline without it.",
+        "AI cards (answering your questions) and Photo to cards use your own API key: a Google Gemini key " +
+            "(aistudio.google.com › API keys, starts with AIza) or an Anthropic key (console.anthropic.com, starts with sk-ant). " +
+            "It stays on this device; everything else in Mnemo works offline without it.",
     )
     saved?.let { k ->
         Text(
-            "Saved key: ${k.take(10)}…${k.takeLast(4)}",
+            "Saved key (${app.mnemo.platform.AiProvider.of(k).label}): ${k.take(6)}…${k.takeLast(4)}",
             style = MaterialTheme.typography.bodyMedium,
             color = MnemoColors.text,
         )
@@ -70,7 +70,7 @@ internal fun AiKeySection(onChanged: () -> Unit) {
     MnemoTextField(
         value = entered,
         onValueChange = { entered = it },
-        placeholder = if (saved == null) "sk-ant-…" else "Paste a new key to replace it",
+        placeholder = if (saved == null) "AIza… or sk-ant-…" else "Paste a new key to replace it",
         singleLine = true,
     )
     Spacer(Modifier.height(8.dp))

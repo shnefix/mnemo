@@ -57,7 +57,7 @@ private sealed interface PhotoStep {
 }
 
 /**
- * Photo to cards: take or choose a photo of notes or a page, Claude suggests cards, you tick
+ * Photo to cards: take or choose a photo of notes or a page, the AI suggests cards, you tick
  * the ones to keep and they're added to the chosen deck as Basic cards (tagged `photo`).
  */
 @Composable
@@ -109,7 +109,7 @@ fun PhotoCards(
         when (val s = step) {
             PhotoStep.Pick -> {
                 Text(
-                    "Take a photo of your notes, a textbook page or a vocabulary list. Claude reads it and suggests cards; " +
+                    "Take a photo of your notes, a textbook page or a vocabulary list. the AI reads it and suggests cards; " +
                         "you choose which to keep.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MnemoColors.text2,
@@ -118,14 +118,14 @@ fun PhotoCards(
                 MnemoTextField(
                     value = hint,
                     onValueChange = { hint = it },
-                    label = "Anything Claude should know? (optional)",
+                    label = "Anything the AI should know? (optional)",
                     placeholder = "German words with their English meaning",
                     singleLine = true,
                 )
                 Spacer(Modifier.height(14.dp))
                 if (!Ai.configured) {
                     Text(
-                        "Add your Anthropic API key in Settings › AI to use this.",
+                        "Add your API key in Settings › AI to use this.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MnemoColors.danger,
                     )
