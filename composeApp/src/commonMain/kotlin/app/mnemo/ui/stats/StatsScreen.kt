@@ -587,7 +587,7 @@ private suspend fun loadStats(graph: app.mnemo.di.AppGraph): StatsData {
             PeriodStats(
                 retention = ret.ratio,
                 retentionN = ret.total,
-                reviews = daily.filter { it.dayIndex * DAY_MS >= since }.sumOf { it.count },
+                reviews = daily.filter { it.date >= localDate(since) }.sumOf { it.count },
                 minutes = (graph.reviewLogs.timeSpentSince(since) / 60_000L).toInt(),
             )
         }

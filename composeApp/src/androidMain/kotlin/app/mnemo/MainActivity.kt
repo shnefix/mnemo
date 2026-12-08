@@ -63,8 +63,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onStop() {
         super.onStop()
-        // Push this session's reviews so the other phone sees them.
-        GraphHolder.peek()?.let { g -> lifecycleScope.launch { CloudSync.sync(g) } }
+        // Push this session's reviews so the other phone sees them (on a scope that outlives the activity).
+        GraphHolder.peek()?.let { g -> CloudSync.syncInBackground(g) }
         // Reviews or imports may have changed what is due.
         refreshWidgets()
     }

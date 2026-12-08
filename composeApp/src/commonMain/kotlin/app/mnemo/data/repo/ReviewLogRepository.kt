@@ -9,8 +9,9 @@ import app.mnemo.domain.model.ReviewMode
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
+/** Reviews on one local study day (see [app.mnemo.domain.stats.localDate]). */
 data class DailyReviews(
-    val dayIndex: Long,
+    val date: kotlinx.datetime.LocalDate,
     val count: Int,
     val timeMs: Long,
 )
@@ -116,7 +117,14 @@ class ReviewLogRepository(
 
     suspend fun dailyCounts(since: Long): List<DailyReviews> =
         withContext(Dispatchers.IO) {
-            q.dailyCounts(since).executeAsList().map { DailyReviews(it.day, it.n.toInt(), it.ms ?: 0L) }
+            q
+                .quarterHourCounts(since)
+                .executeAsList()
+                .groupBy {
+                    app.mnemo.domain.stats
+                        .localDate(it.bucket * QUARTER_HOUR_MS)
+                }.map { (date, rows) -> DailyReviews(date, rows.sumOf { it.n }.toInt(), rows.sumOf { it.ms ?: 0L }) }
+                .sortedBy { it.date }
         }
 
     suspend fun retentionByDeckSince(since: Long): Map<Long, Retention> =
@@ -134,3 +142,5 @@ class ReviewLogRepository(
 
     suspend fun timeSpentSince(since: Long): Long = withContext(Dispatchers.IO) { q.timeSpentSince(since).executeAsOne().sum ?: 0L }
 }
+
+private const val QUARTER_HOUR_MS = 15 * 60 * 1000L

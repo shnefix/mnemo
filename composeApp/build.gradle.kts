@@ -136,8 +136,14 @@ kotlin {
     }
 }
 
-/** Commits on the current branch (1 in a shallow CI checkout); the Android version code. */
+/**
+ * The Android version code: `-Pmnemo.versionCode` when given (scripts/release.sh passes one that
+ * is always above the last published release), else the commit count (1 in a shallow CI checkout).
+ */
 val gitCommitCount: Int =
+    providers.gradleProperty("mnemo.versionCode").orNull?.toIntOrNull() ?: commitCount()
+
+fun commitCount(): Int =
     runCatching {
         providers
             .exec { commandLine("git", "rev-list", "--count", "HEAD") }

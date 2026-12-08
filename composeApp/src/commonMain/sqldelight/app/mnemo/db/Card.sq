@@ -207,5 +207,6 @@ SELECT
   (SELECT count(*) || ':' || total(due) || ':' || total(state) || ':' || total(suspended) || ':' || total(coalesce(buried_until, 0)) || ':' || total(reps) || ':' || total(flag) FROM card) AS cards,
   (SELECT count(*) || ':' || coalesce(max(updated_at), 0) || ':' || total(length(fields_json) + length(tags)) FROM note) AS notes,
   (SELECT count(*) || ':' || coalesce(max(reviewed_at), 0) FROM review_log) AS logs,
-  (SELECT count(*) || ':' || coalesce(group_concat(id || name || coalesce(parent_id, '') || settings_json, '|'), '') FROM deck) AS decks,
-  (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_note) AS deleted;
+  (SELECT count(*) || ':' || coalesce(group_concat(id || name || coalesce(parent_id, '') || settings_json || coalesce(uid, ''), '|'), '') FROM deck) AS decks,
+  (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_note) AS deleted,
+  (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_deck) AS deletedDecks;

@@ -3,10 +3,29 @@ CREATE TABLE deck (
     parent_id INTEGER REFERENCES deck(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
     settings_json TEXT NOT NULL DEFAULT '{}',
-    created_at INTEGER NOT NULL
+    created_at INTEGER NOT NULL,
+    uid TEXT,                              -- stable identity across devices (sync); filled by deck_uid
+    updated_at INTEGER NOT NULL DEFAULT 0  -- last rename/settings change (ms); the newer side wins in a sync
 );
 
 CREATE INDEX deck_parent ON deck(parent_id);
+CREATE INDEX deck_uid_idx ON deck(uid);
+
+CREATE TRIGGER deck_uid AFTER INSERT ON deck WHEN new.uid IS NULL
+BEGIN
+    UPDATE deck SET uid = lower(hex(randomblob(16))) WHERE id = new.id;
+END;
+
+-- Tombstones so a sync does not bring deleted decks back (sub-decks deleted by the cascade too).
+CREATE TABLE deleted_deck (
+    uid TEXT NOT NULL PRIMARY KEY,
+    deleted_at INTEGER NOT NULL
+);
+
+CREATE TRIGGER deck_tombstone AFTER DELETE ON deck WHEN old.uid IS NOT NULL
+BEGIN
+    INSERT OR REPLACE INTO deleted_deck(uid, deleted_at) VALUES (old.uid, CAST(strftime('%s', 'now') AS INTEGER) * 1000);
+END;
 
 selectAll:
 SELECT * FROM deck ORDER BY name;
@@ -17,20 +36,47 @@ SELECT * FROM deck WHERE id = ?;
 selectChildren:
 SELECT * FROM deck WHERE parent_id = ? ORDER BY name;
 
+-- A sync can leave two decks with one name (renamed on one phone, created on the other): take the oldest.
 selectByName:
-SELECT * FROM deck WHERE name = ? AND ((parent_id IS NULL AND :parentId IS NULL) OR parent_id = :parentId);
+SELECT * FROM deck WHERE name = ? AND ((parent_id IS NULL AND :parentId IS NULL) OR parent_id = :parentId) ORDER BY id;
+
+selectByUid:
+SELECT * FROM deck WHERE uid = ?;
 
 insert:
-INSERT INTO deck(parent_id, name, settings_json, created_at) VALUES (?, ?, ?, ?);
+INSERT INTO deck(parent_id, name, settings_json, created_at, updated_at) VALUES (:parentId, :name, :settingsJson, :createdAt, :createdAt);
+
+insertSynced:
+INSERT INTO deck(parent_id, name, settings_json, created_at, uid, updated_at) VALUES (?, ?, ?, ?, ?, ?);
 
 lastInsertId:
 SELECT last_insert_rowid();
 
 rename:
-UPDATE deck SET name = ? WHERE id = ?;
+UPDATE deck SET name = ?, updated_at = ? WHERE id = ?;
 
 updateSettings:
-UPDATE deck SET settings_json = ? WHERE id = ?;
+UPDATE deck SET settings_json = ?, updated_at = ? WHERE id = ?;
+
+-- A sync taking the other device's newer name, place and settings.
+applySynced:
+UPDATE deck SET parent_id = ?, name = ?, settings_json = ?, updated_at = ? WHERE id = ?;
+
+-- A sync adopting the other device's identity for a deck both sides already had.
+setUid:
+UPDATE deck SET uid = ? WHERE id = ?;
+
+allTombstones:
+SELECT * FROM deleted_deck;
+
+addTombstone:
+INSERT OR REPLACE INTO deleted_deck(uid, deleted_at) VALUES (?, ?);
+
+removeTombstone:
+DELETE FROM deleted_deck WHERE uid = ?;
+
+pruneTombstones:
+DELETE FROM deleted_deck WHERE deleted_at < ?;
 
 delete:
 DELETE FROM deck WHERE id = ?;

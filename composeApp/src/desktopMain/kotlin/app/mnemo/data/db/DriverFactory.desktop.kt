@@ -27,11 +27,21 @@ actual class DriverFactory {
                     0,
                 ).value
         val target = MnemoDatabase.Schema.version
-        if (current == 0L) {
-            MnemoDatabase.Schema.create(driver)
-        } else if (current < target) {
-            MnemoDatabase.Schema.migrate(driver, current, target)
+        // A database written by a newer Mnemo: opening it would stamp it with this older version,
+        // and the next upgrade would replay migrations onto tables that already have the change.
+        check(current <= target) {
+            "This collection was saved by a newer version of Mnemo (database v$current, this app reads up to v$target). " +
+                "Update Mnemo to open it."
         }
-        driver.execute(null, "PRAGMA user_version = $target;", 0)
+        if (current == target) return
+        // All or nothing: a crash half way must not leave a half-migrated file behind.
+        object : app.cash.sqldelight.TransacterImpl(driver) {}.transaction {
+            if (current == 0L) {
+                MnemoDatabase.Schema.create(driver)
+            } else {
+                MnemoDatabase.Schema.migrate(driver, current, target)
+            }
+            driver.execute(null, "PRAGMA user_version = $target;", 0)
+        }
     }
 }

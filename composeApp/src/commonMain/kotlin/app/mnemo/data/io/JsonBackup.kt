@@ -34,6 +34,7 @@ object JsonBackup {
         val cardConcepts: List<BCardConcept>,
         val conceptEdges: List<BEdge>,
         val deletedNotes: List<BTombstone> = emptyList(),
+        val deletedDecks: List<BTombstone> = emptyList(),
     )
 
     @Serializable data class BTombstone(
@@ -47,6 +48,8 @@ object JsonBackup {
         val name: String,
         val settings: DeckSettings,
         val createdAt: Long,
+        val uid: String? = null,
+        val updatedAt: Long = 0,
     )
 
     @Serializable data class BNoteType(
@@ -159,6 +162,7 @@ object JsonBackup {
                     cardConcepts = emptyList(),
                     conceptEdges = emptyList(),
                     deletedNotes = emptyList(),
+                    deletedDecks = emptyList(),
                 ),
             )
         }
@@ -184,7 +188,16 @@ object JsonBackup {
         // Deletion records use the wall clock; stay after them even if the app clock lags.
         val now = maxOf(graph.clock.now(), SystemClock.now()) + 1
         val notes = backup.notes.map { if (it.uid != null && it.uid in here) it else it.copy(updatedAt = now) }
-        return merge(graph, json.encodeToString(backup.copy(notes = notes)))
+        // The same for decks: one deleted here comes back instead of staying deleted by its record.
+        val decksHere =
+            withContext(Dispatchers.IO) {
+                graph.db.deckQueries
+                    .selectAll()
+                    .executeAsList()
+                    .mapNotNullTo(HashSet()) { it.uid }
+            }
+        val decks = backup.decks.map { if (it.uid != null && it.uid in decksHere) it else it.copy(updatedAt = now) }
+        return merge(graph, json.encodeToString(backup.copy(notes = notes, decks = decks)))
     }
 
     private fun snapshot(graph: AppGraph): Backup {
@@ -201,6 +214,8 @@ object JsonBackup {
                             json.decodeFromString<DeckSettings>(it.settings_json)
                         }.getOrDefault(DeckSettings()),
                         it.created_at,
+                        it.uid,
+                        it.updated_at,
                     )
                 },
             noteTypes =
@@ -290,6 +305,11 @@ object JsonBackup {
                     .allTombstones()
                     .executeAsList()
                     .map { BTombstone(it.uid, it.deleted_at) },
+            deletedDecks =
+                db.deckQueries
+                    .allTombstones()
+                    .executeAsList()
+                    .map { BTombstone(it.uid, it.deleted_at) },
         )
     }
 
@@ -309,6 +329,122 @@ object JsonBackup {
         graph: AppGraph,
         text: String,
     ): Int = restoreOrMerge(graph, text, merge = true)
+
+    /**
+     * The deck part of [restoreOrMerge]; returns backup deck id → local deck id. Decks deleted
+     * on one side stay deleted unless the other side changed them (or their cards) since; for a
+     * deck both sides have, the side changed last wins for name, place and settings.
+     */
+    private fun mergeDecks(
+        db: app.mnemo.db.MnemoDatabase,
+        backup: Backup,
+        merge: Boolean,
+    ): Map<Long, Long> {
+        val q = db.deckQueries
+        val tombstones = HashMap<String, Long>()
+        q.allTombstones().executeAsList().forEach { tombstones[it.uid] = it.deleted_at }
+
+        if (merge) {
+            val local = q.selectAll().executeAsList()
+            val localByParent = local.groupBy { it.parent_id }
+            val newestNote = HashMap<Long, Long>()
+            db.noteQueries.selectAll().executeAsList().forEach { n ->
+                newestNote[n.deck_id] = maxOf(newestNote[n.deck_id] ?: 0, n.updated_at)
+            }
+
+            fun subtree(id: Long): List<app.mnemo.db.Deck> =
+                local.filter { it.id == id } + localByParent[id].orEmpty().flatMap { subtree(it.id) }
+            backup.deletedDecks.forEach { t ->
+                val here = local.firstOrNull { it.uid == t.uid }
+                if (here == null) {
+                    q.addTombstone(t.uid, maxOf(t.deletedAt, tombstones[t.uid] ?: 0))
+                } else {
+                    // Kept when anything in it (a sub-deck, a note) changed here after the deletion.
+                    val tree = subtree(here.id)
+                    val changedSince =
+                        tree.any { it.updated_at > t.deletedAt || (newestNote[it.id] ?: 0) > t.deletedAt }
+                    if (!changedSince && q.selectById(here.id).executeAsOneOrNull() != null) q.delete(here.id)
+                }
+                tombstones[t.uid] = maxOf(t.deletedAt, tombstones[t.uid] ?: 0)
+            }
+        }
+
+        // A deck deleted here comes back only if the other side changed it, a sub-deck or a note in it since.
+        val backupByParent = backup.decks.groupBy { it.parentId }
+        val backupNewestNote = HashMap<Long, Long>()
+        backup.notes.forEach { n -> backupNewestNote[n.deckId] = maxOf(backupNewestNote[n.deckId] ?: 0, n.updatedAt) }
+
+        fun changedAfter(
+            d: BDeck,
+            time: Long,
+        ): Boolean =
+            d.updatedAt > time ||
+                (backupNewestNote[d.id] ?: 0) > time ||
+                backupByParent[d.id].orEmpty().any { changedAfter(it, time) }
+
+        fun isAncestorOrSelf(
+            ancestor: Long,
+            id: Long?,
+        ): Boolean {
+            var cur = id
+            var guard = 0
+            while (cur != null && guard++ < 1000) {
+                if (cur == ancestor) return true
+                cur = q.selectById(cur).executeAsOneOrNull()?.parent_id
+            }
+            return false
+        }
+
+        val deckMap = HashMap<Long, Long>()
+        val claimed = HashSet<Long>()
+        var pending = backup.decks
+        var guard = 0
+        while (pending.isNotEmpty() && guard++ < 50) {
+            val next = mutableListOf<BDeck>()
+            pending.forEach { d ->
+                val parentNew = d.parentId?.let { deckMap[it] }
+                if (d.parentId != null && parentNew == null) {
+                    // Parent not placed yet (or deleted here: then the sub-deck stays out too).
+                    next += d
+                    return@forEach
+                }
+                val gone = d.uid?.let { tombstones[it] }
+                val byUid = d.uid?.let { q.selectByUid(it).executeAsList().firstOrNull() }
+                if (byUid == null && gone != null && merge && !changedAfter(d, gone)) return@forEach
+                val match =
+                    byUid?.takeIf { it.id !in claimed }
+                        ?: q.selectByName(d.name, parentNew).executeAsList().firstOrNull {
+                            it.id !in claimed && (byUid == null)
+                        }
+                val settingsJson = json.encodeToString(d.settings)
+                val id =
+                    if (match == null) {
+                        if (d.uid != null && q.selectByUid(d.uid).executeAsList().isEmpty()) {
+                            q.insertSynced(parentNew, d.name, settingsJson, d.createdAt, d.uid, maxOf(d.updatedAt, d.createdAt))
+                            q.removeTombstone(d.uid)
+                        } else {
+                            q.insert(parentNew, d.name, settingsJson, d.createdAt)
+                        }
+                        q.lastInsertId().executeAsOne()
+                    } else {
+                        if (d.uid != null && match.uid != d.uid) {
+                            // Same deck made on both sides before uids: keep one identity (the lower).
+                            val keep = listOfNotNull(match.uid, d.uid).min()
+                            if (keep != match.uid) q.setUid(keep, match.id)
+                        }
+                        if (d.updatedAt > match.updated_at) {
+                            val parent = if (parentNew != null && isAncestorOrSelf(match.id, parentNew)) match.parent_id else parentNew
+                            q.applySynced(parent, d.name, settingsJson, d.updatedAt, match.id)
+                        }
+                        match.id
+                    }
+                claimed += id
+                deckMap[d.id] = id
+            }
+            pending = next
+        }
+        return deckMap
+    }
 
     private suspend fun restoreOrMerge(
         graph: AppGraph,
@@ -352,27 +488,9 @@ object JsonBackup {
                             match.id
                         }
                 }
-                // Decks: parents first (by order in backup, then re-pass until all resolved).
-                val deckMap = HashMap<Long, Long>()
-                var pending = backup.decks
-                var guard = 0
-                while (pending.isNotEmpty() && guard++ < 50) {
-                    val next = mutableListOf<BDeck>()
-                    pending.forEach { d ->
-                        val parentNew = d.parentId?.let { deckMap[it] }
-                        if (d.parentId != null && parentNew == null) {
-                            next += d
-                        } else {
-                            val existing = db.deckQueries.selectByName(d.name, parentNew).executeAsOneOrNull()
-                            deckMap[d.id] =
-                                existing?.id ?: run {
-                                    db.deckQueries.insert(parentNew, d.name, json.encodeToString(d.settings), d.createdAt)
-                                    db.deckQueries.lastInsertId().executeAsOne()
-                                }
-                        }
-                    }
-                    pending = next
-                }
+                // Decks: deletions from the other device first, then each deck matched by uid (by
+                // name under the same parent for backups from before deck uids), parents first.
+                val deckMap = mergeDecks(db, backup, merge)
                 val noteMap = HashMap<Long, Long>()
                 val mergedNotes = HashSet<Long>()
                 val localNotes = if (merge) db.noteQueries.selectAll().executeAsList() else emptyList()

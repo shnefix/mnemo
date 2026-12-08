@@ -6,12 +6,14 @@ import app.mnemo.domain.stats.localDate
 import app.mnemo.platform.Cloud
 import app.mnemo.platform.Prefs
 import app.mnemo.platform.logged
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.number
 
@@ -64,41 +66,73 @@ object CloudSync {
             _status.value = Status.Off
             return 0
         }
-        if (mutex.isLocked) return 0
-        return mutex.withLock {
-            _status.value = Status.Syncing
-            runCatching {
-                val last = Prefs.get(LAST_HASH)
-                var changed = 0
-                val remote = Cloud.remoteHash()
-                // Nothing new in the cloud and nothing changed here since the last sync: skip the
-                // export, hash and upload (most opens and closes of the app).
-                val unchanged = remote != null && remote == last && fingerprint(graph) == Prefs.get(LAST_FINGERPRINT)
-                if (!unchanged) {
-                    if (remote != null && remote != last) {
-                        Cloud.downloadSnapshot()?.let { (json, _) -> changed = JsonBackup.merge(graph, json) }
-                    }
-                    val local = JsonBackup.export(graph)
-                    val hash = contentHash(local)
-                    if (hash != remote) Cloud.uploadSnapshot(local, hash)
-                    Prefs.set(LAST_HASH, hash)
-                    Prefs.set(LAST_FINGERPRINT, fingerprint(graph))
-                    keepDailyCopy(graph, local)
-                } else {
-                    keepDailyCopy(graph, null)
-                }
-                changed
-            }.logged("Cloud sync").fold(
-                onSuccess = {
-                    _status.value = Status.Done(graph.clock.now(), it)
-                    it
-                },
-                onFailure = {
-                    _status.value = Status.Failed(it.message ?: it::class.simpleName.orEmpty())
-                    0
-                },
-            )
+        // Asked again while a sync runs (leaving the app right after opening it): don't drop the
+        // request, or this session's reviews would wait for the next launch. The running sync
+        // goes round once more instead.
+        if (!mutex.tryLock()) {
+            again = true
+            return 0
         }
+        try {
+            var total = 0
+            var rounds = 0
+            do {
+                again = false
+                total += syncOnce(graph)
+            } while (again && ++rounds < 3)
+            return total
+        } finally {
+            mutex.unlock()
+        }
+    }
+
+    /** Set when a sync was asked for while one was running; see [syncOffMain]. */
+    @kotlin.concurrent.Volatile
+    private var again = false
+
+    private val background = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /**
+     * [sync] on a scope that outlives the screen: for leaving the app, where the activity's own
+     * scope can be cancelled before the upload finishes.
+     */
+    fun syncInBackground(graph: AppGraph) {
+        background.launch { sync(graph) }
+    }
+
+    private suspend fun syncOnce(graph: AppGraph): Int {
+        _status.value = Status.Syncing
+        return runCatching {
+            val last = Prefs.get(LAST_HASH)
+            var changed = 0
+            val remote = Cloud.remoteHash()
+            // Nothing new in the cloud and nothing changed here since the last sync: skip the
+            // export, hash and upload (most opens and closes of the app).
+            val unchanged = remote != null && remote == last && fingerprint(graph) == Prefs.get(LAST_FINGERPRINT)
+            if (!unchanged) {
+                if (remote != null && remote != last) {
+                    Cloud.downloadSnapshot()?.let { (json, _) -> changed = JsonBackup.merge(graph, json) }
+                }
+                val local = JsonBackup.export(graph)
+                val hash = contentHash(local)
+                if (hash != remote) Cloud.uploadSnapshot(local, hash)
+                Prefs.set(LAST_HASH, hash)
+                Prefs.set(LAST_FINGERPRINT, fingerprint(graph))
+                keepDailyCopy(graph, local)
+            } else {
+                keepDailyCopy(graph, null)
+            }
+            changed
+        }.logged("Cloud sync").fold(
+            onSuccess = {
+                _status.value = Status.Done(graph.clock.now(), it)
+                it
+            },
+            onFailure = {
+                _status.value = Status.Failed(it.message ?: it::class.simpleName.orEmpty())
+                0
+            },
+        )
     }
 
     internal suspend fun fingerprint(graph: AppGraph): String =

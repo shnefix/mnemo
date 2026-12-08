@@ -1,7 +1,6 @@
 package app.mnemo.domain.stats
 
 import app.mnemo.data.repo.DailyReviews
-import app.mnemo.domain.model.DAY_MS
 import app.mnemo.platform.Prefs
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -98,4 +97,4 @@ fun LocalDate.plusDays(n: Int): LocalDate = LocalDate.fromEpochDays(this.toEpoch
 
 /** Review counts keyed by local date, from the raw UTC day buckets plus their timestamps. */
 fun reviewsByLocalDate(daily: List<DailyReviews>): Map<LocalDate, Int> =
-    daily.groupBy { localDate(it.dayIndex * DAY_MS + DAY_MS / 2) }.mapValues { (_, v) -> v.sumOf { it.count } }
+    daily.groupBy { it.date }.mapValues { (_, v) -> v.sumOf { it.count } }

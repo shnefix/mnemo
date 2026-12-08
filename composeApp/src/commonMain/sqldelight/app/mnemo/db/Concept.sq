@@ -10,6 +10,8 @@ CREATE TABLE card_concept (
     PRIMARY KEY (card_id, concept_id)
 );
 
+CREATE INDEX card_concept_concept ON card_concept(concept_id);
+
 CREATE TABLE concept_edge (
     from_id INTEGER NOT NULL REFERENCES concept(id) ON DELETE CASCADE,
     to_id INTEGER NOT NULL REFERENCES concept(id) ON DELETE CASCADE,

@@ -47,11 +47,13 @@ SELECT count(*) FROM review_log;
 byCard:
 SELECT * FROM review_log WHERE card_id = ? ORDER BY reviewed_at;
 
--- Daily counts for the heatmap: day index = reviewed_at / 86400000 (UTC day).
-dailyCounts:
-SELECT (reviewed_at / 86400000) AS day, count(*) AS n, sum(response_ms) AS ms
+-- Counts per quarter hour (bucket = reviewed_at / 900000). Every time zone's offset is a whole
+-- number of quarter hours, so each bucket falls inside one local study day; the repository
+-- groups them by that day (grouping by UTC day put evening reviews on the wrong date).
+quarterHourCounts:
+SELECT (reviewed_at / 900000) AS bucket, count(*) AS n, sum(response_ms) AS ms
 FROM review_log WHERE reviewed_at >= ?
-GROUP BY day ORDER BY day;
+GROUP BY bucket ORDER BY bucket;
 
 -- Retention: review-state answers only (state_before = 2), correct = rating > 1.
 retentionSince:

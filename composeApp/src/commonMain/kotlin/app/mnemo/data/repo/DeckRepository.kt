@@ -62,7 +62,7 @@ class DeckRepository(
             var id = -1L
             db.transaction {
                 for (segment in path.split("::").map { it.trim() }.filter { it.isNotEmpty() }) {
-                    val existing = q.selectByName(segment, parent).executeAsOneOrNull()
+                    val existing = q.selectByName(segment, parent).executeAsList().firstOrNull()
                     id =
                         if (existing != null) {
                             existing.id
@@ -79,14 +79,18 @@ class DeckRepository(
     suspend fun rename(
         id: Long,
         name: String,
-    ) = withContext(Dispatchers.IO) { q.rename(name, id) }
+    ) = withContext(Dispatchers.IO) { q.rename(name, clock.now(), id) }
 
     suspend fun updateSettings(
         id: Long,
         settings: DeckSettings,
-    ) = withContext(Dispatchers.IO) { q.updateSettings(json.encodeToString(settings), id) }
+    ) = withContext(Dispatchers.IO) { q.updateSettings(json.encodeToString(settings), clock.now(), id) }
 
     suspend fun delete(id: Long) = withContext(Dispatchers.IO) { q.delete(id) }
+
+    /** Forgets deck deletions older than [maxAgeMs] (the same window as note deletions). */
+    suspend fun pruneTombstones(maxAgeMs: Long = TOMBSTONE_MAX_AGE_MS): Long =
+        withContext(Dispatchers.IO) { q.pruneTombstones(clock.now() - maxAgeMs).value }
 
     suspend fun count(): Long = withContext(Dispatchers.IO) { q.count().executeAsOne() }
 

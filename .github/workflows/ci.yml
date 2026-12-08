@@ -36,11 +36,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
-        with:
-          # The action's default list includes the removed `tools` package, which makes
-          # sdkmanager fail before anything builds. Ask only for what the build needs.
-          packages: "platform-tools platforms;android-37 build-tools;36.0.0"
+      # The runner image ships an Android SDK with its licenses accepted (ANDROID_HOME is set);
+      # Gradle fetches any missing platform or build-tools itself. android-actions/setup-android
+      # failed in its own `sdkmanager --licenses` step on every run, before the build started.
+      - name: Android SDK
+        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
       - uses: gradle/actions/setup-gradle@v4
       - name: Release APK
         run: ./gradlew :composeApp:assembleRelease --no-daemon

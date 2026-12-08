@@ -4,6 +4,7 @@ import app.mnemo.data.db.DriverFactory
 import app.mnemo.data.io.JsonBackup
 import app.mnemo.di.AppGraph
 import app.mnemo.domain.model.CardTemplate
+import app.mnemo.domain.model.DeckSettings
 import app.mnemo.domain.model.NoteKind
 import app.mnemo.domain.model.NoteType
 import app.mnemo.platform.Clock
@@ -212,6 +213,170 @@ class SyncMergeTest {
             assertEquals(0, JsonBackup.merge(b, JsonBackup.export(a)))
             assertEquals(0, JsonBackup.merge(a, JsonBackup.export(b)))
             assertEquals(1, a.notes.noteTypes().count { it.kind == NoteKind.Custom })
+        }
+
+    private suspend fun AppGraph.deckPaths() = decks.all().map { it.path }
+
+    @Test
+    fun deckSettingsChangedOnOnePhoneReachTheOther() =
+        runBlocking {
+            val clock = TestClock(1_750_000_000_000L)
+            val a = graph(clock)
+            val b = graph(clock)
+            val deck = a.decks.createByPath("Limits")
+            JsonBackup.merge(b, JsonBackup.export(a))
+
+            clock.time += 60_000
+            a.decks.updateSettings(deck, DeckSettings(newPerDay = 7))
+            JsonBackup.merge(b, JsonBackup.export(a))
+            assertEquals(
+                7,
+                b.decks
+                    .all()
+                    .single { it.path == "Limits" }
+                    .settings.newPerDay,
+            )
+
+            // B's stale copy does not undo it on A.
+            JsonBackup.merge(a, JsonBackup.export(b))
+            assertEquals(
+                7,
+                a.decks
+                    .byId(deck)!!
+                    .settings.newPerDay,
+            )
+        }
+
+    @Test
+    fun aRenamedDeckDoesNotComeBackUnderItsOldName() =
+        runBlocking {
+            val clock = TestClock(1_750_000_000_000L)
+            val a = graph(clock)
+            val b = graph(clock)
+            val deck = a.decks.createByPath("Old::Child")
+            val parent =
+                a.decks
+                    .all()
+                    .single { it.path == "Old" }
+                    .id
+            val basic = a.notes.noteTypeOf(NoteKind.Basic)
+            a.notes.create(deck, basic, mapOf("Front" to "q", "Back" to "a"), emptyList())
+            JsonBackup.merge(b, JsonBackup.export(a))
+
+            clock.time += 60_000
+            a.decks.rename(parent, "New")
+            // A pulls B's copy (still "Old") before B has seen the rename: no ghost "Old" deck.
+            JsonBackup.merge(a, JsonBackup.export(b))
+            assertEquals(listOf("New", "New::Child"), a.deckPaths().filter { it.startsWith("Old") || it.startsWith("New") })
+            JsonBackup.merge(b, JsonBackup.export(a))
+            assertEquals(listOf("New", "New::Child"), b.deckPaths().filter { it.startsWith("Old") || it.startsWith("New") })
+            assertEquals(
+                1L,
+                b.notes.countByDeck(
+                    b.decks
+                        .all()
+                        .single { it.path == "New::Child" }
+                        .id,
+                ),
+            )
+        }
+
+    @Test
+    fun aDeletedDeckStaysDeletedOnBothPhones() =
+        runBlocking {
+            val clock = TestClock(1_750_000_000_000L)
+            val a = graph(clock)
+            val b = graph(clock)
+            val deck = a.decks.createByPath("Gone::Sub")
+            val basic = a.notes.noteTypeOf(NoteKind.Basic)
+            a.notes.create(deck, basic, mapOf("Front" to "q", "Back" to "a"), emptyList())
+            JsonBackup.merge(b, JsonBackup.export(a))
+            val notesB = b.notes.countAll()
+
+            a.decks.delete(
+                a.decks
+                    .all()
+                    .single { it.path == "Gone" }
+                    .id,
+            )
+            JsonBackup.merge(a, JsonBackup.export(b))
+            assertEquals(emptyList(), a.deckPaths().filter { it.startsWith("Gone") })
+
+            JsonBackup.merge(b, JsonBackup.export(a))
+            assertEquals(emptyList(), b.deckPaths().filter { it.startsWith("Gone") })
+            assertEquals(notesB - 1, b.notes.countAll())
+        }
+
+    @Test
+    fun aDeckDeletedOnOnePhoneButAddedToOnTheOtherIsKept() =
+        runBlocking {
+            val clock = TestClock(1_750_000_000_000L)
+            val a = graph(clock)
+            val b = graph(clock)
+            a.decks.createByPath("Busy")
+            JsonBackup.merge(b, JsonBackup.export(a))
+
+            a.decks.delete(
+                a.decks
+                    .all()
+                    .single { it.path == "Busy" }
+                    .id,
+            )
+            // B adds a card after the deletion (deletion records use the wall clock).
+            clock.time = System.currentTimeMillis() + 60_000
+            val busyB =
+                b.decks
+                    .all()
+                    .single { it.path == "Busy" }
+                    .id
+            b.notes.create(busyB, b.notes.noteTypeOf(NoteKind.Basic), mapOf("Front" to "new", "Back" to "card"), emptyList())
+
+            JsonBackup.merge(b, JsonBackup.export(a))
+            assertEquals(listOf("Busy"), b.deckPaths().filter { it == "Busy" })
+            JsonBackup.merge(a, JsonBackup.export(b))
+            val busyA =
+                a.decks
+                    .all()
+                    .single { it.path == "Busy" }
+                    .id
+            assertEquals(1L, a.notes.countByDeck(busyA))
+        }
+
+    @Test
+    fun theSameDeckMadeOnBothPhonesBeforeUidsConverges() =
+        runBlocking {
+            val clock = TestClock(1_750_000_000_000L)
+            val a = graph(clock)
+            val b = graph(clock)
+            a.decks.createByPath("Shared")
+            b.decks.createByPath("Shared")
+            JsonBackup.merge(b, JsonBackup.export(a))
+            JsonBackup.merge(a, JsonBackup.export(b))
+            val uidA =
+                a.db.deckQueries
+                    .selectAll()
+                    .executeAsList()
+                    .single { it.name == "Shared" }
+                    .uid
+            val uidB =
+                b.db.deckQueries
+                    .selectAll()
+                    .executeAsList()
+                    .single { it.name == "Shared" }
+                    .uid
+            assertEquals(uidA, uidB)
+
+            // From then on a rename travels by identity.
+            clock.time += 60_000
+            a.decks.rename(
+                a.decks
+                    .all()
+                    .single { it.path == "Shared" }
+                    .id,
+                "Shared (renamed)",
+            )
+            JsonBackup.merge(b, JsonBackup.export(a))
+            assertEquals(listOf("Shared (renamed)"), b.deckPaths().filter { it.startsWith("Shared") })
         }
 }
 

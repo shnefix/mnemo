@@ -187,12 +187,7 @@ class TodayViewModel(
                 val reviewedToday = byDate[today] ?: 0
                 val minutesToday =
                     (
-                        daily
-                            .filter {
-                                localDate(
-                                    it.dayIndex * DAY_MS + DAY_MS / 2,
-                                ) == today
-                            }.sumOf { it.timeMs } / 60_000L
+                        daily.filter { it.date == today }.sumOf { it.timeMs } / 60_000L
                     ).toInt()
                 val forecast = graph.cards.forecast(allIds, now, 30)
                 val weakest = conceptMastery(now).sortedBy { it.mastery }.take(3)
