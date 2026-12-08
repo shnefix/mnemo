@@ -156,18 +156,7 @@ fun NoteEditorScreen(
                     Spacer(Modifier.height(16.dp))
                 }
 
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Bottom) {
-                    MnemoSelect(
-                        label = "Deck",
-                        options = state.decks,
-                        selected = state.deck,
-                        display = { it.path },
-                        onSelect = vm::selectDeck,
-                        modifier = Modifier.weight(1f),
-                        placeholder = "Create a deck first",
-                    )
-                    MnemoButton("New deck", onClick = { newDeck = true })
-                }
+                DeckPicker(decks = state.decks, selected = state.deck, onSelect = vm::selectDeck, onNewDeck = { newDeck = true })
                 Spacer(Modifier.height(16.dp))
 
                 val occlusion = state.noteType?.kind == NoteKind.Occlusion

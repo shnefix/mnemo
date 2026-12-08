@@ -39,7 +39,6 @@ import app.mnemo.platform.rememberPhotoPicker
 import app.mnemo.platform.shrinkPhoto
 import app.mnemo.ui.components.MnemoButton
 import app.mnemo.ui.components.MnemoIcons
-import app.mnemo.ui.components.MnemoSelect
 import app.mnemo.ui.components.MnemoTextField
 import app.mnemo.ui.theme.MnemoColors
 import kotlinx.coroutines.Dispatchers
@@ -176,13 +175,7 @@ fun PhotoCards(
                     color = MnemoColors.text2,
                 )
                 Spacer(Modifier.height(12.dp))
-                MnemoSelect(
-                    label = "Add to deck",
-                    options = decks,
-                    selected = deck,
-                    display = { it.path },
-                    onSelect = { deck = it },
-                )
+                DeckPicker(decks = decks, selected = deck, onSelect = { deck = it }, onNewDeck = null, label = "Add to deck")
                 Spacer(Modifier.height(12.dp))
                 s.cards.forEachIndexed { i, card ->
                     val on = i in keep

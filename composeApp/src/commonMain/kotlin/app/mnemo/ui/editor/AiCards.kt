@@ -34,7 +34,6 @@ import app.mnemo.platform.SuggestedCard
 import app.mnemo.ui.components.IconActionButton
 import app.mnemo.ui.components.MnemoButton
 import app.mnemo.ui.components.MnemoIcons
-import app.mnemo.ui.components.MnemoSelect
 import app.mnemo.ui.components.MnemoTextField
 import app.mnemo.ui.components.Panel
 import app.mnemo.ui.theme.MnemoColors
@@ -66,18 +65,7 @@ fun AiCards(
     val questions = text.lines().map { it.trim() }.filter { it.isNotEmpty() }
 
     Column(Modifier.fillMaxWidth().widthIn(max = 720.dp)) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Bottom) {
-            MnemoSelect(
-                label = "Deck",
-                options = decks,
-                selected = deck,
-                display = { it.path },
-                onSelect = onSelectDeck,
-                modifier = Modifier.weight(1f),
-                placeholder = "Create a deck first",
-            )
-            MnemoButton("New deck", onClick = onNewDeck)
-        }
+        DeckPicker(decks = decks, selected = deck, onSelect = onSelectDeck, onNewDeck = onNewDeck)
         Spacer(Modifier.height(16.dp))
 
         if (cards.isEmpty()) {

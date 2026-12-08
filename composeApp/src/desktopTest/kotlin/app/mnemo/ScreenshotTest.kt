@@ -264,6 +264,7 @@ class ScreenshotTest {
             g,
         ) { Shell(NavSection.Decks) { DeckScreen(bio, {}, { _, _ -> }, {}, {}, {}, {}) } }
         render("editor-photo-phone", phone.first, phone.second, g, tapAt = Offset(296f, 42f)) { NoteEditorScreen(null, null, {}) }
+        render("editor-decks-phone", phone.first, phone.second, g, tapAt = Offset(195f, 200f)) { NoteEditorScreen(null, null, {}) }
         val recap =
             runBlocking {
                 val today =
