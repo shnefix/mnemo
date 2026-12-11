@@ -128,14 +128,20 @@ class Scheduler(
             }
 
             CardState.Review -> {
-                val s = stability!!
-                val d = difficulty!!
-                val r = fsrs.retrievability(elapsedDays, s)
+                val s = stability ?: missingStability(card)
+                val d = difficulty ?: fsrs.initialDifficulty(Rating.Good)
+                // Answered again the same day (custom study, an early review): py-fsrs uses the
+                // short-term formula here as in (re)learning; the long-term one barely moves S.
                 stability =
-                    if (rating == Rating.Again) {
-                        fsrs.nextForgetStability(d, s, r)
+                    if (elapsedDays < 1.0) {
+                        fsrs.shortTermStability(s, rating)
                     } else {
-                        fsrs.nextRecallStability(d, s, r, rating)
+                        val r = fsrs.retrievability(elapsedDays, s)
+                        if (rating == Rating.Again) {
+                            fsrs.nextForgetStability(d, s, r)
+                        } else {
+                            fsrs.nextRecallStability(d, s, r, rating)
+                        }
                     }
                 difficulty = fsrs.nextDifficulty(d, rating)
                 if (rating == Rating.Again) {
@@ -157,8 +163,8 @@ class Scheduler(
             }
 
             CardState.Relearning -> {
-                val s = stability!!
-                val d = difficulty!!
+                val s = stability ?: missingStability(card)
+                val d = difficulty ?: fsrs.initialDifficulty(Rating.Good)
                 if (elapsedDays < 1.0) {
                     stability = fsrs.shortTermStability(s, rating)
                     difficulty = fsrs.nextDifficulty(d, rating)
@@ -210,6 +216,12 @@ class Scheduler(
             )
         return Scheduled(updated, intervalMs)
     }
+
+    /**
+     * A review card without a memory state (an old import, a damaged backup): grading it must not
+     * crash the session. Its last interval is the best guess at its stability, as for SM-2 imports.
+     */
+    private fun missingStability(card: Card): Double = max(card.scheduledDays.toDouble(), fsrs.initialStability(Rating.Good))
 
     /** True when a graded card has become a leech under this deck's threshold. */
     fun isLeech(card: Card): Boolean = card.lapses >= settings.leechThreshold

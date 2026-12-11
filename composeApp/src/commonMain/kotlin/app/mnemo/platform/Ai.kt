@@ -26,7 +26,8 @@ object Ai {
 
     /**
      * The key's own file, readable by this user only and left out of Android's cloud backup and
-     * device transfer (`res/xml/backup_rules.xml`, `data_extraction_rules.xml`).
+     * device transfer (`res/xml/backup_rules.xml`, `data_extraction_rules.xml`). On Android the
+     * text in it is encrypted with a Keystore key ([Secrets]).
      */
     const val KEY_FILE = "ai-key.txt"
 
@@ -36,7 +37,7 @@ object Ai {
     val apiKey: String?
         @kotlin.jvm.Synchronized get() {
             if (!loaded) {
-                cached = runCatching { readAppFile(KEY_FILE) }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() }
+                cached = fromFile()
                     ?: Prefs
                         .get(LEGACY_PREF)
                         ?.trim()
@@ -54,7 +55,7 @@ object Ai {
     @kotlin.jvm.Synchronized
     fun saveKey(key: String) {
         val k = key.trim()
-        if (k.isEmpty()) deleteAppFile(KEY_FILE) else writePrivateAppFile(KEY_FILE, k)
+        if (k.isEmpty()) deleteAppFile(KEY_FILE) else writePrivateAppFile(KEY_FILE, Secrets.seal(k))
         if (Prefs.get(LEGACY_PREF) != null) Prefs.set(LEGACY_PREF, "")
         cached = k.takeIf { it.isNotEmpty() }
         loaded = true
@@ -67,9 +68,17 @@ object Ai {
         cached = null
     }
 
+    /** The key from [KEY_FILE]; a plain one saved before encryption gets encrypted on the way. */
+    private fun fromFile(): String? {
+        val stored = runCatching { readAppFile(KEY_FILE) }.getOrNull()?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        val key = Secrets.open(stored)?.trim()?.takeIf { it.isNotEmpty() } ?: return null
+        if (Secrets.encrypts && !stored.startsWith(SEALED_PREFIX)) runCatching { writePrivateAppFile(KEY_FILE, Secrets.seal(key)) }
+        return key
+    }
+
     private fun moveOutOfPrefs(key: String) {
         runCatching {
-            writePrivateAppFile(KEY_FILE, key)
+            writePrivateAppFile(KEY_FILE, Secrets.seal(key))
             Prefs.set(LEGACY_PREF, "")
         }
     }

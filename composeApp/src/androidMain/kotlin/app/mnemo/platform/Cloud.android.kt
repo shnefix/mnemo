@@ -96,24 +96,44 @@ actual object Cloud {
         return GZIPInputStream(ByteArrayInputStream(bytes)).use { it.readBytes().decodeToString() }
     }
 
+    /** Thrown when the pieces read belong to two different uploads (one landed while reading). */
+    private class MixedSnapshot : Exception("The cloud copy changed while it was being read")
+
+    /**
+     * The [chunks] pieces of a snapshot. Each piece carries the hash of the upload it belongs to
+     * (pieces from before that have none and are taken as they are); a piece from another upload
+     * means one landed between reading the meta and the pieces, and gluing them gave a corrupt
+     * gzip that failed the whole sync.
+     */
     private suspend fun readParts(
         collection: com.google.firebase.firestore.CollectionReference,
         chunks: Int,
+        hash: String?,
     ): List<String>? =
         (0 until chunks).map { i ->
-            collection
-                .document("chunk_$i")
-                .get(Source.SERVER)
-                .await()
-                .getString("data") ?: return null
+            val doc =
+                collection
+                    .document("chunk_$i")
+                    .get(Source.SERVER)
+                    .await()
+            val of = doc.getString("hash")
+            if (hash != null && of != null && of != hash) throw MixedSnapshot()
+            doc.getString("data") ?: return null
         }
 
     actual suspend fun downloadSnapshot(): Pair<String, String>? {
-        val m = meta().get(Source.SERVER).await()
-        val hash = m.getString("hash") ?: return null
-        val chunks = (m.getLong("chunks") ?: return null).toInt()
-        val parts = readParts(userRef().collection("sync"), chunks) ?: return null
-        return unpack(parts) to hash
+        repeat(3) {
+            val m = meta().get(Source.SERVER).await()
+            val hash = m.getString("hash") ?: return null
+            val chunks = (m.getLong("chunks") ?: return null).toInt()
+            try {
+                val parts = readParts(userRef().collection("sync"), chunks, hash) ?: return null
+                return unpack(parts) to hash
+            } catch (_: MixedSnapshot) {
+                // The other phone just uploaded: read the new one.
+            }
+        }
+        throw MixedSnapshot()
     }
 
     private fun history() = userRef().collection("history")
@@ -141,7 +161,7 @@ actual object Cloud {
     actual suspend fun loadHistory(day: String): String? {
         val doc = history().document(day)
         val chunks = (doc.get(Source.SERVER).await().getLong("chunks") ?: return null).toInt()
-        return readParts(doc.collection("parts"), chunks)?.let(::unpack)
+        return readParts(doc.collection("parts"), chunks, hash = null)?.let(::unpack)
     }
 
     actual suspend fun deleteHistory(day: String) {
@@ -163,7 +183,7 @@ actual object Cloud {
     ) {
         val parts = pack(json)
         val batch = db().batch()
-        parts.forEachIndexed { i, p -> batch.set(userRef().collection("sync").document("chunk_$i"), mapOf("data" to p)) }
+        parts.forEachIndexed { i, p -> batch.set(userRef().collection("sync").document("chunk_$i"), mapOf("data" to p, "hash" to hash)) }
         batch.set(meta(), mapOf("hash" to hash, "chunks" to parts.size, "updatedAt" to System.currentTimeMillis()))
         // A top-level user document, so tools (the daily quiz task) can find the account.
         batch.set(userRef(), mapOf("email" to userEmail(), "updatedAt" to System.currentTimeMillis()))

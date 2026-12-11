@@ -147,6 +147,39 @@ class FsrsTest {
     }
 
     @Test
+    fun reviewCardAnsweredAgainTheSameDayUsesShortTermStability() {
+        val s = scheduler()
+        val review = s.schedule(newCard(), Rating.Easy, now).card
+        val later = now + 3 * 60 * MINUTE_MS
+        val again = s.schedule(review, Rating.Good, later)
+        // py-fsrs: Review state with < 1 day since the last review takes the short-term branch.
+        assertClose(fsrs.shortTermStability(assertNotNull(review.stability), Rating.Good), assertNotNull(again.card.stability), 1e-9)
+        assertClose(fsrs.nextDifficulty(assertNotNull(review.difficulty), Rating.Good), assertNotNull(again.card.difficulty), 1e-9)
+    }
+
+    @Test
+    fun reviewCardWithoutMemoryStateIsGradedInsteadOfCrashing() {
+        val s = scheduler()
+        val broken =
+            newCard().copy(
+                state = CardState.Review,
+                stability = null,
+                difficulty = null,
+                scheduledDays = 10,
+                lastReview = now - 10 * DAY_MS,
+            )
+        for (rating in Rating.entries) {
+            val out = s.schedule(broken, rating, now)
+            assertNotNull(out.card.stability)
+            assertNotNull(out.card.difficulty)
+        }
+        assertEquals(
+            CardState.Relearning,
+            s.schedule(broken.copy(state = CardState.Relearning, learningStep = 0), Rating.Again, now).card.state,
+        )
+    }
+
+    @Test
     fun goodOnRelearningGraduatesBackToReview() {
         val s = scheduler()
         val review = s.schedule(newCard(), Rating.Easy, now).card

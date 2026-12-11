@@ -183,6 +183,30 @@ class ScreenshotTest {
         thenTap: Offset? = null,
         content: @Composable () -> Unit,
     ) {
+        // The test drives frames by hand while the screens load on background threads; now and then
+        // Compose's layout tree trips over that ("Inserted child … parent not found"), which the
+        // app, rendering on its own UI thread, never does. Such a screen is rendered again.
+        repeat(3) { attempt ->
+            try {
+                renderOnce(name, width, height, graph, mode, tapAt, thenTap, content)
+                return
+            } catch (e: IllegalStateException) {
+                val composeTreeRace = e.message.orEmpty().let { "parent" in it || "LayoutNode" in it }
+                if (!composeTreeRace || attempt == 2) throw e
+            }
+        }
+    }
+
+    private fun renderOnce(
+        name: String,
+        width: Int,
+        height: Int,
+        graph: AppGraph,
+        mode: ThemeMode,
+        tapAt: Offset?,
+        thenTap: Offset?,
+        content: @Composable () -> Unit,
+    ) {
         val scene =
             ImageComposeScene(width = width, height = height, density = Density(1f)) {
                 CompositionLocalProvider(LocalAppGraph provides graph) {
