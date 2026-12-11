@@ -230,14 +230,21 @@ fun DbCardViewsByIds.toDomain(): CardView =
         templates = json.decodeFromString<List<CardTemplate>>(templates_json),
     )
 
+/**
+ * The card a log belongs to. A kept answer of a deleted card (audit D7) has no card any more: it
+ * gets a negative stand-in id from its card key, so its answers still group together (the FSRS
+ * fit reads each card's history) and never match a real card.
+ */
+private fun DbReviewLog.cardOrStandIn(): Long = card_id ?: -((card_key ?: "").hashCode().toLong() and 0x7fffffffL) - 1
+
 fun DbReviewLog.toDomain(): ReviewLog =
     ReviewLog(
         id = id,
-        cardId = card_id,
+        cardId = cardOrStandIn(),
         rating = Rating.fromCode(rating),
         before =
             Card(
-                id = card_id,
+                id = cardOrStandIn(),
                 noteId = 0,
                 templateIndex = 0,
                 state = CardState.fromCode(state_before),

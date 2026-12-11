@@ -152,6 +152,38 @@ class OnDeviceSyncAndBackupTest {
         }
 
     @Test
+    fun deletedCardsKeepTheirAnswersOnDevice() =
+        runBlocking {
+            val clock = TestClock(1_750_000_000_000L)
+            val a = graph(dbA, clock)
+            val deck = a.decks.createByPath("Instrumented::History")
+            val basic = a.notes.noteTypeOf(NoteKind.Basic)
+            repeat(2) { a.notes.create(deck, basic, mapOf("Front" to "h$it", "Back" to "b"), emptyList()) }
+            val session = ReviewSession(a, deck).apply { load() }
+            repeat(2) {
+                clock.time += 10_000
+                session.answer(Rating.Good, responseMs = 900)
+            }
+            val entry =
+                app.mnemo.data.io.DeckTrash
+                    .delete(a, deck)!!
+            val keys =
+                a.db.reviewLogQueries
+                    .allKeys()
+                    .executeAsList()
+            assertEquals(2, keys.size, "answers kept after deleting the deck")
+            assertTrue(keys.all { it.card_id == null && it.card_key != null })
+            app.mnemo.data.io.DeckTrash
+                .restore(a, entry)
+            val back =
+                a.db.reviewLogQueries
+                    .allKeys()
+                    .executeAsList()
+            assertEquals(2, back.size, "restoring does not copy them")
+            assertTrue(back.all { it.card_id != null }, "back on their cards")
+        }
+
+    @Test
     fun streamedBackupZipRestoresNotesAndPicturesOnDevice() =
         runBlocking {
             val clock = TestClock(1_750_000_000_000L)

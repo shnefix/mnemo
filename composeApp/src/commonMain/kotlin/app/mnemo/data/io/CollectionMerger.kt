@@ -440,13 +440,55 @@ private class MergeRun(
                 }
             }
         }
+        // Answers kept from deleted cards (audit D7), and every answer here, by (card key, time).
+        val kept = HashSet<Pair<String, Long>>()
+        val present = HashSet<Pair<String, Long>>()
+        db.reviewLogQueries.allKeys().executeAsList().forEach { r ->
+            val k = r.card_key ?: return@forEach
+            present += k to r.reviewed_at
+            if (r.card_id == null) kept += k to r.reviewed_at
+        }
         val noteUidOf = backup.notes.associate { it.id to it.uid }
         val cardKeyOf = backup.cards.associate { it.id to (noteUidOf[it.noteId] to it.templateIndex) }
         backup.reviewLogs.forEach { l ->
+            l.cardKey?.let { keptKey ->
+                // A deleted card's answer from the other side: keep it here too, once.
+                val (uid, template) = keptKey.substringBeforeLast(':') to keptKey.substringAfterLast(':').toLongOrNull()
+                if (template != null && Triple(uid, template, l.reviewedAt) in undone) return@forEach
+                if (!present.add(keptKey to l.reviewedAt)) return@forEach
+                kept += keptKey to l.reviewedAt
+                db.reviewLogQueries.insertKept(
+                    keptKey,
+                    l.rating,
+                    l.stateBefore,
+                    l.dueBefore,
+                    l.stabilityBefore,
+                    l.difficultyBefore,
+                    l.elapsedDaysBefore,
+                    l.scheduledDaysBefore,
+                    l.repsBefore,
+                    l.lapsesBefore,
+                    l.lastReviewBefore,
+                    l.learningStepBefore,
+                    l.responseMs,
+                    l.mode,
+                    l.userOverrode,
+                    l.reviewedAt,
+                )
+                return@forEach
+            }
             val card = cardMap[l.cardId] ?: return@forEach
             val key = cardKeyOf[l.cardId]
             val uid = key?.first
             if (uid != null && Triple(uid, key.second, l.reviewedAt) in undone) return@forEach
+            val keyText = uid?.let { "$it:${key.second}" }
+            if (keyText != null && kept.remove(keyText to l.reviewedAt)) {
+                // The card came back (restored from Recently deleted, or by sync): its kept
+                // answer joins it again instead of being copied in a second time.
+                db.reviewLogQueries.reattach(card, keyText, l.reviewedAt)
+                knownLogs.add(card to l.reviewedAt)
+                return@forEach
+            }
             if (!knownLogs.add(card to l.reviewedAt)) return@forEach
             db.reviewLogQueries.insert(
                 card,

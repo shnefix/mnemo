@@ -91,6 +91,7 @@ data class Backup(
 )
 
 @Serializable data class BLog(
+    /** 0 for a kept answer of a deleted card (older app versions then skip it); see [cardKey]. */
     val cardId: Long,
     val rating: Long,
     val stateBefore: Long,
@@ -107,6 +108,8 @@ data class Backup(
     val mode: String,
     val userOverrode: Long,
     val reviewedAt: Long,
+    /** "note uid:template index" of a deleted card whose answers are kept (audit D7). */
+    val cardKey: String? = null,
 )
 
 @Serializable data class BConcept(

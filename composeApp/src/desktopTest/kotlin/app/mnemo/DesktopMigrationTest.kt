@@ -23,6 +23,7 @@ class DesktopMigrationTest {
         DriverManager.getConnection("jdbc:sqlite:${f.absolutePath}").use { c ->
             c.createStatement().use { st ->
                 st.executeUpdate("INSERT INTO deck(parent_id, name, settings_json, created_at) VALUES (NULL, 'Old deck', '{}', 1)")
+                st.executeUpdate("INSERT INTO review_log(card_id, rating, state_before, due_before, reviewed_at) VALUES (7, 3, 2, 1, 1000)")
                 st.executeUpdate("PRAGMA user_version = $version")
             }
         }
@@ -59,6 +60,15 @@ class DesktopMigrationTest {
                 // Cards carry a modification stamp, kept up to date by a trigger.
                 assertEquals(1L, driver.long("SELECT count(*) FROM sqlite_master WHERE type = 'trigger' AND name = 'card_modified'"), "v$v")
                 assertEquals(0L, driver.long("SELECT count(*) FROM deleted_review"), "v$v")
+                // Answers survive the review_log rebuild (this one's card never existed: it is kept, not dropped), and outlive their card from now on (D7).
+                assertEquals(1L, driver.long("SELECT count(*) FROM review_log WHERE reviewed_at = 1000"), "v$v log kept")
+                assertEquals(1L, driver.long("SELECT count(*) FROM pragma_table_info('review_log') WHERE name = 'card_key'"), "v$v")
+                assertEquals("SET NULL", driver.text("SELECT on_delete FROM pragma_foreign_key_list('review_log')"), "v$v")
+                assertEquals(
+                    2L,
+                    driver.long("SELECT count(*) FROM sqlite_master WHERE type = 'trigger' AND name LIKE '%_keeps_history'"),
+                    "v$v",
+                )
             } finally {
                 driver.close()
                 f.delete()

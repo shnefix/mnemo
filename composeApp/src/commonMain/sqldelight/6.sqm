@@ -1,0 +1,56 @@
+-- Answers outlive their card (audit D7): review_log.card_id becomes nullable with ON DELETE SET NULL
+-- (SQLite can't change a foreign key in place, so the table is rebuilt), and card_key remembers
+-- which card a kept answer was. Existing answers are all kept; one pointing at a card that
+-- no longer exists (never expected) becomes a kept answer instead of failing the upgrade.
+CREATE TABLE review_log_new (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    card_id INTEGER REFERENCES card(id) ON DELETE SET NULL,
+    rating INTEGER NOT NULL,              -- 1 again, 2 hard, 3 good, 4 easy
+    state_before INTEGER NOT NULL,
+    due_before INTEGER NOT NULL,
+    stability_before REAL,
+    difficulty_before REAL,
+    elapsed_days_before INTEGER NOT NULL DEFAULT 0,
+    scheduled_days_before INTEGER NOT NULL DEFAULT 0,
+    reps_before INTEGER NOT NULL DEFAULT 0,
+    lapses_before INTEGER NOT NULL DEFAULT 0,
+    last_review_before INTEGER,
+    learning_step_before INTEGER,
+    response_ms INTEGER NOT NULL DEFAULT 0,
+    mode TEXT NOT NULL DEFAULT 'classic', -- classic | type | speak
+    ai_verdict TEXT,
+    ai_score REAL,
+    user_overrode INTEGER NOT NULL DEFAULT 0,
+    reviewed_at INTEGER NOT NULL,
+    card_key TEXT
+);
+
+INSERT INTO review_log_new(id, card_id, rating, state_before, due_before, stability_before, difficulty_before,
+    elapsed_days_before, scheduled_days_before, reps_before, lapses_before, last_review_before, learning_step_before,
+    response_ms, mode, ai_verdict, ai_score, user_overrode, reviewed_at)
+SELECT id, CASE WHEN card_id IN (SELECT id FROM card) THEN card_id END, rating, state_before, due_before, stability_before, difficulty_before,
+    elapsed_days_before, scheduled_days_before, reps_before, lapses_before, last_review_before, learning_step_before,
+    response_ms, mode, ai_verdict, ai_score, user_overrode, reviewed_at
+FROM review_log;
+
+DROP INDEX review_log_card;
+DROP INDEX review_log_time;
+DROP TABLE review_log;
+ALTER TABLE review_log_new RENAME TO review_log;
+CREATE INDEX review_log_card ON review_log(card_id);
+CREATE INDEX review_log_time ON review_log(reviewed_at);
+
+-- Before a card goes (on its own, or with its note or deck), its answers remember which card it was.
+-- The note's trigger runs first when a note is deleted, while the note row still exists.
+CREATE TRIGGER note_keeps_history BEFORE DELETE ON note
+WHEN old.uid IS NOT NULL
+BEGIN
+    UPDATE review_log SET card_key = old.uid || ':' || (SELECT template_index FROM card WHERE card.id = review_log.card_id)
+    WHERE card_id IN (SELECT id FROM card WHERE note_id = old.id);
+END;
+
+CREATE TRIGGER card_keeps_history BEFORE DELETE ON card
+BEGIN
+    UPDATE review_log SET card_key = coalesce(card_key, (SELECT uid FROM note WHERE note.id = old.note_id) || ':' || old.template_index)
+    WHERE card_id = old.id;
+END;

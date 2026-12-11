@@ -1,6 +1,9 @@
+-- A deleted card's answers stay (audit D7): card_id becomes NULL and card_key keeps which card
+-- they were ("note uid:template index"), so streaks, totals and retention keep them, and sync,
+-- backups and "Recently deleted" can still recognise them.
 CREATE TABLE review_log (
     id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
-    card_id INTEGER NOT NULL REFERENCES card(id) ON DELETE CASCADE,
+    card_id INTEGER REFERENCES card(id) ON DELETE SET NULL,
     rating INTEGER NOT NULL,              -- 1 again, 2 hard, 3 good, 4 easy
     state_before INTEGER NOT NULL,
     due_before INTEGER NOT NULL,
@@ -17,11 +20,27 @@ CREATE TABLE review_log (
     ai_verdict TEXT,
     ai_score REAL,
     user_overrode INTEGER NOT NULL DEFAULT 0,
-    reviewed_at INTEGER NOT NULL
+    reviewed_at INTEGER NOT NULL,
+    card_key TEXT
 );
 
 CREATE INDEX review_log_card ON review_log(card_id);
 CREATE INDEX review_log_time ON review_log(reviewed_at);
+
+-- Before a card goes (on its own, or with its note or deck), its answers remember which card it was.
+-- The note's trigger runs first when a note is deleted, while the note row still exists.
+CREATE TRIGGER note_keeps_history BEFORE DELETE ON note
+WHEN old.uid IS NOT NULL
+BEGIN
+    UPDATE review_log SET card_key = old.uid || ':' || (SELECT template_index FROM card WHERE card.id = review_log.card_id)
+    WHERE card_id IN (SELECT id FROM card WHERE note_id = old.id);
+END;
+
+CREATE TRIGGER card_keeps_history BEFORE DELETE ON card
+BEGIN
+    UPDATE review_log SET card_key = coalesce(card_key, (SELECT uid FROM note WHERE note.id = old.note_id) || ':' || old.template_index)
+    WHERE card_id = old.id;
+END;
 
 -- Undone answers, so a sync does not bring them back from the other phone. A log is named across
 -- devices by its card (note uid + template) and its time; local ids differ between phones.
@@ -66,6 +85,21 @@ deleteSynced:
 DELETE FROM review_log WHERE reviewed_at = :reviewedAt AND card_id IN (
     SELECT card.id FROM card JOIN note ON note.id = card.note_id
     WHERE note.uid = :noteUid AND card.template_index = :templateIndex);
+
+-- Every answer here as (card key, time): live ones through their card, kept ones by card_key.
+allKeys:
+SELECT coalesce(review_log.card_key, note.uid || ':' || card.template_index) AS card_key, review_log.reviewed_at, review_log.card_id
+FROM review_log LEFT JOIN card ON card.id = review_log.card_id LEFT JOIN note ON note.id = card.note_id;
+
+-- A kept answer whose card came back (restored from Recently deleted, or by sync): attach it again.
+reattach:
+UPDATE review_log SET card_id = :cardId, card_key = NULL WHERE card_id IS NULL AND card_key = :cardKey AND reviewed_at = :reviewedAt;
+
+insertKept:
+INSERT INTO review_log(card_id, card_key, rating, state_before, due_before, stability_before, difficulty_before,
+    elapsed_days_before, scheduled_days_before, reps_before, lapses_before, last_review_before, learning_step_before,
+    response_ms, mode, user_overrode, reviewed_at)
+VALUES (NULL, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
 
 pruneTombstones:
 DELETE FROM deleted_review WHERE deleted_at < ?;

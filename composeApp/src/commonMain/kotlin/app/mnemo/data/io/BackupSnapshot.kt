@@ -76,7 +76,7 @@ internal object BackupSnapshot {
             reviewLogs =
                 db.reviewLogQueries.since(0).executeAsList().map {
                     BLog(
-                        it.card_id,
+                        it.card_id ?: 0,
                         it.rating,
                         it.state_before,
                         it.due_before,
@@ -92,6 +92,7 @@ internal object BackupSnapshot {
                         it.mode,
                         it.user_overrode,
                         it.reviewed_at,
+                        if (it.card_id == null) it.card_key else null,
                     )
                 },
             concepts =
