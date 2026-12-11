@@ -11,6 +11,8 @@ actual object Cloud {
 
     actual suspend fun signOut() {}
 
+    actual fun isOffline(error: Throwable): Boolean = false
+
     actual suspend fun remoteHash(): String? = null
 
     actual suspend fun downloadSnapshot(): Pair<String, String>? = null

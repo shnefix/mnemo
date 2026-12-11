@@ -51,6 +51,7 @@ internal fun AccountSection(graph: app.mnemo.di.AppGraph) {
                     is app.mnemo.domain.sync.CloudSync.Status.Done ->
                         "Synced${if (st.changed > 0) " — ${st.changed} notes updated from your other phone" else ""}."
                     is app.mnemo.domain.sync.CloudSync.Status.Failed -> "Last sync failed: ${st.message}"
+                    is app.mnemo.domain.sync.CloudSync.Status.Offline -> "No connection, will sync when you're back online."
                     else -> ""
                 }
         },

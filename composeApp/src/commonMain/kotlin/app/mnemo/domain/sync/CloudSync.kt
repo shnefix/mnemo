@@ -5,7 +5,6 @@ import app.mnemo.di.AppGraph
 import app.mnemo.domain.stats.localDate
 import app.mnemo.platform.Cloud
 import app.mnemo.platform.Prefs
-import app.mnemo.platform.logged
 import app.mnemo.platform.runCatchingCancellable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +29,9 @@ object CloudSync {
         data object Idle : Status
 
         data object Syncing : Status
+
+        /** No connection: tries again on the next open or leave, nothing to report. */
+        data object Offline : Status
 
         data class Done(
             val at: Long,
@@ -134,13 +136,13 @@ object CloudSync {
                 keepDailyCopy(graph, null)
             }
             changed
-        }.logged("Cloud sync").fold(
+        }.loggedUnlessOffline("Cloud sync").fold(
             onSuccess = {
                 _status.value = Status.Done(graph.clock.now(), it)
                 it
             },
             onFailure = {
-                _status.value = Status.Failed(it.message ?: it::class.simpleName.orEmpty())
+                _status.value = if (Cloud.isOffline(it)) Status.Offline else Status.Failed(it.message ?: it::class.simpleName.orEmpty())
                 0
             },
         )
@@ -164,8 +166,17 @@ object CloudSync {
             Cloud.saveHistory(day, export ?: JsonBackup.export(graph))
             Prefs.set(HISTORY_DAY, day)
             Cloud.listHistory().drop(HISTORY_KEEP).forEach { Cloud.deleteHistory(it) }
-        }.logged("Cloud daily copy")
+        }.loggedUnlessOffline("Cloud daily copy")
     }
+
+    /** Being offline is not a failure: it would fill the error log every time the phone has no signal. */
+    private fun <T> Result<T>.loggedUnlessOffline(where: String): Result<T> =
+        onFailure {
+            if (!Cloud.isOffline(it)) {
+                app.mnemo.platform.ErrorLog
+                    .record(where, it)
+            }
+        }
 
     private fun dayKey(epochMillis: Long): String {
         val d = localDate(epochMillis)

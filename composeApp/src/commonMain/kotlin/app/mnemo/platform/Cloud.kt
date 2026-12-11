@@ -14,6 +14,9 @@ expect object Cloud {
 
     suspend fun signOut()
 
+    /** True when [error] only means the phone has no connection right now (not a real failure). */
+    fun isOffline(error: Throwable): Boolean
+
     /** Hash of the snapshot in the cloud, or null when there is none. */
     suspend fun remoteHash(): String?
 

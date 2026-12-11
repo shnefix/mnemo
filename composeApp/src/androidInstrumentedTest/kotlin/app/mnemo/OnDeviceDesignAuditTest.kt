@@ -19,10 +19,12 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.printToString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -170,8 +172,16 @@ class OnDeviceDesignAuditTest {
         try {
             rule.onNodeWithContentDescription("Create cards").performClick()
             settle()
-            rule.onNodeWithText("New deck").performClick()
+            // Adding opens in AI mode; the classic Front/Back editor is "Manual".
+            rule.onNodeWithText("Manual").performClick()
             settle()
+            // The deck field opens a sheet of decks with "New deck" (or the dialog straight away when there are none).
+            rule.onNode(hasRole(Role.DropdownList) and hasText("Change")).performClick()
+            settle()
+            if (!exists(hasText("Create"))) {
+                rule.onNode(hasText("New deck") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)).performClick()
+                settle()
+            }
             rule.onNode(hasSetTextAction() and hasAnyAncestor(isDialog())).performTextInput(deck)
             rule.onNodeWithText("Create").performClick()
             settle()
@@ -202,7 +212,13 @@ class OnDeviceDesignAuditTest {
             rule.activityRule.scenario.onActivity { it.onBackPressedDispatcher.onBackPressed() }
             settle()
 
-            // Review from the deck page: question, answer, then end the session.
+            // Review from the deck page: question, answer, then end the session. Back reloads the page first.
+            try {
+                rule.waitUntil(15_000) { exists(hasText("Study $deck") and hasRole(Role.Button)) }
+            } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+                val tree = runCatching { rule.onRoot().printToString() }.getOrElse { "(no tree: $it)" }
+                throw AssertionError("Back from Deck settings did not return to the deck page. Screen was:\n$tree", e)
+            }
             rule.onNode(hasText("Study $deck") and hasRole(Role.Button)).performClick()
             rule.waitUntil(15_000) { exists(hasText("Tap the card to see the answer")) }
             lint("13-review-question")

@@ -12,6 +12,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.GoogleAuthProvider
 import com.google.firebase.firestore.DocumentReference
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.firestore.Source
 import kotlinx.coroutines.tasks.await
 import java.io.ByteArrayInputStream
@@ -102,6 +103,12 @@ actual object Cloud {
     }
 
     private fun meta() = userRef().collection("sync").document("meta")
+
+    actual fun isOffline(error: Throwable): Boolean =
+        generateSequence(error) { it.cause }.take(8).any {
+            (it is FirebaseFirestoreException && it.code == FirebaseFirestoreException.Code.UNAVAILABLE) ||
+                it is java.net.UnknownHostException
+        }
 
     actual suspend fun remoteHash(): String? = meta().get(Source.SERVER).await().getString("hash")
 

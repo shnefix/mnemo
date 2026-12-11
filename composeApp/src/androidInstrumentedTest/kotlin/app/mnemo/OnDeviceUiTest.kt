@@ -6,6 +6,7 @@ import androidx.compose.ui.test.ComposeTimeoutException
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -21,7 +22,6 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.printToString
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import app.mnemo.data.seed.EnglishDeck
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -79,7 +79,12 @@ class OnDeviceUiTest {
         // 2. Editor: create a deck and a Basic card.
         rule.onNodeWithContentDescription("Create cards").performClick()
         waitFor(hasText("Add cards"))
-        rule.onNodeWithText("New deck").performClick()
+        // Adding opens in AI mode; the classic Front/Back editor is "Manual".
+        rule.onNodeWithText("Manual").performClick()
+        // The deck field opens a sheet of decks with "New deck" (or the new-deck dialog straight away when there are none).
+        rule.onNode(hasRole(Role.DropdownList) and hasText("Change")).performClick()
+        rule.waitUntil(15_000) { exists(hasText("Create")) || exists(hasText("New deck") and hasRole(Role.Button)) }
+        if (!exists(hasText("Create"))) rule.onNode(hasText("New deck") and hasRole(Role.Button)).performClick()
         waitFor(hasText("Create"))
         rule.onNode(hasSetTextAction() and hasAnyAncestor(isDialog())).performTextInput(deckName)
         rule.onNodeWithText("Create").performClick()
@@ -143,9 +148,9 @@ class OnDeviceUiTest {
         rule.waitUntil(15_000) { !exists(hasText(deckName) and hasText(" cards · ", substring = true) and hasRole(Role.Button)) }
     }
 
-    /** The built-in English deck is added on launch and shows in the deck list. */
+    /** "Get decks" on the Decks tab loads the online deck catalog (the English decks moved there from the app). */
     @Test
-    fun builtInEnglishDeckAppearsInDeckList() {
+    fun getDecksLoadsTheCatalog() {
         rule.waitUntil(20_000) {
             exists(hasText("What are you learning?")) || exists(hasContentDescription("Create cards"))
         }
@@ -154,10 +159,11 @@ class OnDeviceUiTest {
         }
         waitFor(hasContentDescription("Create cards"))
         rule.onNode(hasText("Decks") and hasRole(Role.Tab)).performClick()
-        // Installing ~500 notes takes a moment on a cold first launch.
-        rule.waitUntil(60_000) {
-            runCatching { rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(EnglishDeck.ROOT)) }.isSuccess
+        rule.waitUntil(15_000) {
+            runCatching { rule.onNode(hasScrollToNodeAction()).performScrollToNode(hasText("Get decks")) }.isSuccess
         }
-        waitFor(hasText(EnglishDeck.ROOT))
+        rule.onAllNodes(hasText("Get decks") and hasClickAction())[0].performClick()
+        // Each catalog entry shows "N cards · size"; needs the phone's internet connection.
+        waitFor(hasText("cards ·", substring = true), timeoutMs = 30_000)
     }
 }
