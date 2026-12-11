@@ -79,8 +79,20 @@ class ReviewLogRepository(
         return q.lastInsertId().executeAsOne()
     }
 
-    /** Blocking delete for use inside an enclosing `db.transaction`. */
-    fun deleteNow(id: Long) = q.delete(id)
+    /**
+     * Deletes log [id] (an undone answer), recording it so a sync does not bring it back.
+     * Blocking, for use inside an enclosing `db.transaction`.
+     */
+    fun deleteNow(id: Long) {
+        q.tombstoneLog(id)
+        q.delete(id)
+    }
+
+    /** Forgets undo records older than [maxAgeMs]; by then every phone has synced them. */
+    suspend fun pruneTombstones(
+        now: Long,
+        maxAgeMs: Long = TOMBSTONE_MAX_AGE_MS,
+    ) = withContext(Dispatchers.IO) { q.pruneTombstones(now - maxAgeMs) }
 
     /** New cards first answered since [since] in [deckIds] (for the daily new-card limit). */
     fun newIntroducedSinceNow(

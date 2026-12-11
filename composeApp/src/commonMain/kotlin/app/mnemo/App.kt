@@ -105,6 +105,10 @@ fun App(
                         app.mnemo.platform.ErrorLog
                             .record("graph.decks.pruneTombstones", it)
                     }
+                    runCatching { graph.reviewLogs.pruneTombstones(graph.clock.now()) }.onFailure {
+                        app.mnemo.platform.ErrorLog
+                            .record("graph.reviewLogs.pruneTombstones", it)
+                    }
                 }
                 runCatching { Speech.warmUp() }
             }

@@ -1,0 +1,22 @@
+-- Cards get a modification stamp, so changes other than reviews (suspend, forget, set due date,
+-- reposition, resuming a paused deck, undo) sync instead of being lost or reverted (audit N1/N2).
+-- Existing cards start from their last review, the time the old merge went by.
+ALTER TABLE card ADD COLUMN modified_at INTEGER NOT NULL DEFAULT 0;
+UPDATE card SET modified_at = coalesce(last_review, 0);
+
+CREATE TRIGGER card_modified AFTER UPDATE OF state, due, stability, difficulty, elapsed_days, scheduled_days,
+    reps, lapses, last_review, suspended, buried_until, learning_step, flag ON card
+WHEN new.modified_at = old.modified_at
+BEGIN
+    UPDATE card SET modified_at = max(old.modified_at + 1, CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER))
+    WHERE id = new.id;
+END;
+
+-- Undone answers, so a sync does not bring them back (audit N3).
+CREATE TABLE deleted_review (
+    note_uid TEXT NOT NULL,
+    template_index INTEGER NOT NULL,
+    reviewed_at INTEGER NOT NULL,
+    deleted_at INTEGER NOT NULL,
+    PRIMARY KEY (note_uid, template_index, reviewed_at)
+);

@@ -35,6 +35,15 @@ object JsonBackup {
         val conceptEdges: List<BEdge>,
         val deletedNotes: List<BTombstone> = emptyList(),
         val deletedDecks: List<BTombstone> = emptyList(),
+        val deletedReviews: List<BReviewTombstone> = emptyList(),
+    )
+
+    /** An undone answer: the card (its note's uid and template) and the time it was given. */
+    @Serializable data class BReviewTombstone(
+        val noteUid: String,
+        val templateIndex: Long,
+        val reviewedAt: Long,
+        val deletedAt: Long,
     )
 
     @Serializable data class BTombstone(
@@ -90,6 +99,8 @@ object JsonBackup {
         val buriedUntil: Long?,
         val learningStep: Long?,
         val flag: Long = 0,
+        /** Last change to scheduling, suspension, burying or flag; null in backups from before stamps. */
+        val modifiedAt: Long? = null,
     )
 
     @Serializable data class BLog(
@@ -163,6 +174,7 @@ object JsonBackup {
                     conceptEdges = emptyList(),
                     deletedNotes = emptyList(),
                     deletedDecks = emptyList(),
+                    deletedReviews = emptyList(),
                 ),
             )
         }
@@ -262,6 +274,7 @@ object JsonBackup {
                         it.buried_until,
                         it.learning_step,
                         it.flag,
+                        it.modified_at,
                     )
                 },
             reviewLogs =
@@ -310,6 +323,11 @@ object JsonBackup {
                     .allTombstones()
                     .executeAsList()
                     .map { BTombstone(it.uid, it.deleted_at) },
+            deletedReviews =
+                db.reviewLogQueries
+                    .allTombstones()
+                    .executeAsList()
+                    .map { BReviewTombstone(it.note_uid, it.template_index, it.reviewed_at, it.deleted_at) },
         )
     }
 
@@ -577,34 +595,28 @@ object JsonBackup {
                                 .byCard(local.id)
                                 .executeAsList()
                                 .forEach { knownLogs += local.id to it.reviewed_at }
-                            if ((c.lastReview ?: 0) > (local.last_review ?: 0)) {
-                                db.cardQueries.updateScheduling(
-                                    c.state,
-                                    c.due,
-                                    c.stability,
-                                    c.difficulty,
-                                    c.elapsedDays,
-                                    c.scheduledDays,
-                                    c.reps,
-                                    c.lapses,
-                                    c.lastReview,
-                                    c.learningStep,
-                                    local.id,
-                                )
-                                db.cardQueries.setSuspended(c.suspended, local.id)
-                                db.cardQueries.setBuried(c.buriedUntil, local.id)
-                                db.cardQueries.setFlag(c.flag, local.id)
-                            } else if (local.flag == 0L && c.flag != 0L) {
-                                // A flag set on the other device since (setting one doesn't move the review time).
+                            // The side that changed the card last wins: a review, but also a suspend,
+                            // a forget, a new due date or an undo (each stamps modified_at). A snapshot
+                            // from an app version before stamps goes by review time, as it used to;
+                            // the stamp here still only moves forward.
+                            val newer =
+                                if (c.modifiedAt != null) {
+                                    c.modifiedAt > local.modified_at
+                                } else {
+                                    (c.lastReview ?: 0) > (local.last_review ?: 0)
+                                }
+                            if (newer) {
+                                applySyncedCard(db, c, local.id, c.modifiedAt ?: maxOf(local.modified_at + 1, c.lastReview ?: 0))
+                            } else if (c.modifiedAt == null && local.flag == 0L && c.flag != 0L) {
+                                // A backup from before stamps: a flag set there since (it didn't move the review time).
                                 db.cardQueries.setFlag(c.flag, local.id)
                             }
                             return@forEach
                         }
                     }
-                    db.cardQueries.insert(note, c.templateIndex, c.due)
-                    val id = db.cardQueries.lastInsertId().executeAsOne()
-                    cardMap[c.id] = id
-                    db.cardQueries.updateScheduling(
+                    db.cardQueries.insertSynced(
+                        note,
+                        c.templateIndex,
                         c.state,
                         c.due,
                         c.stability,
@@ -615,14 +627,34 @@ object JsonBackup {
                         c.lapses,
                         c.lastReview,
                         c.learningStep,
-                        id,
+                        c.suspended,
+                        c.buriedUntil,
+                        c.flag,
+                        c.modifiedAt ?: (c.lastReview ?: 0),
                     )
-                    if (c.suspended != 0L) db.cardQueries.setSuspended(1L, id)
-                    if (c.buriedUntil != null) db.cardQueries.setBuried(c.buriedUntil, id)
-                    if (c.flag != 0L) db.cardQueries.setFlag(c.flag, id)
+                    cardMap[c.id] = db.cardQueries.lastInsertId().executeAsOne()
                 }
+                // Answers undone on either side stay undone: the other side's records are kept
+                // here (and its undone answers dropped), and no undone answer is copied in.
+                val undone = HashSet<Triple<String, Long, Long>>()
+                db.reviewLogQueries.allTombstones().executeAsList().forEach {
+                    undone += Triple(it.note_uid, it.template_index, it.reviewed_at)
+                }
+                if (merge) {
+                    backup.deletedReviews.forEach { t ->
+                        if (undone.add(Triple(t.noteUid, t.templateIndex, t.reviewedAt))) {
+                            db.reviewLogQueries.addTombstone(t.noteUid, t.templateIndex, t.reviewedAt, t.deletedAt)
+                            db.reviewLogQueries.deleteSynced(t.reviewedAt, t.noteUid, t.templateIndex)
+                        }
+                    }
+                }
+                val noteUidOf = backup.notes.associate { it.id to it.uid }
+                val cardKeyOf = backup.cards.associate { it.id to (noteUidOf[it.noteId] to it.templateIndex) }
                 backup.reviewLogs.forEach { l ->
                     val card = cardMap[l.cardId] ?: return@forEach
+                    val key = cardKeyOf[l.cardId]
+                    val uid = key?.first
+                    if (uid != null && Triple(uid, key.second, l.reviewedAt) in undone) return@forEach
                     if (!knownLogs.add(card to l.reviewedAt)) return@forEach
                     db.reviewLogQueries.insert(
                         card,
@@ -666,6 +698,32 @@ object JsonBackup {
             }
             imported
         }
+
+    /** Writes the other device's card [c] (scheduling, suspension, burying, flag) onto [id], stamped [modifiedAt]. */
+    private fun applySyncedCard(
+        db: app.mnemo.db.MnemoDatabase,
+        c: BCard,
+        id: Long,
+        modifiedAt: Long,
+    ) {
+        db.cardQueries.applySynced(
+            c.state,
+            c.due,
+            c.stability,
+            c.difficulty,
+            c.elapsedDays,
+            c.scheduledDays,
+            c.reps,
+            c.lapses,
+            c.lastReview,
+            c.learningStep,
+            c.suspended,
+            c.buriedUntil,
+            c.flag,
+            modifiedAt,
+            id,
+        )
+    }
 
     /**
      * Takes the other device's newer version of a note type. Cards follow their template by

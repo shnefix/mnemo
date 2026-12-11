@@ -29,8 +29,11 @@ class SyncFingerprintTest {
                 assertNotEquals(last, now, what)
                 last = now
             }
-            ReviewSession(g, deck).apply { load() }.answer(Rating.Good, responseMs = 1000)
+            val session = ReviewSession(g, deck).apply { load() }
+            session.answer(Rating.Good, responseMs = 1000)
             changed("a review")
+            session.undo()
+            changed("an undo")
             val card = g.cards.byNote(ids[1]).first()
             g.cards.setSuspended(card.id, true)
             changed("suspending")

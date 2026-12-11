@@ -56,6 +56,9 @@ class DesktopMigrationTest {
                 // The deck made before the upgrade has an identity for sync now.
                 assertNotNull(driver.text("SELECT uid FROM deck WHERE name = 'Old deck'"), "v$v deck uid")
                 assertEquals(0L, driver.long("SELECT count(*) FROM deleted_deck"), "v$v")
+                // Cards carry a modification stamp, kept up to date by a trigger.
+                assertEquals(1L, driver.long("SELECT count(*) FROM sqlite_master WHERE type = 'trigger' AND name = 'card_modified'"), "v$v")
+                assertEquals(0L, driver.long("SELECT count(*) FROM deleted_review"), "v$v")
             } finally {
                 driver.close()
                 f.delete()

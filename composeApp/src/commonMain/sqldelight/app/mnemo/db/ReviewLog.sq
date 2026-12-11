@@ -23,6 +23,16 @@ CREATE TABLE review_log (
 CREATE INDEX review_log_card ON review_log(card_id);
 CREATE INDEX review_log_time ON review_log(reviewed_at);
 
+-- Undone answers, so a sync does not bring them back from the other phone. A log is named across
+-- devices by its card (note uid + template) and its time; local ids differ between phones.
+CREATE TABLE deleted_review (
+    note_uid TEXT NOT NULL,
+    template_index INTEGER NOT NULL,
+    reviewed_at INTEGER NOT NULL,
+    deleted_at INTEGER NOT NULL,
+    PRIMARY KEY (note_uid, template_index, reviewed_at)
+);
+
 insert:
 INSERT INTO review_log(card_id, rating, state_before, due_before, stability_before, difficulty_before,
     elapsed_days_before, scheduled_days_before, reps_before, lapses_before, last_review_before, learning_step_before,
@@ -37,6 +47,28 @@ SELECT * FROM review_log ORDER BY reviewed_at DESC, id DESC LIMIT 1;
 
 delete:
 DELETE FROM review_log WHERE id = ?;
+
+-- Records that log :id was undone (before it is deleted).
+tombstoneLog:
+INSERT OR REPLACE INTO deleted_review(note_uid, template_index, reviewed_at, deleted_at)
+SELECT note.uid, card.template_index, review_log.reviewed_at, CAST(strftime('%s', 'now') AS INTEGER) * 1000
+FROM review_log JOIN card ON card.id = review_log.card_id JOIN note ON note.id = card.note_id
+WHERE review_log.id = :id AND note.uid IS NOT NULL;
+
+allTombstones:
+SELECT * FROM deleted_review;
+
+addTombstone:
+INSERT OR REPLACE INTO deleted_review(note_uid, template_index, reviewed_at, deleted_at) VALUES (?, ?, ?, ?);
+
+-- The other phone undid this answer: drop it here too.
+deleteSynced:
+DELETE FROM review_log WHERE reviewed_at = :reviewedAt AND card_id IN (
+    SELECT card.id FROM card JOIN note ON note.id = card.note_id
+    WHERE note.uid = :noteUid AND card.template_index = :templateIndex);
+
+pruneTombstones:
+DELETE FROM deleted_review WHERE deleted_at < ?;
 
 since:
 SELECT * FROM review_log WHERE reviewed_at >= ? ORDER BY reviewed_at;

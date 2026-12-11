@@ -14,12 +14,26 @@ CREATE TABLE card (
     suspended INTEGER NOT NULL DEFAULT 0,
     buried_until INTEGER,
     learning_step INTEGER,
-    flag INTEGER NOT NULL DEFAULT 0            -- 0 none, 1-7 Anki flag colours
+    flag INTEGER NOT NULL DEFAULT 0,           -- 0 none, 1-7 Anki flag colours
+    modified_at INTEGER NOT NULL DEFAULT 0     -- last change to scheduling/suspend/bury/flag (ms); the newer side wins in a sync
 );
 
 CREATE INDEX card_note ON card(note_id);
 CREATE INDEX card_due ON card(due);
 CREATE INDEX card_state ON card(state);
+
+-- Every change to what a sync carries stamps modified_at, so suspending, forgetting, setting a due
+-- date or undoing reaches the other phone (a sync used to go by last_review only). Always forward,
+-- even when this clock is behind the stamp a sync brought in. A sync writing the other phone's
+-- stamp (modified_at changed in the same statement) keeps it. template_index is left out: a
+-- note-type sync moving cards to their new template is not an edit.
+CREATE TRIGGER card_modified AFTER UPDATE OF state, due, stability, difficulty, elapsed_days, scheduled_days,
+    reps, lapses, last_review, suspended, buried_until, learning_step, flag ON card
+WHEN new.modified_at = old.modified_at
+BEGIN
+    UPDATE card SET modified_at = max(old.modified_at + 1, CAST((julianday('now') - 2440587.5) * 86400000 AS INTEGER))
+    WHERE id = new.id;
+END;
 
 -- A card joined with the deck and note it belongs to: what Browse and Review need.
 cardView:
@@ -110,12 +124,25 @@ WHERE note.deck_id IN ? AND card.suspended = 0 AND card.state != 0;
 insert:
 INSERT INTO card(note_id, template_index, state, due) VALUES (?, ?, 0, ?);
 
+-- A card new to this device from a sync, with all its state and the other phone's stamp in one
+-- statement (an insert followed by an update would stamp it as edited here, now).
+insertSynced:
+INSERT INTO card(note_id, template_index, state, due, stability, difficulty, elapsed_days, scheduled_days,
+    reps, lapses, last_review, learning_step, suspended, buried_until, flag, modified_at)
+VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+
 lastInsertId:
 SELECT last_insert_rowid();
 
 updateScheduling:
 UPDATE card SET state = ?, due = ?, stability = ?, difficulty = ?, elapsed_days = ?, scheduled_days = ?,
     reps = ?, lapses = ?, last_review = ?, learning_step = ?
+WHERE id = ?;
+
+-- A sync taking the other phone's newer card, with its modification stamp.
+applySynced:
+UPDATE card SET state = ?, due = ?, stability = ?, difficulty = ?, elapsed_days = ?, scheduled_days = ?,
+    reps = ?, lapses = ?, last_review = ?, learning_step = ?, suspended = ?, buried_until = ?, flag = ?, modified_at = ?
 WHERE id = ?;
 
 setSuspended:
@@ -204,9 +231,10 @@ GROUP BY note.deck_id, card.state;
 -- without exporting the collection: lets a sync skip the export and upload when nothing moved.
 syncFingerprint:
 SELECT
-  (SELECT count(*) || ':' || total(due) || ':' || total(state) || ':' || total(suspended) || ':' || total(coalesce(buried_until, 0)) || ':' || total(reps) || ':' || total(flag) FROM card) AS cards,
+  (SELECT count(*) || ':' || total(due) || ':' || total(state) || ':' || total(suspended) || ':' || total(coalesce(buried_until, 0)) || ':' || total(reps) || ':' || total(flag) || ':' || coalesce(max(modified_at), 0) FROM card) AS cards,
   (SELECT count(*) || ':' || coalesce(max(updated_at), 0) || ':' || total(length(fields_json) + length(tags)) FROM note) AS notes,
   (SELECT count(*) || ':' || coalesce(max(reviewed_at), 0) FROM review_log) AS logs,
   (SELECT count(*) || ':' || coalesce(group_concat(id || name || coalesce(parent_id, '') || settings_json || coalesce(uid, ''), '|'), '') FROM deck) AS decks,
   (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_note) AS deleted,
-  (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_deck) AS deletedDecks;
+  (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_deck) AS deletedDecks,
+  (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_review) AS deletedReviews;
