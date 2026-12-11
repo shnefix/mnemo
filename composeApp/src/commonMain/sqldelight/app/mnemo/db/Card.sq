@@ -237,4 +237,5 @@ SELECT
   (SELECT count(*) || ':' || coalesce(group_concat(id || name || coalesce(parent_id, '') || settings_json || coalesce(uid, ''), '|'), '') FROM deck) AS decks,
   (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_note) AS deleted,
   (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_deck) AS deletedDecks,
-  (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_review) AS deletedReviews;
+  (SELECT count(*) || ':' || coalesce(max(deleted_at), 0) FROM deleted_review) AS deletedReviews,
+  (SELECT count(*) || ':' || coalesce(max(updated_at), 0) FROM note_type) AS noteTypes;

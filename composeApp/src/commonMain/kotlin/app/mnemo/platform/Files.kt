@@ -55,6 +55,35 @@ expect suspend fun saveBinaryFile(
 /** Builds a zip archive from [entries] (name → bytes), in order. */
 expect fun zip(entries: List<Pair<String, ByteArray>>): ByteArray
 
+/**
+ * Writes a zip archive of [entries] to the file at [path], reading each entry only when it is
+ * written, so only one is in memory at a time (a backup with every picture and sound would not
+ * fit in a phone's memory as one array).
+ */
+expect fun zipToFile(
+    path: String,
+    entries: Sequence<Pair<String, ByteArray>>,
+)
+
+/**
+ * Walks the zip [bytes] one entry at a time without unpacking the rest: [onEntry] gets each
+ * file's name and a function that reads it (skipped entries are never decompressed). Refuses
+ * archives with more than [maxEntries] files or a file over [maxEntryBytes] once unpacked.
+ */
+expect fun forEachZipEntry(
+    bytes: ByteArray,
+    maxEntries: Int = 200_000,
+    maxEntryBytes: Long = 512L * 1024 * 1024,
+    onEntry: (name: String, read: () -> ByteArray) -> Unit,
+)
+
+/** Copies the file at [path] where the user chose (Download/Mnemo on Android), streaming it. Returns where, or null on cancel. */
+expect suspend fun saveBinaryFileFrom(
+    suggestedName: String,
+    path: String,
+    mimeType: String = "application/octet-stream",
+): String?
+
 /** Reads a whole file. */
 expect fun readFileBytes(path: String): ByteArray
 

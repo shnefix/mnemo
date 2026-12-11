@@ -183,11 +183,32 @@ private fun writeToDownloads(
     replace: Boolean,
 ): String? = writeToDownloads(name, content.encodeToByteArray(), replace, "application/json")
 
+actual suspend fun saveBinaryFileFrom(
+    suggestedName: String,
+    path: String,
+    mimeType: String,
+): String? =
+    withContext(Dispatchers.IO) {
+        val source = File(path)
+        runCatching {
+            writeToDownloads(suggestedName, replace = true, mimeType = mimeType) { out -> source.inputStream().use { it.copyTo(out) } }
+        }.getOrNull()
+            ?: File(appDataDir(), suggestedName).also { source.copyTo(it, overwrite = true) }.absolutePath
+    }
+
 private fun writeToDownloads(
     name: String,
     content: ByteArray,
     replace: Boolean,
     mimeType: String,
+): String? = writeToDownloads(name, replace, mimeType) { it.write(content) }
+
+/** Creates Download/Mnemo/[name] and lets [write] fill it. Android 10+ only (null below). */
+private fun writeToDownloads(
+    name: String,
+    replace: Boolean,
+    mimeType: String,
+    write: (java.io.OutputStream) -> Unit,
 ): String? {
     if (Build.VERSION.SDK_INT < 29) return null
     val resolver = appContext.contentResolver
@@ -200,7 +221,7 @@ private fun writeToDownloads(
             put(MediaStore.MediaColumns.RELATIVE_PATH, "${Environment.DIRECTORY_DOWNLOADS}/$DOWNLOAD_DIR")
         }
     val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values) ?: return null
-    resolver.openOutputStream(uri)?.use { it.write(content) } ?: return null
+    resolver.openOutputStream(uri)?.use(write) ?: return null
     return "Download/$DOWNLOAD_DIR/$name"
 }
 

@@ -49,5 +49,8 @@ class SyncFingerprintTest {
             changed("deck settings")
             g.notes.delete(ids[0])
             changed("a deletion")
+            // A template edit alone (no field rename, no template removed) changes only the type.
+            g.notes.updateNoteType(basic.copy(templates = basic.templates.map { it.copy(back = it.back + " ") }))
+            changed("a note-type template edit")
         }
 }

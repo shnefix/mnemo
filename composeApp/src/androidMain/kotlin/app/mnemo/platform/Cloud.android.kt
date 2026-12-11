@@ -28,6 +28,26 @@ actual object Cloud {
     /** Firestore documents max out at 1 MiB; the gzipped snapshot is split into pieces below that. */
     private const val CHUNK = 700_000
 
+    /**
+     * Pieces written per batch. Firestore refuses a request over 10 MiB, so one batch holding the
+     * whole snapshot failed every upload once a collection grew past that (audit N5). Eight
+     * pieces stay near 5.6 MB.
+     */
+    private const val CHUNKS_PER_BATCH = 8
+
+    /** Writes [parts] as `chunk_<i>` documents under [collection], [CHUNKS_PER_BATCH] per batch. */
+    private suspend fun writeParts(
+        collection: com.google.firebase.firestore.CollectionReference,
+        parts: List<String>,
+        extra: Map<String, Any> = emptyMap(),
+    ) {
+        parts.withIndex().chunked(CHUNKS_PER_BATCH).forEach { group ->
+            val batch = db().batch()
+            group.forEach { (i, p) -> batch.set(collection.document("chunk_$i"), mapOf("data" to p) + extra) }
+            batch.commit().await()
+        }
+    }
+
     private fun res(name: String): String? {
         val ctx = appContext
         val id = ctx.resources.getIdentifier(name, "string", ctx.packageName)
@@ -152,10 +172,9 @@ actual object Cloud {
     ) {
         val parts = pack(json)
         val doc = history().document(day)
-        val batch = db().batch()
-        parts.forEachIndexed { i, p -> batch.set(doc.collection("parts").document("chunk_$i"), mapOf("data" to p)) }
-        batch.set(doc, mapOf("chunks" to parts.size, "updatedAt" to System.currentTimeMillis()))
-        batch.commit().await()
+        // The pieces first, then the document that says how many to read.
+        writeParts(doc.collection("parts"), parts)
+        doc.set(mapOf("chunks" to parts.size, "updatedAt" to System.currentTimeMillis())).await()
     }
 
     actual suspend fun loadHistory(day: String): String? {
@@ -182,8 +201,12 @@ actual object Cloud {
         hash: String,
     ) {
         val parts = pack(json)
+        // The pieces first, in batches small enough for Firestore, then the meta that points readers
+        // at them. A reader meanwhile sees pieces of another upload by their hash and reads again
+        // (readParts). An upload that stops half way leaves mixed pieces that readers refuse the
+        // same way, until the next upload completes; nothing wrong is ever merged.
+        writeParts(userRef().collection("sync"), parts, mapOf("hash" to hash))
         val batch = db().batch()
-        parts.forEachIndexed { i, p -> batch.set(userRef().collection("sync").document("chunk_$i"), mapOf("data" to p, "hash" to hash)) }
         batch.set(meta(), mapOf("hash" to hash, "chunks" to parts.size, "updatedAt" to System.currentTimeMillis()))
         // A top-level user document, so tools (the daily quiz task) can find the account.
         batch.set(userRef(), mapOf("email" to userEmail(), "updatedAt" to System.currentTimeMillis()))

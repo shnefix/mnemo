@@ -545,12 +545,14 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                             scope.launch {
                                 val path =
                                     runCatching {
-                                        app.mnemo.platform.saveBinaryFile(
-                                            "mnemo-backup.zip",
+                                        val zip =
                                             app.mnemo.data.io.FullBackup
-                                                .export(graph),
-                                            "application/zip",
-                                        )
+                                                .exportToFile(graph)
+                                        try {
+                                            app.mnemo.platform.saveBinaryFileFrom("mnemo-backup.zip", zip, "application/zip")
+                                        } finally {
+                                            app.mnemo.platform.deleteFile(zip)
+                                        }
                                     }.logged("Save backup file")
                                 message =
                                     path.fold(

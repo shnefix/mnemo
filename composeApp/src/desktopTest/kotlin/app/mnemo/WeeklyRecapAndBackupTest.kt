@@ -68,7 +68,9 @@ class WeeklyRecapAndBackupTest {
             val pixels = byteArrayOf(1, 2, 3, 4, 5)
             MediaFiles.write(name, pixels)
             val id = g.notes.create(deck, basic, mapOf("Front" to "<img src=\"$name\">", "Back" to "picture"), emptyList())
-            val zip = FullBackup.export(g)
+            val zipPath = FullBackup.exportToFile(g)
+            val zip = java.io.File(zipPath).readBytes()
+            java.io.File(zipPath).delete()
 
             g.notes.delete(id)
             java.io.File(MediaFiles.path(name)).delete()
@@ -79,4 +81,30 @@ class WeeklyRecapAndBackupTest {
             assertEquals(pixels.toList(), MediaFiles.read(name)?.toList())
             java.io.File(MediaFiles.path(name)).delete()
         }
+
+    @Test
+    fun unpackingRefusesHugeOrCrowdedArchives() {
+        val zip = app.mnemo.platform.zip(listOf("a" to ByteArray(10_000), "b" to ByteArray(10), "c" to ByteArray(10)))
+        val big = runCatching { app.mnemo.platform.forEachZipEntry(zip, maxEntryBytes = 1_000) { _, read -> read() } }
+        assertTrue(
+            big
+                .exceptionOrNull()
+                ?.message
+                .orEmpty()
+                .contains("too large"),
+            "an entry over the limit is refused",
+        )
+        val crowded = runCatching { app.mnemo.platform.forEachZipEntry(zip, maxEntries = 2) { _, _ -> } }
+        assertTrue(
+            crowded
+                .exceptionOrNull()
+                ?.message
+                .orEmpty()
+                .contains("too many"),
+            "too many entries are refused",
+        )
+        val seen = mutableListOf<String>()
+        app.mnemo.platform.forEachZipEntry(zip) { name, _ -> seen += name }
+        assertEquals(listOf("a", "b", "c"), seen, "entries that are skipped are still walked past")
+    }
 }

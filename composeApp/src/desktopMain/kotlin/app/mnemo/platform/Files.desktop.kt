@@ -97,6 +97,20 @@ actual suspend fun saveBinaryFile(
         file.absolutePath
     }
 
+actual suspend fun saveBinaryFileFrom(
+    suggestedName: String,
+    path: String,
+    mimeType: String,
+): String? =
+    withContext(Dispatchers.Swing) {
+        val chooser = JFileChooser()
+        chooser.selectedFile = File(suggestedName)
+        if (chooser.showSaveDialog(null) != JFileChooser.APPROVE_OPTION) return@withContext null
+        val file = chooser.selectedFile
+        withContext(Dispatchers.IO) { File(path).copyTo(file, overwrite = true) }
+        file.absolutePath
+    }
+
 actual fun decodeImage(bytes: ByteArray): ImageBitmap? =
     runCatching { Image.makeFromEncoded(bytes).toComposeImageBitmap() }.getOrNull()
 

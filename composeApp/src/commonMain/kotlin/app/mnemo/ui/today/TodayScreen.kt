@@ -388,10 +388,10 @@ private fun StreakPanel(
                                 ?.replaceFirstChar { it.uppercase() } ?: ""
                         },
                         style = MaterialTheme.typography.labelSmall,
-                        color = if (isToday) MnemoColors.lime else MnemoColors.text2,
+                        color = if (isToday) MnemoColors.limeText else MnemoColors.text2,
                         maxLines = 1,
                     )
-                    val dash = MnemoColors.lime
+                    val dash = MnemoColors.limeText
                     Box(
                         Modifier
                             .size(30.dp)
@@ -431,7 +431,7 @@ private fun StreakPanel(
                                 if (done) {
                                     MnemoColors.onLime
                                 } else if (isToday) {
-                                    MnemoColors.lime
+                                    MnemoColors.limeText
                                 } else {
                                     MnemoColors.text2
                                 },

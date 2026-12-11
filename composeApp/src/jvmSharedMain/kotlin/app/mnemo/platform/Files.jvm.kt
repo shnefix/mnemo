@@ -78,3 +78,46 @@ actual fun zip(entries: List<Pair<String, ByteArray>>): ByteArray {
 }
 
 actual fun readFileBytes(path: String): ByteArray = File(path).readBytes()
+
+actual fun zipToFile(
+    path: String,
+    entries: Sequence<Pair<String, ByteArray>>,
+) {
+    java.util.zip.ZipOutputStream(java.io.BufferedOutputStream(java.io.FileOutputStream(path))).use { z ->
+        entries.forEach { (name, bytes) ->
+            z.putNextEntry(java.util.zip.ZipEntry(name))
+            z.write(bytes)
+            z.closeEntry()
+        }
+    }
+}
+
+actual fun forEachZipEntry(
+    bytes: ByteArray,
+    maxEntries: Int,
+    maxEntryBytes: Long,
+    onEntry: (name: String, read: () -> ByteArray) -> Unit,
+) {
+    ZipInputStream(ByteArrayInputStream(bytes)).use { zip ->
+        var count = 0
+        while (true) {
+            val entry = zip.nextEntry ?: break
+            if (entry.isDirectory) continue
+            check(++count <= maxEntries) { "This file holds too many files to be a Mnemo backup" }
+            onEntry(entry.name) {
+                val out = java.io.ByteArrayOutputStream()
+                val buf = ByteArray(64 * 1024)
+                var total = 0L
+                while (true) {
+                    val n = zip.read(buf)
+                    if (n < 0) break
+                    total += n
+                    check(total <= maxEntryBytes) { "${entry.name} is too large once unpacked" }
+                    out.write(buf, 0, n)
+                }
+                out.toByteArray()
+            }
+            zip.closeEntry()
+        }
+    }
+}

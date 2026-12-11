@@ -21,6 +21,8 @@ class Palette(
     val onCoral: Color,
     val lime: Color,
     val onLime: Color,
+    /** The lime accent when it is text or a thin line on the ground (lime itself is for fills). */
+    val limeText: Color,
     val lavender: Color,
     val onLavender: Color,
     val sky: Color,
@@ -64,6 +66,7 @@ val OledPalette =
         onCoral = Color(0xFF17182B),
         lime = Color(0xFFD4F25A),
         onLime = Color(0xFF17182B),
+        limeText = Color(0xFFD4F25A),
         lavender = Color(0xFFC9B8FF),
         onLavender = Color(0xFF17182B),
         sky = Color(0xFF9DB7FF),
@@ -104,6 +107,8 @@ val LightPalette =
         onCoral = Color(0xFF17182B),
         lime = Color(0xFFD4F25A),
         onLime = Color(0xFF17182B),
+        // Lime is about 1.2:1 on the paper ground: unreadable as text (audit N14).
+        limeText = Color(0xFF556600),
         lavender = Color(0xFFE6DEFF),
         onLavender = Color(0xFF17182B),
         sky = Color(0xFFDCE6FF),
@@ -147,6 +152,7 @@ object MnemoColors {
     val coral: Color get() = palette.coral
     val onCoral: Color get() = palette.onCoral
     val lime: Color get() = palette.lime
+    val limeText: Color get() = palette.limeText
     val onLime: Color get() = palette.onLime
     val lavender: Color get() = palette.lavender
     val onLavender: Color get() = palette.onLavender
