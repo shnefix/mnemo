@@ -77,35 +77,35 @@ fun App(
                 delay(HOUSEKEEPING_DELAY_MS)
                 withContext(Dispatchers.Default) {
                     // Every deck on the knowledge graph, plus the topics of downloaded decks.
-                    runCatching { DeckGraph.sync(graph) }.onFailure {
+                    app.mnemo.platform.runCatchingCancellable { DeckGraph.sync(graph) }.onFailure {
                         app.mnemo.platform.ErrorLog
                             .record("DeckGraph.sync", it)
                     }
-                    runCatching { DeckCatalog.onLaunch(graph) }.onFailure {
+                    app.mnemo.platform.runCatchingCancellable { DeckCatalog.onLaunch(graph) }.onFailure {
                         app.mnemo.platform.ErrorLog
                             .record("DeckCatalog.onLaunch", it)
                     }
                     // Same decks and progress as the other phones on this account.
-                    runCatching { CloudSync.sync(graph) }.onFailure {
+                    app.mnemo.platform.runCatchingCancellable { CloudSync.sync(graph) }.onFailure {
                         app.mnemo.platform.ErrorLog
                             .record("CloudSync.sync", it)
                     }
                     // Daily safety net; never fails the launch.
-                    runCatching { AutoBackup.runIfDue(graph) }.onFailure {
+                    app.mnemo.platform.runCatchingCancellable { AutoBackup.runIfDue(graph) }.onFailure {
                         app.mnemo.platform.ErrorLog
                             .record("AutoBackup.runIfDue", it)
                     }
-                    runCatching { graph.notes.pruneTombstones() }.onFailure {
+                    app.mnemo.platform.runCatchingCancellable { graph.notes.pruneTombstones() }.onFailure {
                         app.mnemo.platform.ErrorLog.record(
                             "graph.notes.pruneTombstones",
                             it,
                         )
                     }
-                    runCatching { graph.decks.pruneTombstones() }.onFailure {
+                    app.mnemo.platform.runCatchingCancellable { graph.decks.pruneTombstones() }.onFailure {
                         app.mnemo.platform.ErrorLog
                             .record("graph.decks.pruneTombstones", it)
                     }
-                    runCatching { graph.reviewLogs.pruneTombstones(graph.clock.now()) }.onFailure {
+                    app.mnemo.platform.runCatchingCancellable { graph.reviewLogs.pruneTombstones(graph.clock.now()) }.onFailure {
                         app.mnemo.platform.ErrorLog
                             .record("graph.reviewLogs.pruneTombstones", it)
                     }

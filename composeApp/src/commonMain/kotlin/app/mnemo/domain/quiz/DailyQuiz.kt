@@ -60,11 +60,12 @@ object DailyQuiz {
     /** The newest quiz and, if already taken, its answers. Null when signed out or none exists. */
     suspend fun latest(): Pair<Quiz, Answers?>? {
         if (!CloudSync.signedIn) return null
-        return runCatching {
-            val quiz = Cloud.readDoc("quiz", "latest")?.let { json.decodeFromString<Quiz>(it) } ?: return null
-            val answers = Cloud.readDoc("answers", quiz.date)?.let { json.decodeFromString<Answers>(it) }
-            quiz to answers
-        }.getOrNull()
+        return app.mnemo.platform
+            .runCatchingCancellable {
+                val quiz = Cloud.readDoc("quiz", "latest")?.let { json.decodeFromString<Quiz>(it) } ?: return null
+                val answers = Cloud.readDoc("answers", quiz.date)?.let { json.decodeFromString<Answers>(it) }
+                quiz to answers
+            }.getOrNull()
     }
 
     fun normalize(s: String) =

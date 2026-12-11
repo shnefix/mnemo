@@ -573,10 +573,37 @@ fun SettingsScreen(onNoteTypes: () -> Unit = {}) {
                     Layers.amber,
                     if (backups.isEmpty()) "None yet" else "${backups.size}",
                 ) {
-                    Hint(
-                        "The newest ${AutoBackup.KEEP} are kept in ${appDataDir()}/${AutoBackup.DIR}" +
-                            (if (app.mnemo.platform.Cloud.supported) ", with a copy in Download/Mnemo that outlives the app." else "."),
-                    )
+                    Hint("The newest ${AutoBackup.KEEP} are kept in ${appDataDir()}/${AutoBackup.DIR}.")
+                    if (app.mnemo.platform.isMobilePlatform) {
+                        var sharedCopy by remember { mutableStateOf(AutoBackup.sharedCopy) }
+                        Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    "Also keep a copy in Download/Mnemo",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MnemoColors.text,
+                                )
+                                Text(
+                                    "It survives removing the app. Your cards and review history are in it, readable by file managers.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MnemoColors.text2,
+                                )
+                            }
+                            Spacer(Modifier.width(12.dp))
+                            androidx.compose.material3.Switch(
+                                checked = sharedCopy,
+                                onCheckedChange = {
+                                    sharedCopy = it
+                                    AutoBackup.sharedCopy = it
+                                },
+                                colors =
+                                    androidx.compose.material3.SwitchDefaults.colors(
+                                        checkedThumbColor = MnemoColors.onCoral,
+                                        checkedTrackColor = MnemoColors.coral,
+                                    ),
+                            )
+                        }
+                    }
                     backups.forEach { b ->
                         Row(
                             Modifier.fillMaxWidth().padding(vertical = 4.dp),

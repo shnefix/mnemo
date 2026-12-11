@@ -24,6 +24,19 @@ import kotlin.time.ExperimentalTime
 object AutoBackup {
     const val DIR = "backups"
     const val KEEP = 7
+    private const val SHARED_COPY = "backup.sharedCopy"
+
+    /**
+     * Whether each daily backup is also copied to Download/Mnemo (Android), where it survives
+     * uninstalling the app but file managers and apps with access to all files can read it. On by default.
+     */
+    var sharedCopy: Boolean
+        get() =
+            app.mnemo.platform.Prefs
+                .get(SHARED_COPY) != "0"
+        set(value) =
+            app.mnemo.platform.Prefs
+                .set(SHARED_COPY, if (value) "1" else "0")
     private const val PREFIX = "mnemo-auto-"
     private const val MIN_GAP_MS = 20 * 60 * 60 * 1000L
 
@@ -67,8 +80,8 @@ object AutoBackup {
             writeAppFile("$DIR/$name", text)
             list().drop(KEEP).forEach { deleteAppFile("$DIR/${it.name}") }
         }
-        // A second copy outside the app, which survives uninstalling it.
-        runCatching { saveSharedBackup(name, text, PREFIX, KEEP) }.logged("Backup copy outside the app")
+        // A second copy outside the app, which survives uninstalling it (unless turned off in Settings).
+        if (sharedCopy) runCatching { saveSharedBackup(name, text, PREFIX, KEEP) }.logged("Backup copy outside the app")
         return name
     }
 

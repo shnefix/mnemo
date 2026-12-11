@@ -6,6 +6,7 @@ import app.mnemo.domain.stats.localDate
 import app.mnemo.platform.Cloud
 import app.mnemo.platform.Prefs
 import app.mnemo.platform.logged
+import app.mnemo.platform.runCatchingCancellable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -102,7 +103,17 @@ object CloudSync {
 
     private suspend fun syncOnce(graph: AppGraph): Int {
         _status.value = Status.Syncing
-        return runCatching {
+        try {
+            return syncOnceLogged(graph)
+        } catch (e: kotlin.coroutines.cancellation.CancellationException) {
+            // Stopped, not failed: nothing to report, and not stuck on "Syncing".
+            _status.value = Status.Idle
+            throw e
+        }
+    }
+
+    private suspend fun syncOnceLogged(graph: AppGraph): Int =
+        runCatchingCancellable {
             val last = Prefs.get(LAST_HASH)
             var changed = 0
             val remote = Cloud.remoteHash()
@@ -133,14 +144,13 @@ object CloudSync {
                 0
             },
         )
-    }
 
     internal suspend fun fingerprint(graph: AppGraph): String =
         withContext(Dispatchers.IO) {
             graph.db.cardQueries
                 .syncFingerprint()
                 .executeAsOne()
-                .toString()
+                .toString() + ":fsrs=" + graph.fsrsChangedAt
         }
 
     /** One cloud copy per day, the newest [HISTORY_KEEP] kept: a way back if a deletion synced everywhere. */
@@ -150,7 +160,7 @@ object CloudSync {
     ) {
         val day = dayKey(graph.clock.now())
         if (Prefs.get(HISTORY_DAY) == day) return
-        runCatching {
+        runCatchingCancellable {
             Cloud.saveHistory(day, export ?: JsonBackup.export(graph))
             Prefs.set(HISTORY_DAY, day)
             Cloud.listHistory().drop(HISTORY_KEEP).forEach { Cloud.deleteHistory(it) }

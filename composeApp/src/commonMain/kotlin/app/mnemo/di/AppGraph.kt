@@ -43,20 +43,24 @@ class AppGraph(
 
     val usesCustomParameters: Boolean get() = !fsrs.parameters.w.contentEquals(FsrsParameters.DEFAULT.w)
 
+    /** When the weights were last fitted or reset (ms, 0 = never): the newer side wins in a sync. */
+    var fsrsChangedAt: Long = if (initialParameters != null) 0L else Prefs.get(Prefs.FSRS_PARAMS_AT)?.toLongOrNull() ?: 0L
+        private set
+
     fun scheduler(
         settings: DeckSettings,
         balancer: LoadBalancer? = null,
     ): Scheduler = Scheduler(fsrs, settings, fuzz, balancer)
 
-    fun setParameters(parameters: FsrsParameters?) {
+    /** Uses [parameters] (null = the defaults) from now on; [changedAt] is when they were chosen (a sync passes the other phone's time). */
+    fun setParameters(
+        parameters: FsrsParameters?,
+        changedAt: Long = clock.now(),
+    ) {
         fsrs = Fsrs(parameters ?: FsrsParameters.DEFAULT)
-        if (parameters ==
-            null
-        ) {
-            Prefs.set(Prefs.FSRS_PARAMS, "")
-        } else {
-            Prefs.set(Prefs.FSRS_PARAMS, Json.encodeToString(parameters.w.toList()))
-        }
+        fsrsChangedAt = changedAt
+        Prefs.set(Prefs.FSRS_PARAMS, parameters?.let { Json.encodeToString(it.w.toList()) } ?: "")
+        Prefs.set(Prefs.FSRS_PARAMS_AT, changedAt.toString())
     }
 
     suspend fun seed() {

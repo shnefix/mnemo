@@ -78,7 +78,7 @@ object DeckTrash {
         text: String,
     ): Entry? =
         runCatching {
-            val b = json.decodeFromString<JsonBackup.Backup>(text)
+            val b = json.decodeFromString<Backup>(text)
             val byId = b.decks.associateBy { it.id }
             val deckId = name.substringAfter('-').substringBefore('.').toLongOrNull()
             val deck = byId[deckId] ?: b.decks.firstOrNull { it.parentId == null } ?: return null

@@ -1,5 +1,19 @@
 package app.mnemo.platform
 
+/**
+ * [runCatching] for work that can be cancelled: a cancellation is passed on instead of being
+ * caught as a failure, so a sync or download stopped by leaving the screen is not logged as an
+ * error and its coroutine really stops (audit A5).
+ */
+inline fun <T> runCatchingCancellable(block: () -> T): Result<T> =
+    try {
+        Result.success(block())
+    } catch (e: kotlin.coroutines.cancellation.CancellationException) {
+        throw e
+    } catch (e: Throwable) {
+        Result.failure(e)
+    }
+
 /** Writes a failure to the error log (Settings › Error log) and passes the result on unchanged. */
 fun <T> Result<T>.logged(where: String): Result<T> = onFailure { ErrorLog.record(where, it) }
 

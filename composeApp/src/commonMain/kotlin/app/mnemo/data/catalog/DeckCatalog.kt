@@ -174,12 +174,25 @@ object DeckCatalog {
         graph: AppGraph,
         pack: DeckPack,
     ): Int {
-        val rootExists = graph.decks.all().any { it.name == pack.root && it.parentId == null }
-        val seed = SeedInstaller(graph, pack.root, fresh = !rootExists)
-        if (rootExists) {
+        val root = graph.decks.all().firstOrNull { it.name == pack.root && it.parentId == null }
+        val seed = SeedInstaller(graph, pack.root, fresh = root == null)
+        if (root != null) {
             // Cards new since the version this device had (all missing ones if that is unknown).
             val before = loadPack(pack.id)?.notes?.mapTo(HashSet()) { it.deck to it.fields.values.firstOrNull() }
-            val added = pack.notes.filter { before == null || (it.deck to it.fields.values.firstOrNull()) !in before }
+            // No copy of the pack here, yet its cards are: the deck came from the other phone by sync.
+            // Then a missing card is one the user deleted, not a new one: adding it back would undo
+            // the deletion on both phones (audit N7). New cards of this version arrive by sync from the
+            // phone that installed it; the pack saved below lets the next update tell what is new.
+            val cameBySync = before == null && hasPackCards(graph, root.id, pack)
+            val added =
+                if (cameBySync) {
+                    emptyList()
+                } else {
+                    pack.notes.filter {
+                        before == null ||
+                            (it.deck to it.fields.values.firstOrNull()) !in before
+                    }
+                }
             seed.alwaysCreate(added.map { SeedInstaller.Card(it.fields, it.tags) })
         }
         val ids = HashMap<String, Long>()
@@ -213,7 +226,7 @@ object DeckCatalog {
         // its topics stay on the graph and a later update knows which cards are new.
         val unsaved = LEGACY.values.filter { installedVersion(it) != null && it !in installedIds() }
         if (unsaved.isEmpty()) return
-        runCatching {
+        app.mnemo.platform.runCatchingCancellable {
             val index = fetchIndex()
             unsaved.forEach { id ->
                 val entry = index.decks.firstOrNull { it.id == id && it.version == installedVersion(id) } ?: return@forEach
@@ -221,6 +234,18 @@ object DeckCatalog {
                 savePack(pack)
                 runCatching { syncGraph(graph, id) }
             }
+        }
+    }
+
+    /** True when a deck under [rootId] already holds one of [pack]'s cards (matched by first field). */
+    private suspend fun hasPackCards(
+        graph: AppGraph,
+        rootId: Long,
+        pack: DeckPack,
+    ): Boolean {
+        val keys = pack.notes.mapNotNullTo(HashSet()) { it.fields.values.firstOrNull() }
+        return graph.decks.subtreeIds(rootId).any { deck ->
+            graph.notes.byDeck(deck).any { it.fields.values.firstOrNull() in keys }
         }
     }
 

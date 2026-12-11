@@ -74,6 +74,9 @@ object Prefs {
     const val DECKS_SORT = "decks.sort"
     const val GRAPH_HIDDEN = "graph.hidden"
     const val FSRS_PARAMS = "fsrs.params"
+
+    /** When [FSRS_PARAMS] last changed (ms): the newer weights win in a sync. */
+    const val FSRS_PARAMS_AT = "fsrs.paramsAt"
     const val DAY_START_HOUR = "day.start.hour"
     const val REMINDER_HOUR = "reminder.hour"
 
