@@ -63,7 +63,7 @@ kotlin {
             dependencies {
                 implementation(libs.zstd.jni)
                 // Photo to cards: Claude reads the photo (Settings › AI holds the user's own key).
-                implementation("com.anthropic:anthropic-java:3.3.0")
+                implementation(libs.anthropic.java)
             }
         }
 
@@ -110,8 +110,8 @@ kotlin {
                 implementation(compose.preview)
                 implementation(libs.androidx.activity.compose)
                 implementation(libs.sqldelight.android.driver)
-                implementation("androidx.profileinstaller:profileinstaller:1.4.1")
-                implementation("androidx.exifinterface:exifinterface:1.3.7")
+                implementation(libs.androidx.profileinstaller)
+                implementation(libs.androidx.exifinterface)
                 // Account + sync (Google sign-in, Firestore).
                 implementation(project.dependencies.platform(libs.firebase.bom))
                 implementation(libs.firebase.auth)
@@ -264,7 +264,9 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "Mnemo"
-            packageVersion = "0.1.0"
+            // Follows the Android versionName's build number. Dmg and Msi need a major version of at
+            // least 1 and a build of at most 65535, so desktop is 1.0.N where Android is 0.1.N.
+            packageVersion = "1.0.$gitCommitCount"
             linux { iconFile.set(project.file("src/desktopMain/resources/icon.png")) }
             windows { iconFile.set(project.file("src/desktopMain/resources/icon.png")) }
         }

@@ -109,7 +109,8 @@ class ReviewViewModel(
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
             } catch (e: Throwable) {
-                println("MNEMO_REVIEW_ERROR " + e.stackTraceToString())
+                app.mnemo.platform.ErrorLog
+                    .record("Loading review cards", e)
                 _state.update { it.copy(loading = false, finished = true, toast = "Couldn't load cards: ${e.message}") }
             }
         }

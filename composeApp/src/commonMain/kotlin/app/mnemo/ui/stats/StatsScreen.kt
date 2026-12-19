@@ -78,10 +78,12 @@ private data class PeriodStats(
 private enum class Period(
     val label: String,
     val days: Int,
+    /** Columns in the "Reviews per day" heatmap, so it follows the switch above it. */
+    val heatWeeks: Int,
 ) {
-    Week("Week", 7),
-    Month("Month", 30),
-    Year("Year", 365),
+    Week("Week", 7, 4),
+    Month("Month", 30, 12),
+    Year("Year", 365, 53),
 }
 
 private data class StatsData(
@@ -141,7 +143,7 @@ fun StatsScreen(onEdit: (Long) -> Unit) {
             }
             Spacer(Modifier.height(12.dp))
             Panel(radius = 24.dp, padding = PaddingValues(16.dp)) {
-                val weeks = if (period == Period.Year) 53 else 12
+                val weeks = period.heatWeeks
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(
                         "Reviews per day",
@@ -150,13 +152,7 @@ fun StatsScreen(onEdit: (Long) -> Unit) {
                         modifier = Modifier.weight(1f),
                     )
                     Text(
-                        if (period ==
-                            Period.Year
-                        ) {
-                            "last year"
-                        } else {
-                            "last 12 weeks"
-                        },
+                        if (period == Period.Year) "last year" else "last $weeks weeks",
                         style = MaterialTheme.typography.bodySmall,
                         color = MnemoColors.text2,
                     )

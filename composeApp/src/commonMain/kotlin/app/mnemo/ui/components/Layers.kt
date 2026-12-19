@@ -113,12 +113,17 @@ fun LayeredHero(
         }
         return
     }
-    val layers =
+    // Empty layers ("0 cards") are left out; the stack keeps its 18/12/6 inset steps from the card up.
+    val shown =
         listOf(
-            LayerTab("review", "REVIEW", due.review, Layers.review, 18),
-            LayerTab("learning", "LEARNING", due.learning, Layers.learning, 12),
-            LayerTab("new", "NEW", due.new, Layers.new, 6),
-        )
+            Triple("review", "REVIEW", due.review) to Layers.review,
+            Triple("learning", "LEARNING", due.learning) to Layers.learning,
+            Triple("new", "NEW", due.new) to Layers.new,
+        ).filter { (t, _) -> t.third > 0 || t.first == chosen }
+    val layers =
+        shown.mapIndexed { i, (t, color) ->
+            LayerTab(t.first, t.second, t.third, color, (shown.size - i) * 6)
+        }
     val current = layers.firstOrNull { it.id == chosen }
     val count = current?.count ?: due.total
     // The estimate is for everything due; a layer takes its share of it.

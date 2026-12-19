@@ -15,6 +15,7 @@ import com.anthropic.models.messages.OutputConfig
 import com.anthropic.models.messages.StopReason
 import com.anthropic.models.messages.TextBlockParam
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.future.await
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.add
@@ -105,7 +106,13 @@ private suspend fun claudeCards(
                             ContentBlockParam.ofText(TextBlockParam.builder().text(prompt).build()),
                         ),
                     ).build()
-            val response = client.messages().create(params)
+            // Async + await: leaving the screen cancels the coroutine, which cancels the HTTP call.
+            val response =
+                client
+                    .async()
+                    .messages()
+                    .create(params)
+                    .await()
             val stop = response.stopReason().orElse(null)
             if (stop == StopReason.REFUSAL) error("Claude declined this request. Try different wording or another photo.")
             if (stop == StopReason.MAX_TOKENS) error("Too much to do at once. Try fewer questions or a smaller part of the page.")
@@ -132,6 +139,14 @@ private suspend fun claudeCards(
 
 /** Reads {"cards": [{"front", "back"}]}, dropping cards with an empty side. */
 private fun parseCards(text: String): List<SuggestedCard> =
+    try {
+        parseCardsOrThrow(text)
+    } catch (e: IllegalArgumentException) {
+        // SerializationException and the json* accessors' errors are both IllegalArgumentException.
+        throw IllegalStateException("The AI sent back something that wasn't a list of cards. Try again.", e)
+    }
+
+private fun parseCardsOrThrow(text: String): List<SuggestedCard> =
     Json
         .parseToJsonElement(text)
         .jsonObject["cards"]

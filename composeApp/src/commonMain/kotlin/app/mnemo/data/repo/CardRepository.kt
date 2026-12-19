@@ -138,29 +138,23 @@ class CardRepository(
             learning + review + new
         }
 
-    /** Due counts under today's remaining limits (see [dueQueue]). */
+    /**
+     * Due counts under today's remaining limits, counted from [dueQueue] itself so they agree
+     * with what Review hands out (burying, one card per note, daily limits).
+     */
     suspend fun dueCounts(
         deckIds: List<Long>,
         now: Long,
         newLimit: Int,
         reviewLimit: Int,
-    ): DueCounts =
-        withContext(Dispatchers.IO) {
-            if (deckIds.isEmpty()) return@withContext DueCounts(0, 0, 0)
-            val (newLeft, reviewLeft) = remainingToday(deckIds, now, newLimit, reviewLimit)
-            val rows = q.countByStateDue(deckIds, now).executeAsList()
-            var learning = 0
-            var review = 0
-            rows.forEach { r ->
-                when (CardState.fromCode(r.state)) {
-                    CardState.Learning, CardState.Relearning -> learning += r.count.toInt()
-                    CardState.Review -> review += r.count.toInt()
-                    CardState.New -> {}
-                }
-            }
-            val new = q.countNew(deckIds).executeAsOne().toInt()
-            DueCounts(new = minOf(new, newLeft), learning = learning, review = minOf(review, reviewLeft))
-        }
+    ): DueCounts {
+        val queue = dueQueue(deckIds, now, newLimit, reviewLimit)
+        return DueCounts(
+            new = queue.count { it.state == CardState.New },
+            learning = queue.count { it.state == CardState.Learning || it.state == CardState.Relearning },
+            review = queue.count { it.state == CardState.Review },
+        )
+    }
 
     /** Review cards due per local day for the next [days] days (index 0 = today, including overdue). */
     suspend fun forecast(

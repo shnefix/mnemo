@@ -35,7 +35,7 @@ with a dark, colourful, swipe-first design. One codebase for Android and desktop
 | 📚 **Ready-made decks** | Download English, German, AI & ML and book decks from the built-in catalog, or import any Anki `.apkg`. |
 | 📈 **See your progress** | Today screen with streak and daily goal, a weekly recap, true retention, a review heatmap and a knowledge graph. |
 | 🔄 **Sync & safety** | Google sync between phones, daily automatic backups, zip backups, an error log and self-updates from GitHub releases. |
-| 📷 **Photo to cards** | Snap a page and get flashcards, using your own Anthropic API key (the only AI feature, and fully optional). |
+| 📷 **AI cards** | Snap a page, or type what you want to learn, and get flashcards, using your own Anthropic or Gemini API key (fully optional; the app works without it). |
 
 ## 📱 Screenshots
 

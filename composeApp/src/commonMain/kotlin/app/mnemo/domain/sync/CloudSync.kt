@@ -72,20 +72,25 @@ object CloudSync {
         // Asked again while a sync runs (leaving the app right after opening it): don't drop the
         // request, or this session's reviews would wait for the next launch. The running sync
         // goes round once more instead.
-        if (!mutex.tryLock()) {
-            again = true
-            return 0
-        }
-        try {
-            var total = 0
-            var rounds = 0
-            do {
-                again = false
-                total += syncOnce(graph)
-            } while (again && ++rounds < 3)
-            return total
-        } finally {
-            mutex.unlock()
+        var total = 0
+        var passes = 0
+        while (true) {
+            if (!mutex.tryLock()) {
+                again = true
+                return total
+            }
+            try {
+                var rounds = 0
+                do {
+                    again = false
+                    total += syncOnce(graph)
+                } while (again && ++rounds < 3)
+            } finally {
+                mutex.unlock()
+            }
+            // A request that came in after the last check but before the unlock found the lock
+            // still held and only set `again`: pick it up here instead of dropping it.
+            if (!again || ++passes >= 3) return total
         }
     }
 
